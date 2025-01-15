@@ -1,13 +1,19 @@
 import { Head } from '@inertiajs/react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { router } from '@inertiajs/react';
 import { useEffect, useState } from 'react';
 import 'primeicons/primeicons.css';
 
 const CountUp = ({ end, duration = 2000 }) => {
     const [count, setCount] = useState(0);
+    const shouldReduceMotion = useReducedMotion();
 
     useEffect(() => {
+        if (shouldReduceMotion) {
+            setCount(end);
+            return;
+        }
+
         let startTime = null;
         const animate = (currentTime) => {
             if (!startTime) startTime = currentTime;
@@ -18,29 +24,68 @@ const CountUp = ({ end, duration = 2000 }) => {
             }
         };
         requestAnimationFrame(animate);
-    }, [end, duration]);
+    }, [end, duration, shouldReduceMotion]);
 
     return <span>{count.toLocaleString()}</span>;
 };
 
 export default function Welcome({ auth }) {
+    const shouldReduceMotion = useReducedMotion();
+    const [isMobile, setIsMobile] = useState(false);
+
+    useEffect(() => {
+        const checkMobile = () => {
+            setIsMobile(window.innerWidth < 768);
+        };
+        
+        checkMobile();
+        window.addEventListener('resize', checkMobile);
+        
+        return () => window.removeEventListener('resize', checkMobile);
+    }, []);
+
+    const backgroundAnimation = isMobile ? {
+        animate: {
+            backgroundPosition: ['0% 0%', '100% 100%'],
+            scale: [1, 1.05, 1]
+        },
+        transition: {
+            duration: 15,
+            repeat: Infinity,
+            repeatType: "reverse"
+        }
+    } : {
+        animate: {
+            backgroundPosition: ['0% 0%', '100% 100%'],
+            scale: [1, 1.1, 1]
+        },
+        transition: {
+            duration: 10,
+            repeat: Infinity,
+            repeatType: "reverse"
+        }
+    };
+
+    const defaultAnimation = {
+        initial: isMobile ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 },
+        animate: { opacity: 1, y: 0 },
+        transition: { duration: isMobile ? 0.3 : 0.6 }
+    };
+
+    const scaleAnimation = {
+        whileHover: isMobile ? {} : { scale: 1.05 },
+        whileTap: isMobile ? { scale: 0.98 } : { scale: 0.95 }
+    };
+
     return (
         <>
-            <Head title="Welcome" />
+            <Head title={import.meta.env.VITE_APP_NAME} />
             <div className="min-h-screen bg-gradient-to-br from-purple-600 to-blue-500 relative overflow-hidden">
                 {/* Animasyonlu Arka Plan Efektleri */}
                 <div className="absolute inset-0 overflow-hidden">
                     <motion.div
                         className="absolute -inset-[10px] opacity-50"
-                        animate={{
-                            backgroundPosition: ['0% 0%', '100% 100%'],
-                            scale: [1, 1.1, 1]
-                        }}
-                        transition={{
-                            duration: 10,
-                            repeat: Infinity,
-                            repeatType: "reverse"
-                        }}
+                        {...backgroundAnimation}
                         style={{
                             background: 'radial-gradient(circle at center, rgba(139, 92, 246, 0.3) 0%, rgba(30, 64, 175, 0.1) 100%)',
                             filter: 'blur(40px)'
@@ -51,8 +96,7 @@ export default function Welcome({ auth }) {
                 <div className="container mx-auto px-4 py-16 relative">
                     {auth.user && (
                         <motion.div
-                            initial={{ opacity: 0, y: -20 }}
-                            animate={{ opacity: 1, y: 0 }}
+                            {...defaultAnimation}
                             className="absolute top-8 right-4 bg-white/10 backdrop-blur-lg rounded-full px-6 py-3 text-white flex items-center gap-2"
                         >
                             <i className="pi pi-user text-xl"></i>
@@ -61,15 +105,13 @@ export default function Welcome({ auth }) {
                     )}
 
                     <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.6 }}
+                        {...defaultAnimation}
                         className="text-center"
                     >
                         <motion.div
                             initial={{ scale: 0.9 }}
                             animate={{ scale: 1 }}
-                            transition={{ duration: 0.5 }}
+                            transition={{ duration: isMobile ? 0.3 : 0.5 }}
                             className={`mb-8 ${auth.user ? 'mt-16' : ''}`}
                         >
                             <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 218 218" fill="none" className="w-24 h-24 mx-auto">
@@ -103,31 +145,24 @@ export default function Welcome({ auth }) {
                         <motion.h1
                             initial={{ scale: 0.9 }}
                             animate={{ scale: 1 }}
-                            transition={{ duration: 0.5 }}
-                            className="text-5xl md:text-6xl font-bold text-white mb-6"
+                            transition={{ duration: isMobile ? 0.3 : 0.5 }}
+                            className="text-4xl md:text-6xl font-bold text-white mb-6"
                         >
                             İnova Akademi
                         </motion.h1>
                         <motion.p
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ delay: 0.3, duration: 0.5 }}
-                            className="text-xl text-white/90 mb-12 max-w-2xl mx-auto"
+                            {...defaultAnimation}
+                            transition={{ delay: isMobile ? 0.1 : 0.3, duration: isMobile ? 0.3 : 0.5 }}
+                            className="text-lg md:text-xl text-white/90 mb-12 max-w-2xl mx-auto"
                         >
                             Geleceğin eğitim platformuna hoş geldiniz. Yenilikçi öğrenme deneyimi için hemen başlayın.
                         </motion.p>
                         
                         {auth.user ? (
-                            <motion.div
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ delay: 0.6, duration: 0.5 }}
-                                className="space-x-4"
-                            >
+                            <motion.div {...defaultAnimation} className="space-x-4">
                                 <motion.button
-                                    whileHover={{ scale: 1.05 }}
-                                    whileTap={{ scale: 0.95 }}
-                                    className="px-8 py-3 bg-white text-purple-600 rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300 flex items-center gap-2 inline-flex"
+                                    {...scaleAnimation}
+                                    className="px-6 md:px-8 py-3 bg-white text-purple-600 rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300 flex items-center gap-2 inline-flex"
                                     onClick={() => router.visit(route('dashboard'))}
                                 >
                                     <i className="pi pi-th-large text-lg"></i>
@@ -135,16 +170,10 @@ export default function Welcome({ auth }) {
                                 </motion.button>
                             </motion.div>
                         ) : (
-                            <motion.div
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ delay: 0.6, duration: 0.5 }}
-                                className="space-x-4"
-                            >
+                            <motion.div {...defaultAnimation} className="space-y-4 md:space-y-0 md:space-x-4 flex flex-col md:flex-row justify-center">
                                 <motion.button
-                                    whileHover={{ scale: 1.05 }}
-                                    whileTap={{ scale: 0.95 }}
-                                    className="px-8 py-3 bg-white text-purple-600 rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300 flex items-center gap-2 inline-flex"
+                                    {...scaleAnimation}
+                                    className="px-6 md:px-8 py-3 bg-white text-purple-600 rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300 flex items-center gap-2 justify-center"
                                     onClick={() => router.visit(route('login'))}
                                 >
                                     <i className="pi pi-sign-in text-lg"></i>
@@ -152,9 +181,8 @@ export default function Welcome({ auth }) {
                                 </motion.button>
                                 
                                 <motion.button
-                                    whileHover={{ scale: 1.05 }}
-                                    whileTap={{ scale: 0.95 }}
-                                    className="px-8 py-3 bg-purple-700 text-white rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300 flex items-center gap-2 inline-flex"
+                                    {...scaleAnimation}
+                                    className="px-6 md:px-8 py-3 bg-purple-700 text-white rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300 flex items-center gap-2 justify-center"
                                     onClick={() => router.visit(route('register'))}
                                 >
                                     <i className="pi pi-user-plus text-lg"></i>
@@ -166,12 +194,11 @@ export default function Welcome({ auth }) {
 
                     {/* İstatistikler Bölümü */}
                     <motion.div
-                        initial={{ opacity: 0, y: 40 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.8, duration: 0.7 }}
-                        className="mt-20 mb-20"
+                        {...defaultAnimation}
+                        transition={{ delay: isMobile ? 0.2 : 0.8, duration: isMobile ? 0.3 : 0.7 }}
+                        className="mt-16 md:mt-20 mb-16 md:mb-20"
                     >
-                        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
                             {[
                                 { number: 15000, label: "Öğrenci", icon: "pi-users" },
                                 { number: 1200, label: "Öğretmen", icon: "pi-user" },
@@ -180,29 +207,27 @@ export default function Welcome({ auth }) {
                             ].map((stat, index) => (
                                 <motion.div
                                     key={index}
-                                    initial={{ opacity: 0, scale: 0.5 }}
-                                    animate={{ opacity: 1, scale: 1 }}
-                                    transition={{ delay: 1 + index * 0.2, duration: 0.5 }}
-                                    className="text-center p-6 bg-white/10 backdrop-blur-lg rounded-2xl hover:bg-white/20 transition-all duration-300 group"
-                                    whileHover={{ scale: 1.02 }}
+                                    {...defaultAnimation}
+                                    transition={{ delay: isMobile ? 0.1 * index : 1 + index * 0.2, duration: isMobile ? 0.3 : 0.5 }}
+                                    className="text-center p-4 md:p-6 bg-white/10 backdrop-blur-lg rounded-2xl hover:bg-white/20 transition-all duration-300 group"
+                                    {...(isMobile ? {} : { whileHover: { scale: 1.02 } })}
                                 >
-                                    <div className="flex justify-center mb-4">
-                                        <i className={`pi ${stat.icon} text-4xl text-white/80 group-hover:text-white transition-colors duration-300`}></i>
+                                    <div className="flex justify-center mb-2 md:mb-4">
+                                        <i className={`pi ${stat.icon} text-2xl md:text-4xl text-white/80 group-hover:text-white transition-colors duration-300`}></i>
                                     </div>
-                                    <div className="text-4xl font-bold text-white mb-2">
-                                        <CountUp end={stat.number} />+
+                                    <div className="text-2xl md:text-4xl font-bold text-white mb-1 md:mb-2">
+                                        <CountUp end={stat.number} duration={isMobile ? 1000 : 2000} />+
                                     </div>
-                                    <div className="text-white/80 group-hover:text-white transition-colors duration-300">{stat.label}</div>
+                                    <div className="text-sm md:text-base text-white/80 group-hover:text-white transition-colors duration-300">{stat.label}</div>
                                 </motion.div>
                             ))}
                         </div>
                     </motion.div>
 
                     <motion.div
-                        initial={{ opacity: 0, y: 40 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.9, duration: 0.7 }}
-                        className="grid grid-cols-1 md:grid-cols-3 gap-8"
+                        {...defaultAnimation}
+                        transition={{ delay: isMobile ? 0.3 : 0.9, duration: isMobile ? 0.3 : 0.7 }}
+                        className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8"
                     >
                         {[
                             {
@@ -223,17 +248,16 @@ export default function Welcome({ auth }) {
                         ].map((feature, index) => (
                             <motion.div
                                 key={index}
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ delay: 1.2 + index * 0.2, duration: 0.5 }}
-                                className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 text-white hover:bg-white/20 transition-all duration-300 group"
-                                whileHover={{ scale: 1.02 }}
+                                {...defaultAnimation}
+                                transition={{ delay: isMobile ? 0.1 * index : 1.2 + index * 0.2, duration: isMobile ? 0.3 : 0.5 }}
+                                className="bg-white/10 backdrop-blur-lg rounded-2xl p-4 md:p-6 text-white hover:bg-white/20 transition-all duration-300 group"
+                                {...(isMobile ? {} : { whileHover: { scale: 1.02 } })}
                             >
-                                <div className="flex items-center gap-3 mb-3">
-                                    <i className={`pi ${feature.icon} text-2xl text-white/80 group-hover:text-white transition-colors duration-300`}></i>
-                                    <h3 className="text-xl font-semibold">{feature.title}</h3>
+                                <div className="flex items-center gap-3 mb-2 md:mb-3">
+                                    <i className={`pi ${feature.icon} text-xl md:text-2xl text-white/80 group-hover:text-white transition-colors duration-300`}></i>
+                                    <h3 className="text-lg md:text-xl font-semibold">{feature.title}</h3>
                                 </div>
-                                <p className="text-white/80 group-hover:text-white transition-colors duration-300">{feature.description}</p>
+                                <p className="text-sm md:text-base text-white/80 group-hover:text-white transition-colors duration-300">{feature.description}</p>
                             </motion.div>
                         ))}
                     </motion.div>
