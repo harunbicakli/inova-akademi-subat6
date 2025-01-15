@@ -1,0 +1,32 @@
+- Laravel, bir PHP frameworküdür ve proje bu altyapı üzerine inşa edilmelidir.
+- MVC yapısı kullanılmalı ve kod düzenli bir şekilde organize edilmelidir.
+- Frontend tarafında Inertia.js kullanılmalı ve backend ile frontend entegrasyonu sağlanmalıdır.
+- Frontend için React frameworkü tercih edilmelidir.
+- API sorguları resources/js/requests dizininde organize edilmelidir.
+- Her API sorgusu ayrı bir .js dosyasında fonksiyon olarak yazılmalıdır.
+- API sorguları proje genelinde yeniden kullanılabilir fonksiyonlar olarak tasarlanmalıdır.
+- Tasarım için Tailwind CSS kullanılmalıdır.
+- Kullanıcı arayüzü bileşenleri için PrimeReact UI kütüphanesi tercih edilmelidir.
+- İhtiyaç halinde Headless UI/React bileşenleri kullanılabilir, ancak PrimeReact öncelikli olmalıdır.
+- Primereact buttonlarda default size=small olmalıdır.
+- API Response Format:
+  Success: { success: true, data: {...}, message: 'İşlem başarılı' }
+  Error: { success: false, errors: {...}, message: 'Hata mesajı' }
+- Toast mesajları için react-hot-toast kullanılmalıdır.
+- Tüm input:text,password özel inputlar hariç textarea hariç, alanları IconField ve InputIcon ile ikonlu olarak tasarlanmalıdır
+- DataTable tasarımı ve sayfa yerleşimi resources/js/Pages/Admin/Institutions/Index.jsx dosyasındaki gibi olmalıdır:
+  * Toolbar kullanımı (arama ve aksiyon butonları için)
+  * Responsive tasarım (w-full md:w-96 vb.)
+  * Dark mode desteği
+  * Filtreleme ve sıralama özellikleri
+  * Tooltip kullanımı
+  * İkon kullanımı (pi-* class'ları)
+  * Tüm butonlarda tooltip
+  * Tablo sütunlarında dark mode class'ları
+  * Toolbar içinde sol ve sağ içerik düzeni
+  * Boş data mesajı
+  * Paginator template ve sayfa boyutu seçenekleri
+- Excel Import Kuralları:
+  * Başlık eşleştirmeleri case-insensitive olmalıdır
+  * Başlık eşleştirmeleri için alternatif isimler desteklenmelidir (örn: 'ders', 'ders adi', 'ders adı', 'DERS')
+  * Boş satırlar atlanmalıdır
