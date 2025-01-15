@@ -56,6 +56,7 @@ Route::middleware(['auth'])->group(function () {
         Route::post('topics/import', [TopicController::class, 'import'])->name('topics.import.store');
         Route::post('topics/import/complete', [TopicController::class, 'completeImport'])->name('topics.import.complete');
         Route::get('topics/import/template', [TopicController::class, 'downloadTemplate'])->name('topics.import.template');
+        Route::get('topics/export', [TopicController::class, 'export'])->name('topics.export');
     });
 });
 

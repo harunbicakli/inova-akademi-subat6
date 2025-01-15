@@ -17,6 +17,7 @@ import { InputIcon } from 'primereact/inputicon';
 import { useTopics } from '@/requests/topics';
 import GradeSelect from '@/Components/GradeSelect';
 import { Tag } from 'primereact/tag';
+import { Accordion, AccordionTab } from 'primereact/accordion';
 
 export default function Index({ lessons, filters: initialFilters }) {
     const [filters, setFilters] = useState({
@@ -31,6 +32,10 @@ export default function Index({ lessons, filters: initialFilters }) {
     const menu = useRef(null);
     const dt = useRef(null);
     const [reorderMode, setReorderMode] = useState(false);
+    const [exportFilters, setExportFilters] = useState({
+        lesson_id: '',
+        grade: ''
+    });
 
     const { getByLesson, bulkDestroy, bulkToggleActive, reorder } = useTopics({
         onSuccess: (message, action) => {
@@ -279,9 +284,14 @@ export default function Index({ lessons, filters: initialFilters }) {
     };
 
     const columns = [
-        {
+        !reorderMode && {
             selectionMode: !reorderMode ? 'multiple' : null,
             headerStyle: { width: '3rem' }
+        },
+        {
+            rowReorder:reorderMode,
+            bodyStyle:reorderMode ? { cursor: 'move' } : undefined,
+            style:{ width: '3rem' }
         },
         {
             field: 'name',
@@ -311,11 +321,32 @@ export default function Index({ lessons, filters: initialFilters }) {
             sortable: true,
             body: statusBodyTemplate
         },
-        {
+        !reorderMode && {
             body: actionsBodyTemplate,
             headerStyle: { width: '5rem' }
         }
     ].filter(Boolean);
+
+    const handleExport = () => {
+        if (!exportFilters.lesson_id) return;
+
+        const params = new URLSearchParams({
+            lesson_id: exportFilters.lesson_id
+        });
+
+        if (exportFilters.grade) {
+            if (!Array.isArray(exportFilters.grade)) {
+                params.append('grade', exportFilters.grade);
+            } 
+            else if (exportFilters.grade.length > 0) {
+                exportFilters.grade.forEach(grade => {
+                    params.append('grade[]', grade);
+                });
+            }
+        }
+
+        window.location.href = `${route('admin.topics.export')}?${params.toString()}`;
+    };
 
     return (
         <MainLayout>
@@ -363,6 +394,9 @@ export default function Index({ lessons, filters: initialFilters }) {
                             if (col.selectionMode) {
                                 return <Column key={i} selectionMode={col.selectionMode} headerStyle={col.headerStyle} />;
                             }
+                            if(col.rowReorder){
+                                return <Column {...col} />
+                            }
                             return (
                                 <Column
                                     key={i}
@@ -375,6 +409,59 @@ export default function Index({ lessons, filters: initialFilters }) {
                             );
                         })}
                     </DataTable>
+
+                    <Accordion className="mt-4">
+                        <AccordionTab
+                            header={
+                                <div className="flex align-items-center gap-2">
+                                    <i className="pi pi-file-excel text-green-500" />
+                                    <span className="font-semibold">Excel'e Aktar</span>
+                                </div>
+                            }
+                        >
+                            <div className="flex flex-col gap-4">
+                                <div className="flex flex-wrap gap-4">
+                                    <div className="flex-1">
+                                        <label htmlFor="exportLesson" className="block text-sm font-medium mb-2">
+                                            Ders
+                                        </label>
+                                        <Dropdown
+                                            id="exportLesson"
+                                            value={exportFilters.lesson_id}
+                                            options={lessons}
+                                            optionLabel="name"
+                                            optionValue="id"
+                                            onChange={(e) => setExportFilters(prev => ({ ...prev, lesson_id: e.value }))}
+                                            placeholder="Ders Seçin"
+                                            className="w-full"
+                                        />
+                                    </div>
+                                    <div className="flex-1">
+                                        <label htmlFor="exportGrade" className="block text-sm font-medium mb-2">
+                                            Sınıf (Opsiyonel)
+                                        </label>
+                                        <GradeSelect
+                                            id="exportGrade"
+                                            value={exportFilters.grade}
+                                            onChange={(e) => setExportFilters(prev => ({ ...prev, grade: e.value }))}
+                                            className="w-full"
+                                            hideLabel
+                                            multiple
+                                        />
+                                    </div>
+                                </div>
+                                <div className="flex justify-end">
+                                    <Button
+                                        label="Excel'e Aktar"
+                                        icon="pi pi-file-excel"
+                                        severity="success"
+                                        onClick={handleExport}
+                                        disabled={!exportFilters.lesson_id}
+                                    />
+                                </div>
+                            </div>
+                        </AccordionTab>
+                    </Accordion>
                 </div>
             </div>
         </MainLayout>

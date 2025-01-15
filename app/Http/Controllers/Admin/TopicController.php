@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Topic;
 use App\Models\Lesson;
+use App\Exports\TopicsExport;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
@@ -361,6 +362,32 @@ class TopicController extends Controller
                 'success' => false,
                 'message' => 'Konular içe aktarılırken bir hata oluştu.',
                 'error' => $e->getMessage()
+            ], 500);
+        }
+    }
+
+    /**
+     * Export topics to Excel.
+     */
+    public function export(Request $request)
+    {
+        $validated = $request->validate([
+            'lesson_id' => 'required|exists:lessons,id',
+            'grade' => 'nullable|array',
+            'grade.*' => 'nullable|integer|min:'.self::GRADE_MIN.'|max:'.self::GRADE_MAX
+        ]);
+
+        try {
+            $exporter = new TopicsExport($validated['lesson_id'], $validated['grade'] ?? null);
+            
+            return Excel::download(
+                $exporter,
+                $exporter->getFileName()
+            );
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Excel dosyası oluşturulurken bir hata oluştu.'
             ], 500);
         }
     }
