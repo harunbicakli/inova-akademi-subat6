@@ -79,10 +79,13 @@ class TopicsImport implements ToCollection, WithValidation, SkipsEmptyRows, With
             // Opsiyonel: Sınıf
             if (isset($this->headerMap['grade'])) {
                 $grade = $row[$this->headerMap['grade']] ?? null;
-                if ($grade && is_numeric($grade)) {
-                    $grade = (int) $grade;
-                    if ($grade >= 9 && $grade <= 12) {
-                        $item['grade'] = $grade;
+                if ($grade) {
+                    // String içindeki ilk sayıyı bul
+                    if (preg_match('/(\d+)/', (string)$grade, $matches)) {
+                        $grade = (int) $matches[1];
+                        if ($grade >= 9 && $grade <= 12) {
+                            $item['grade'] = $grade;
+                        }
                     }
                 }
             }

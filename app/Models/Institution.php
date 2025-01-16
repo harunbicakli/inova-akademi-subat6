@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Institution extends Model
 {
@@ -54,5 +55,23 @@ class Institution extends Model
     {
         $license = $this->activeLicense();
         return $license ? $license->isValid() : false;
+    }
+
+    /**
+     * Get the teachers for the institution.
+     */
+    public function teachers(): BelongsToMany
+    {
+        return $this->belongsToMany(Teacher::class, 'institution_teachers')
+            ->withPivot('is_active', 'notes')
+            ->withTimestamps();
+    }
+
+    /**
+     * Get the teacher relationships for the institution.
+     */
+    public function institutionTeachers(): HasMany
+    {
+        return $this->hasMany(InstitutionTeacher::class);
     }
 } 

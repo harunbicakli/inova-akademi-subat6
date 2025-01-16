@@ -13,12 +13,11 @@
   Success: { success: true, data: {...}, message: 'İşlem başarılı' }
   Error: { success: false, errors: {...}, message: 'Hata mesajı' }
 - Toast mesajları için react-hot-toast kullanılmalıdır.
-- Tüm input:text,password özel inputlar hariç textarea hariç, alanları IconField ve InputIcon ile ikonlu olarak tasarlanmalıdır
+- Tüm input:text,password özel inputlar hariç textarea hariç, alanları IconField ve InputIcon ile ikonlu olarak tasarlanmalıdır Primereact'tan import dilecek iconfield ve inputicon componentleri kullanılacak.
 - DataTable tasarımı ve sayfa yerleşimi resources/js/Pages/Admin/Institutions/Index.jsx dosyasındaki gibi olmalıdır:
   * Toolbar kullanımı (arama ve aksiyon butonları için)
   * Responsive tasarım (w-full md:w-96 vb.)
-  * Dark mode desteği
-  * Filtreleme ve sıralama özellikleri
+  * Filtreleme ve sıralama özellikleri(filterDisplay:row)
   * Tooltip kullanımı
   * İkon kullanımı (pi-* class'ları)
   * Tüm butonlarda tooltip
@@ -26,6 +25,10 @@
   * Toolbar içinde sol ve sağ içerik düzeni
   * Boş data mesajı
   * Paginator template ve sayfa boyutu seçenekleri
+  * Default className="rounded-lg overflow-hidden"
+  * Toolbar className="mb-4 dark:bg-gray-900"
+  * Toolbar left kısmında arama inputu (IconField ve InputIcon ile)
+  * Toolbar right kısmında aksiyon butonları
 - Excel Import Kuralları:
   * Başlık eşleştirmeleri case-insensitive olmalıdır
   * Başlık eşleştirmeleri için alternatif isimler desteklenmelidir (örn: 'ders', 'ders adi', 'ders adı', 'DERS')

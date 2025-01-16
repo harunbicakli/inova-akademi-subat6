@@ -52,6 +52,16 @@ const Index = ({ institutions }) => {
     const actionBodyTemplate = (rowData) => {
         return (
             <div className="flex gap-2">
+                <Link href={route('admin.institutions.show', rowData.id)}>
+                    <Button 
+                        icon="pi pi-eye" 
+                        severity="info"
+                        rounded 
+                        tooltip="Görüntüle"
+                        size="small"
+                        tooltipOptions={{ position: 'top' }}
+                    />
+                </Link>
                 <Link href={route('admin.institutions.edit', rowData.id)}>
                     <Button 
                         icon="pi pi-pencil" 
@@ -190,23 +200,6 @@ const Index = ({ institutions }) => {
                                 />
                             )}
                             className="dark:text-gray-200" 
-                        />
-                        <Column 
-                            header="Lisans"
-                            body={(rowData) => (
-                                <Link href={route('admin.institutions.licenses.index', rowData.id)}>
-                                    <Button
-                                        icon="pi pi-key"
-                                        size="small"
-                                        severity="help"
-                                        rounded
-                                        tooltip="Lisans Yönetimi"
-                                        tooltipOptions={{ position: 'top' }}
-                                    />
-                                </Link>
-                            )}
-                            className="dark:text-gray-200"
-                            style={{ width: '100px' }}
                         />
                         <Column 
                             body={actionBodyTemplate} 

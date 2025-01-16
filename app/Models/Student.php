@@ -5,6 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 
 class Student extends Model
 {
@@ -30,9 +32,43 @@ class Student extends Model
     {
         return $this->belongsTo(User::class);
     }
+    protected $appends = ['name', 'email'];
 
+    // Accessors
+    protected function name(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->user->name
+        );
+    }
+
+    protected function email(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->user->email
+        );
+    }
     public function institution(): BelongsTo
     {
         return $this->belongsTo(Institution::class);
+    }
+
+    public function mentorTeachers(): BelongsToMany
+    {
+        return $this->belongsToMany(Teacher::class, 'student_mentor_teachers')
+            ->withTimestamps();
+    }
+
+    // Kurumundaki müsait mentör öğretmenleri getiren metod
+    public function getAvailableMentorTeachers()
+    {
+        if (!$this->institution) {
+            return collect();
+        }
+
+        return $this->institution->teachers()
+            ->where('is_mentor', true)
+            ->whereRaw('(SELECT COUNT(*) FROM student_mentor_teachers WHERE teacher_id = teachers.id) < teachers.capacity')
+            ->get();
     }
 } 

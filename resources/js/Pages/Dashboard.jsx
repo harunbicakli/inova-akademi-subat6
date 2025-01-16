@@ -6,11 +6,12 @@ import { Chart } from 'primereact/chart';
 import { useState, useEffect } from 'react';
 import { DataTable } from 'primereact/datatable';
 import { Column } from 'primereact/column';
+import LessonSelect from '@/Components/LessonSelect';
 
 export default function Dashboard() {
     const [chartData, setChartData] = useState({});
     const [chartOptions, setChartOptions] = useState({});
-
+    const [selectedLessons, setSelectedLessons] = useState(null);
     const denemeSinavlari = [
         { id: 1, ad: 'TYT Deneme 1', tarih: '2024-04-15', katilim: 450, ortalama: 65.4 },
         { id: 2, ad: 'AYT Deneme 1', tarih: '2024-04-16', katilim: 380, ortalama: 58.2 },
@@ -92,7 +93,6 @@ export default function Dashboard() {
                         </div>
                     </div>
                 </Card>
-
                 <Card className="shadow-sm">
                     <div className="flex items-center gap-4">
                         <div className="p-3 bg-green-100 rounded-lg">

@@ -11,6 +11,7 @@ use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Services\TopicImportService;
+use App\Exports\TopicsTemplateExport;
 
 class TopicController extends Controller
 {
@@ -300,13 +301,17 @@ class TopicController extends Controller
      */
     public function downloadTemplate()
     {
-        // Excel şablon indirme işlemleri burada yapılacak
-        // Şimdilik boş bırakıyorum, adım adım geliştireceğiz
-
-        return response()->json([
-            'success' => false,
-            'message' => 'Bu özellik henüz aktif değil.'
-        ]);
+        try {
+            return Excel::download(
+                new TopicsTemplateExport(),
+                'konular-import-sablonu.xlsx'
+            );
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Şablon indirme sırasında bir hata oluştu: ' . $e->getMessage()
+            ], 500);
+        }
     }
 
     /**

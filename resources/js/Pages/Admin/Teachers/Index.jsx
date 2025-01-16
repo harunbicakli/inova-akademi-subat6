@@ -140,6 +140,15 @@ export default function Index({ teachers }) {
         return (
             <div className="flex gap-2">
                 <Button
+                    icon="pi pi-eye"
+                    severity="info"
+                    rounded
+                    size="small"
+                    tooltip="Detay"
+                    tooltipOptions={{ position: 'top' }}
+                    onClick={() => router.get(route('admin.teachers.show', rowData.id))}
+                />
+                <Button
                     icon="pi pi-pencil"
                     severity="warning"
                     rounded
@@ -237,7 +246,7 @@ export default function Index({ teachers }) {
             style: { width: '120px' },
             className: 'dark:text-gray-200'
         }
-    ];
+    ]; 
     return (
         <MainLayout>
             <Head title="Öğretmenler" />

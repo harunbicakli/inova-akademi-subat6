@@ -5,6 +5,7 @@ import { getNotifications, markAsRead, deleteNotification } from '@/requests/not
 import { toast } from 'react-hot-toast';
 import { Dialog } from 'primereact/dialog';
 import { Button } from 'primereact/button';
+import { router } from '@inertiajs/react';
 
 export default function NotificationsDropdown() {
     const { isDark } = useTheme();
@@ -68,6 +69,45 @@ export default function NotificationsDropdown() {
     const renderModal = () => {
         if (!selectedNotification) return null;
 
+        const handleRouting = () => {
+            const routeLink = selectedNotification.data?.route;
+            if (!routeLink) return;
+
+            if (routeLink.type === 'internal') {
+                    router.visit(route(routeLink.value, routeLink.params));
+                setShowModal(false);
+            } else if (routeLink.type === 'external') {
+                window.open(routeLink.value, '_blank');
+            }
+        };
+
+        const renderRouteButton = () => {
+            const routeLink = selectedNotification.data?.route;
+            if (!routeLink) return null;
+
+            if (routeLink.type === 'internal') {
+                return (
+                    <Button
+                        icon="pi pi-arrow-right"
+                        severity="info"
+                        size="small"
+                        onClick={handleRouting}
+                        tooltip="Sayfaya Git"
+                    />
+                );
+            } else if (routeLink.type === 'external') {
+                return (
+                    <Button
+                        icon="pi pi-external-link"
+                        severity="info"
+                        size="small"
+                        onClick={handleRouting}
+                        tooltip="Bağlantıyı Aç"
+                    />
+                );
+            }
+        };
+
         return (
             <Dialog
                 visible={showModal}
@@ -81,10 +121,17 @@ export default function NotificationsDropdown() {
                         {selectedNotification.message}
                     </p>
                     
-                    {selectedNotification.data && (
+                    {selectedNotification.data && Object.keys(selectedNotification.data).length > 0 && selectedNotification.data.route === undefined && (
                         <div className="bg-gray-50 dark:bg-gray-800 p-3 rounded-lg">
                             <pre className="text-sm">
-                                {JSON.stringify(selectedNotification.data, null, 2)}
+                                {JSON.stringify(
+                                    Object.fromEntries(
+                                        Object.entries(selectedNotification.data)
+                                        .filter(([key]) => key !== 'route')
+                                    ), 
+                                    null, 
+                                    2
+                                )}
                             </pre>
                         </div>
                     )}
@@ -93,7 +140,8 @@ export default function NotificationsDropdown() {
                         {new Date(selectedNotification.created_at).toLocaleString('tr-TR')}
                     </div>
 
-                    <div className="flex justify-end space-x-2">
+                    <div className="flex justify-end gap-2">
+                        {renderRouteButton()}
                         <Button
                             icon="pi pi-trash"
                             severity="danger"

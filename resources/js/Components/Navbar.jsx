@@ -109,7 +109,7 @@ export default function Navbar() {
             active: route().current('admin.teachers.*'),
             submenu: [
                 { name: 'Tümünü Görüntüle', href: route('admin.teachers.index'), active: route().current('admin.teachers.index') },
-                { name: 'Yeni Öğretmen Ekle', href: route('admin.teachers.create'), active: route().current('admin.teachers.*') }
+                { name: 'Yeni Öğretmen Ekle', href: route('admin.teachers.create'), active: route().current('admin.teachers.create') }
             ]
         },
         {
@@ -136,11 +136,11 @@ export default function Navbar() {
         {
             name: 'Öğrenciler',
             icon: 'pi-user',
-            href: '/ogrenciler',
-            active: false,
+            href: route('admin.students.index'),
+            active: route().current('admin.students.*'),
             submenu: [
-                { name: 'Tümünü Görüntüle', href: '/ogrenciler', active: false },
-                { name: 'Yeni Öğrenci Ekle', href: '/ogrenciler/create', active: false }
+                { name: 'Tümünü Görüntüle', href: route('admin.students.index'), active: route().current('admin.students.index') },
+                { name: 'Yeni Öğrenci Ekle', href: route('admin.students.create'), active: route().current('admin.students.create') }
             ]
         },
         {

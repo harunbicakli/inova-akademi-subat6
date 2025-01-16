@@ -147,7 +147,7 @@ export default function Import({ maxFileSize, lessons }) {
                     rounded
                     outlined
                     severity="help"
-                    onClick={() => router.visit(route('admin.topics.import.template'))}
+                    onClick={() => window.open(route('admin.topics.import.template'), '_blank')}
                     className="ml-3"
                     tooltip="Örnek Şablon İndir"
                     tooltipOptions={{ position: 'bottom' }}

@@ -7,6 +7,8 @@ use App\Http\Controllers\Admin\InstitutionLicenseController;
 use App\Http\Controllers\Admin\TeacherController;
 use App\Http\Controllers\Admin\LessonController;
 use App\Http\Controllers\Admin\TopicController;
+use App\Http\Controllers\Admin\InstitutionTeacherController;
+use App\Http\Controllers\Admin\StudentController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -29,7 +31,8 @@ Route::middleware(['auth'])->group(function () {
     Route::prefix('admin')->name('admin.')->middleware('role:admin')->group(function () {
         // Institutions
         Route::resource('institutions', InstitutionController::class);
-        
+        // Students
+        Route::resource('students', StudentController::class);
         // Institution Licenses
         Route::prefix('institutions/{institution}/licenses')->name('institutions.licenses.')->group(function () {
             Route::get('/', [InstitutionLicenseController::class, 'index'])->name('index');
@@ -37,15 +40,31 @@ Route::middleware(['auth'])->group(function () {
             Route::put('/{license}', [InstitutionLicenseController::class, 'update'])->name('update');
             Route::delete('/{license}', [InstitutionLicenseController::class, 'destroy'])->name('destroy');
         });
-
+        // Institution Teachers
+        Route::prefix('institutions/{institution}/teachers')->name('institutions.teachers.')->group(function () {
+            Route::get('/', [InstitutionTeacherController::class, 'institutionTeachers'])->name('index');
+            Route::post('/', [InstitutionTeacherController::class, 'addTeacherToInstitution'])->name('store');
+            Route::put('/{connection}', [InstitutionTeacherController::class, 'updateConnection'])->name('update');
+            Route::delete('/{connection}', [InstitutionTeacherController::class, 'removeConnection'])->name('destroy');
+        });
         // Teachers
         Route::resource('teachers', TeacherController::class);
-
+        Route::prefix('teachers/{teacher}/institutions')->name('teachers.institutions.')->group(function () {
+            Route::get('/', [InstitutionTeacherController::class, 'teacherInstitutions'])->name('index');
+            Route::post('/', [InstitutionTeacherController::class, 'addInstitutionToTeacher'])->name('store');
+            Route::put('/{connection}', [InstitutionTeacherController::class, 'updateConnection'])->name('update');
+            Route::delete('/{connection}', [InstitutionTeacherController::class, 'removeConnection'])->name('destroy');
+        });
+        Route::prefix('teachers/{teacher}/students')->name('teachers.students.')->group(function () {
+            Route::get('/', [TeacherController::class, 'students'])->name('index');
+            Route::post('/', [TeacherController::class, 'storeStudent'])->name('store');
+            Route::delete('/{student}', [TeacherController::class, 'removeStudent'])->name('destroy');
+        });
         // Dersler
-        Route::resource('lessons', LessonController::class);
+        Route::resource('lessons', LessonController::class)->except(['show']);
         Route::post('lessons/bulk-destroy', [LessonController::class, 'bulkDestroy'])->name('lessons.bulk-destroy');
         Route::post('lessons/bulk-toggle-active', [LessonController::class, 'bulkToggleActive'])->name('lessons.bulk-toggle-active');
-
+        Route::get('lessons/list', [LessonController::class, 'list'])->name('lessons.list');
         // Topics
         Route::resource('topics', TopicController::class)->except(['show']);
         Route::post('topics/bulk-destroy', [TopicController::class, 'bulkDestroy'])->name('topics.bulk-destroy');
@@ -71,5 +90,7 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/notifications/mark-as-read', [NotificationController::class, 'markAsRead'])->name('notifications.markAsRead');
     Route::delete('/notifications/{id}', [NotificationController::class, 'destroy'])->name('notifications.destroy');
 });
+
+
 
 require __DIR__.'/auth.php';

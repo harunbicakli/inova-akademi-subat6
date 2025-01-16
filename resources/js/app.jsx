@@ -9,20 +9,20 @@ import { SidebarProvider } from './Contexts/SidebarContext';
 import { PrimeReactProvider } from 'primereact/api';
 import { Toaster } from 'react-hot-toast';
 import 'primeicons/primeicons.css';
-
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
-
+import AppLayout from './Layouts/AppLayout';
 createInertiaApp({
     title: (title) => `${title} - ${appName}`,
     resolve: (name) => resolvePageComponent(`./Pages/${name}.jsx`, import.meta.glob('./Pages/**/*.jsx')),
     setup({ el, App, props }) {
         const root = createRoot(el);
-
         root.render(
             <ThemeProvider>
                 <SidebarProvider>
-                    <PrimeReactProvider>
-                        <App {...props} />
+                    <PrimeReactProvider value={{ locale: 'tr' }}>
+                        <AppLayout>
+                            <App {...props} />
+                        </AppLayout>
                         <Toaster 
                             position="bottom-right"
                             toastOptions={{

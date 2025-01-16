@@ -124,4 +124,26 @@ class LessonController extends Controller
             return back()->with('error', 'İşlem sırasında bir hata oluştu.');
         }
     }
+
+    public function list()
+    {
+        try {
+            $lessons = Lesson::where('is_active', true)
+                ->orderBy('name')
+                ->get(['id', 'name', 'code', 'grade']);
+
+            return response()->json([
+                'success' => true,
+                'data' => $lessons,
+                'message' => 'Dersler başarıyla listelendi.'
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'errors' => ['Dersler listelenirken bir hata oluştu.'],
+                'message' => 'Dersler listelenirken bir hata oluştu.'
+            ], 500);
+        }
+    }
+
 }

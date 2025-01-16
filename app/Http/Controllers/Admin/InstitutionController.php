@@ -10,11 +10,15 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Inertia\Inertia;
 use Inertia\Response;
+use App\Services\NotificationService;
 
-class InstitutionController extends Controller
+class InstitutionController extends Controller 
 {
-    public function __construct()
+    protected $notificationService;
+
+    public function __construct(NotificationService $notificationService)
     {
+        $this->notificationService = $notificationService;
         $this->middleware(['auth', 'role:admin']);
     }
 
@@ -49,6 +53,25 @@ class InstitutionController extends Controller
                 ['user_id' => $user->id]
             ));
 
+            // Sistem yöneticilerine bildirim gönder
+            $this->notificationService->sendToAdmins(
+                'Yeni Kurum Kaydı',
+                "{$institution->name} isimli kurum sisteme eklenmiştir.",
+                NotificationService::TYPE_INFO,
+                ['institution_id' => $institution->id]
+                // TODO: Route eklenecek
+            );
+
+            // Kuruma bildirim gönder
+            $this->notificationService->send(
+                $user->id,
+                'Hoş Geldiniz',
+                "Kurumunuz {$institution->name} başarıyla sisteme eklenmiştir.",
+                NotificationService::TYPE_INFO,
+                ['institution_id' => $institution->id]
+                // TODO: Route eklenecek
+            );
+
             DB::commit();
 
             return redirect()->route('admin.institutions.index')
@@ -72,6 +95,9 @@ class InstitutionController extends Controller
         try {
             DB::beginTransaction();
 
+            $oldStatus = $institution->is_active;
+            $statusChanged = $oldStatus != $request->is_active;
+
             // Kurum bilgilerini güncelle
             $institution->update($request->validated());
 
@@ -86,6 +112,49 @@ class InstitutionController extends Controller
                 $institution->user->update([
                     'password' => Hash::make($request->password)
                 ]);
+            }
+
+            // Durum değişikliği bildirimi
+            if ($statusChanged) {
+                $status = $request->is_active ? 'aktif' : 'pasif';
+                
+                // Kuruma bildirim gönder
+                $this->notificationService->send(
+                    $institution->user->id,
+                    'Hesap Durumu Değişti',
+                    "Kurumunuzun hesabı {$status} duruma getirilmiştir.",
+                    NotificationService::TYPE_INFO,
+                    ['institution_id' => $institution->id]
+                    // TODO: Route eklenecek
+                );
+
+                // Sistem yöneticilerine bildirim gönder
+                $this->notificationService->sendToAdmins(
+                    'Kurum Durumu Değişti',
+                    "{$institution->name} isimli kurumun hesabı {$status} duruma getirilmiştir.",
+                    NotificationService::TYPE_INFO,
+                    ['institution_id' => $institution->id]
+                    // TODO: Route eklenecek
+                );
+
+                // Eğer kurum pasif yapıldıysa, bağlı öğretmenlere bildirim gönder
+                if (!$request->is_active) {
+                    $activeTeachers = $institution->institutionTeachers()
+                        ->where('is_active', true)
+                        ->with('teacher.user')
+                        ->get();
+
+                    foreach ($activeTeachers as $institutionTeacher) {
+                        $this->notificationService->send(
+                            $institutionTeacher->teacher->user->id,
+                            'Kurum Durumu Değişti',
+                            "{$institution->name} isimli kurum pasif duruma getirilmiştir.",
+                            NotificationService::TYPE_INFO,
+                            ['institution_id' => $institution->id]
+                            // TODO: Route eklenecek
+                        );
+                    }
+                }
             }
 
             DB::commit();
@@ -104,6 +173,52 @@ class InstitutionController extends Controller
         try {
             DB::beginTransaction();
 
+            // Kurumun bilgilerini sakla
+            $institutionName = $institution->name;
+            
+            // Aktif öğretmenlere bildirim gönder
+            $activeTeachers = $institution->institutionTeachers()
+                ->where('is_active', true)
+                ->with('teacher.user')
+                ->get();
+
+            foreach ($activeTeachers as $institutionTeacher) {
+                $this->notificationService->send(
+                    $institutionTeacher->teacher->user->id,
+                    'Kurum Silindi',
+                    "{$institutionName} isimli kurum sistemden silinmiştir.",
+                    NotificationService::TYPE_INFO,
+                    []
+                    // TODO: Route eklenecek
+                );
+            }
+
+            // Aktif öğrencilere bildirim gönder
+            $activeStudents = $institution->students()
+                ->where('is_active', true)
+                ->with('user')
+                ->get();
+
+            foreach ($activeStudents as $student) {
+                $this->notificationService->send(
+                    $student->user->id,
+                    'Kurum Silindi',
+                    "Bağlı olduğunuz {$institutionName} isimli kurum sistemden silinmiştir.",
+                    NotificationService::TYPE_INFO,
+                    []
+                    // TODO: Route eklenecek
+                );
+            }
+
+            // Sistem yöneticilerine bildirim gönder
+            $this->notificationService->sendToAdmins(
+                'Kurum Silindi',
+                "{$institutionName} isimli kurum sistemden silinmiştir.",
+                NotificationService::TYPE_INFO,
+                []
+                // TODO: Route eklenecek
+            );
+
             // Önce kurumu sil
             $institution->delete();
             
@@ -119,5 +234,42 @@ class InstitutionController extends Controller
             DB::rollBack();
             return back()->with('error', 'Kurum silinirken bir hata oluştu.');
         }
+    }
+
+    public function show(Institution $institution)
+    {
+        $institution->load(['user', 'institutionTeachers.teacher.user']);
+
+        return Inertia::render('Admin/Institutions/Show', [
+            'institution' => [
+                'id' => $institution->id,
+                'name' => $institution->name,
+                'email' => $institution->email,
+                'phone' => $institution->phone,
+                'address' => $institution->address,
+                'tax_number' => $institution->tax_number,
+                'tax_office' => $institution->tax_office,
+                'website' => $institution->website,
+                'is_active' => $institution->is_active,
+                'created_at' => $institution->created_at->format('d.m.Y'),
+                'teachers' => $institution->institutionTeachers->map(function ($institutionTeacher) {
+                    return [
+                        'id' => $institutionTeacher->id,
+                        'teacher' => [
+                            'id' => $institutionTeacher->teacher->id,
+                            'name' => $institutionTeacher->teacher->user->name,
+                            'email' => $institutionTeacher->teacher->user->email,
+                            'phone' => $institutionTeacher->teacher->phone,
+                            'is_active' => $institutionTeacher->teacher->is_active,
+                        ],
+                        'pivot' => [
+                            'is_active' => $institutionTeacher->is_active,
+                            'notes' => $institutionTeacher->notes,
+                            'created_at' => $institutionTeacher->created_at
+                        ]
+                    ];
+                })
+            ]
+        ]);
     }
 } 

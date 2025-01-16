@@ -10,6 +10,7 @@ import { IconField } from 'primereact/iconfield';
 import { InputIcon } from 'primereact/inputicon';
 import { Card } from 'primereact/card';
 import { InputMask } from 'primereact/inputmask';
+import LessonSelect from '@/Components/LessonSelect';
 
 export default function Edit({ teacher }) {
     const { data, setData, put, processing, errors } = useForm({
@@ -20,7 +21,7 @@ export default function Edit({ teacher }) {
         address: teacher.address,
         is_mentor: teacher.is_mentor,
         capacity: teacher.capacity,
-        branch: teacher.branch,
+        branch: teacher.branch_ids,
         is_active: teacher.is_active
     });
 
@@ -112,18 +113,12 @@ export default function Edit({ teacher }) {
                             </div>
 
                             <div className="space-y-2">
-                                <label className="font-medium">Alan/Dal</label>
-                                <IconField iconPosition="left">
-                                    <InputIcon className="pi pi-book" />
-                                    <InputText
-                                        value={data.branch}
-                                        onChange={(e) => setData('branch', e.target.value)}
-                                        className={classNames('w-full', { 'p-invalid': errors.branch })}
-                                    />
-                                </IconField>
-                                {errors.branch && (
-                                    <div className="text-red-500 text-sm">{errors.branch}</div>
-                                )}
+                                <LessonSelect
+                                    multiple
+                                    value={data.branch}
+                                    onChange={(e) => setData('branch', e.value)}
+                                    error={errors.branch}
+                                />
                             </div>
 
                             <div className="space-y-2">
