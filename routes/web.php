@@ -10,9 +10,15 @@ use App\Http\Controllers\Admin\TopicController;
 use App\Http\Controllers\Admin\InstitutionTeacherController;
 use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\InstitutionWorkingHourController;
+use App\Http\Controllers\Admin\InstitutionTermController;
+use App\Http\Controllers\Admin\InstitutionAcademicPeriodController;
+use App\Http\Controllers\Admin\InstitutionSpecialDayController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
+use App\Helpers\GoogleCalendarHelper;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\Http;
 
 Route::get('/', function () {
     return Inertia::render('Welcome', [
@@ -31,40 +37,73 @@ Route::middleware(['auth'])->group(function () {
     // Admin routes
     Route::prefix('admin')->name('admin.')->middleware('role:admin')->group(function () {
         // Institutions
-        Route::resource('institutions', InstitutionController::class);
-        Route::prefix('institutions/{institution}/students')->name('institutions.students.')->group(function () {
-            Route::get('/', [InstitutionController::class, 'students'])->name('index');
+        Route::prefix('institutions')->name('institutions.')->group(function () {
+            Route::get('/', [InstitutionController::class, 'index'])->name('index');
+            Route::get('/create', [InstitutionController::class, 'create'])->name('create');
+            Route::post('/', [InstitutionController::class, 'store'])->name('store');
+            Route::get('/{institution}', [InstitutionController::class, 'show'])->name('show');
+            Route::get('/{institution}/edit', [InstitutionController::class, 'edit'])->name('edit');
+            Route::put('/{institution}', [InstitutionController::class, 'update'])->name('update');
+            Route::delete('/{institution}', [InstitutionController::class, 'destroy'])->name('destroy');
+
+            // Kurum Öğrencileri
+            Route::prefix('{institution}/students')->name('students.')->group(function () {
+                Route::get('/', [InstitutionController::class, 'students'])->name('index');
+            });
+
+            // Kurum Çalışma Saatleri
+            Route::prefix('{institution}/working-hours')->name('working-hours.')->group(function () {
+                Route::get('/', [InstitutionWorkingHourController::class, 'index'])->name('index');
+                Route::post('/days', [InstitutionWorkingHourController::class, 'storeDay'])->name('days.store');
+                Route::put('/days/{day}', [InstitutionWorkingHourController::class, 'updateDay'])->name('days.update');
+                Route::delete('/days/{day}', [InstitutionWorkingHourController::class, 'destroyDay'])->name('days.destroy');
+                
+                Route::post('/days/{day}/slots', [InstitutionWorkingHourController::class, 'storeSlots'])->name('days.slots.store');
+                Route::put('/slots/{slot}', [InstitutionWorkingHourController::class, 'updateSlot'])->name('slots.update');
+                Route::delete('/slots/{slot}', [InstitutionWorkingHourController::class, 'destroySlot'])->name('slots.destroy');
+                Route::put('/days/{working_day}/slots', [InstitutionWorkingHourController::class, 'updateAllSlots'])->name('slots.update-all');
+            });
+
+            // Akademik Dönemler
+            Route::prefix('{institution}/academic-periods')->name('academic-periods.')->group(function () {
+                Route::get('/', [InstitutionAcademicPeriodController::class, 'index'])->name('index');
+                Route::post('/', [InstitutionAcademicPeriodController::class, 'store'])->name('store');
+                Route::put('/{academicPeriod}', [InstitutionAcademicPeriodController::class, 'update'])->name('update');
+                Route::delete('/{academicPeriod}', [InstitutionAcademicPeriodController::class, 'destroy'])->name('destroy');
+            });
+
+            // Kurum Lisansları
+            Route::prefix('{institution}/licenses')->name('licenses.')->group(function () {
+                Route::get('/', [InstitutionLicenseController::class, 'index'])->name('index');
+                Route::post('/', [InstitutionLicenseController::class, 'store'])->name('store');
+                Route::put('/{license}', [InstitutionLicenseController::class, 'update'])->name('update');
+                Route::delete('/{license}', [InstitutionLicenseController::class, 'destroy'])->name('destroy');
+            });
+
+            // Kurum Öğretmenleri
+            Route::prefix('{institution}/teachers')->name('teachers.')->group(function () {
+                Route::get('/', [InstitutionTeacherController::class, 'institutionTeachers'])->name('index');
+                Route::post('/', [InstitutionTeacherController::class, 'addTeacherToInstitution'])->name('store');
+                Route::put('/{connection}', [InstitutionTeacherController::class, 'updateConnection'])->name('update');
+                Route::delete('/{connection}', [InstitutionTeacherController::class, 'removeConnection'])->name('destroy');
+            });
+
+            // Kurum özel günleri
+            Route::prefix('{institution}/special-days')->name('special-days.')->group(function () {
+                Route::get('/', [InstitutionSpecialDayController::class, 'index'])->name('index');
+                Route::post('/', [InstitutionSpecialDayController::class, 'store'])->name('store');
+                Route::put('/{specialDay}', [InstitutionSpecialDayController::class, 'update'])->name('update');
+                Route::delete('/{specialDay}', [InstitutionSpecialDayController::class, 'destroy'])->name('destroy');
+                Route::post('/import-holidays', [InstitutionSpecialDayController::class, 'importHolidays'])->name('import-holidays');
+                Route::post('/bulk/destroy', [InstitutionSpecialDayController::class, 'bulkDestroy'])->name('bulk-destroy');
+                Route::put('/bulk/toggle-active', [InstitutionSpecialDayController::class, 'bulkToggleActive'])->name('bulk-toggle-active');
+                Route::put('/bulk/toggle-holiday', [InstitutionSpecialDayController::class, 'bulkToggleHoliday'])->name('bulk-toggle-holiday');
+            });
         });
-         // Kurum Çalışma Saatleri
-         Route::prefix('institutions/{institution}/working-hours')->name('institutions.working-hours.')->group(function () {
-            Route::get('/', [InstitutionWorkingHourController::class, 'index'])->name('index');
-            Route::post('/days', [InstitutionWorkingHourController::class, 'storeDay'])->name('days.store');
-            Route::put('/days/{day}', [InstitutionWorkingHourController::class, 'updateDay'])->name('days.update');
-            Route::delete('/days/{day}', [InstitutionWorkingHourController::class, 'destroyDay'])->name('days.destroy');
-            
-            Route::post('/days/{day}/slots', [InstitutionWorkingHourController::class, 'storeSlots'])->name('days.slots.store');
-            Route::put('/slots/{slot}', [InstitutionWorkingHourController::class, 'updateSlot'])->name('slots.update');
-            Route::delete('/slots/{slot}', [InstitutionWorkingHourController::class, 'destroySlot'])->name('slots.destroy');
-            Route::put('/days/{working_day}/slots', [InstitutionWorkingHourController::class, 'updateAllSlots'])->name('slots.update-all');
-        });
-        Route::put('/institutions/{institution}/working-hours/slots/{slot}', [InstitutionWorkingHourController::class, 'updateSlot'])->name('institutions-working-hours-slots-update');
 
         // Students
         Route::resource('students', StudentController::class);
-        // Institution Licenses
-        Route::prefix('institutions/{institution}/licenses')->name('institutions.licenses.')->group(function () {
-            Route::get('/', [InstitutionLicenseController::class, 'index'])->name('index');
-            Route::post('/', [InstitutionLicenseController::class, 'store'])->name('store');
-            Route::put('/{license}', [InstitutionLicenseController::class, 'update'])->name('update');
-            Route::delete('/{license}', [InstitutionLicenseController::class, 'destroy'])->name('destroy');
-        });
-        // Institution Teachers
-        Route::prefix('institutions/{institution}/teachers')->name('institutions.teachers.')->group(function () {
-            Route::get('/', [InstitutionTeacherController::class, 'institutionTeachers'])->name('index');
-            Route::post('/', [InstitutionTeacherController::class, 'addTeacherToInstitution'])->name('store');
-            Route::put('/{connection}', [InstitutionTeacherController::class, 'updateConnection'])->name('update');
-            Route::delete('/{connection}', [InstitutionTeacherController::class, 'removeConnection'])->name('destroy');
-        });
+        
         // Teachers
         Route::resource('teachers', TeacherController::class);
         Route::prefix('teachers/{teacher}/institutions')->name('teachers.institutions.')->group(function () {
@@ -73,6 +112,7 @@ Route::middleware(['auth'])->group(function () {
             Route::put('/{connection}', [InstitutionTeacherController::class, 'updateConnection'])->name('update');
             Route::delete('/{connection}', [InstitutionTeacherController::class, 'removeConnection'])->name('destroy');
         });
+
         Route::prefix('teachers/{teacher}/students')->name('teachers.students.')->group(function () {
             Route::get('/', [TeacherController::class, 'students'])->name('index');
             Route::post('/', [TeacherController::class, 'storeStudent'])->name('store');
@@ -110,7 +150,5 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/notifications/mark-as-read', [NotificationController::class, 'markAsRead'])->name('notifications.markAsRead');
     Route::delete('/notifications/{id}', [NotificationController::class, 'destroy'])->name('notifications.destroy');
 });
-
-
 
 require __DIR__.'/auth.php';

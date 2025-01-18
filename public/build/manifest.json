@@ -1,212 +1,292 @@
 {
-  "_GradeSelect-ClQ72eSq.js": {
-    "file": "assets/GradeSelect-ClQ72eSq.js",
+  "_GradeSelect-DYEBkRBK.js": {
+    "file": "assets/GradeSelect-DYEBkRBK.js",
     "name": "GradeSelect",
     "imports": [
       "resources/js/app.jsx",
-      "_dropdown.esm-oe7r9Z3j.js",
-      "_multiselect.esm-Ic7voCSL.js"
+      "_dropdown.esm-DOum7Bfj.js",
+      "_multiselect.esm-BZiGY6qu.js"
     ]
   },
-  "_LessonSelect-Wnf5y66-.js": {
-    "file": "assets/LessonSelect-Wnf5y66-.js",
+  "_LessonSelect-Co9TNZJa.js": {
+    "file": "assets/LessonSelect-Co9TNZJa.js",
     "name": "LessonSelect",
     "imports": [
       "resources/js/app.jsx",
-      "_dropdown.esm-oe7r9Z3j.js",
-      "_multiselect.esm-Ic7voCSL.js",
-      "_button.esm-DFguGT-4.js",
-      "_inputtext.esm-CADYYRFm.js"
+      "_dropdown.esm-DOum7Bfj.js",
+      "_multiselect.esm-BZiGY6qu.js",
+      "_ripple.esm-D7BIlIxG.js",
+      "_button.esm-JJ432yEX.js",
+      "_inputtext.esm-zp2zpZMt.js"
     ]
   },
-  "_MainLayout-BEoQ329Q.js": {
-    "file": "assets/MainLayout-BEoQ329Q.js",
+  "_MainLayout-CcQZUA24.js": {
+    "file": "assets/MainLayout-CcQZUA24.js",
     "name": "MainLayout",
     "imports": [
       "resources/js/app.jsx",
-      "_button.esm-DFguGT-4.js",
-      "_overlayservice.esm-CKjM5C2d.js",
-      "_index.esm-BqKDXvfN.js",
-      "_proxy-BwbhCJmw.js"
+      "_proxy-BOYG_2Zz.js",
+      "_dialog.esm-D5EBGr1g.js",
+      "_button.esm-JJ432yEX.js",
+      "_ripple.esm-D7BIlIxG.js",
+      "_overlayservice.esm-BFphrPuR.js"
     ]
   },
-  "_button.esm-DFguGT-4.js": {
-    "file": "assets/button.esm-DFguGT-4.js",
+  "_button.esm-JJ432yEX.js": {
+    "file": "assets/button.esm-JJ432yEX.js",
     "name": "button.esm",
     "imports": [
-      "resources/js/app.jsx"
+      "resources/js/app.jsx",
+      "_ripple.esm-D7BIlIxG.js"
     ]
   },
-  "_card.esm-DdluRyvv.js": {
-    "file": "assets/card.esm-DdluRyvv.js",
+  "_calendar.esm-C30OWF2F.js": {
+    "file": "assets/calendar.esm-C30OWF2F.js",
+    "name": "calendar.esm",
+    "imports": [
+      "resources/js/app.jsx",
+      "_button.esm-JJ432yEX.js",
+      "_ripple.esm-D7BIlIxG.js",
+      "_index.esm-j4UUYJb9.js",
+      "_index.esm-Dxx7Y3-P.js",
+      "_index.esm-8RwiMtC4.js",
+      "_inputtext.esm-zp2zpZMt.js",
+      "_overlayservice.esm-BFphrPuR.js",
+      "_index.esm-_W9kXlpd.js"
+    ]
+  },
+  "_card.esm-DyOAh_qj.js": {
+    "file": "assets/card.esm-DyOAh_qj.js",
     "name": "card.esm",
     "imports": [
       "resources/js/app.jsx",
-      "_button.esm-DFguGT-4.js"
+      "_ripple.esm-D7BIlIxG.js"
     ]
   },
-  "_chart.esm-C-wh3kSV.js": {
-    "file": "assets/chart.esm-C-wh3kSV.js",
+  "_chart.esm-D0fSyFYP.js": {
+    "file": "assets/chart.esm-D0fSyFYP.js",
     "name": "chart.esm",
     "imports": [
       "resources/js/app.jsx",
-      "_button.esm-DFguGT-4.js"
+      "_ripple.esm-D7BIlIxG.js"
     ],
     "dynamicImports": [
       "node_modules/.pnpm/chart.js@4.4.7/node_modules/chart.js/auto/auto.js"
     ]
   },
-  "_checkbox.esm-BcwXBRvs.js": {
-    "file": "assets/checkbox.esm-BcwXBRvs.js",
+  "_checkbox.esm-BtPXWo2M.js": {
+    "file": "assets/checkbox.esm-BtPXWo2M.js",
     "name": "checkbox.esm",
     "imports": [
       "resources/js/app.jsx",
-      "_button.esm-DFguGT-4.js",
-      "_index.esm-BqKDXvfN.js"
+      "_ripple.esm-D7BIlIxG.js",
+      "_index.esm-BX8FYfWh.js",
+      "_button.esm-JJ432yEX.js"
     ]
   },
-  "_column.esm-BW-_9exl.js": {
-    "file": "assets/column.esm-BW-_9exl.js",
+  "_column.esm-BlvIhsoP.js": {
+    "file": "assets/column.esm-BlvIhsoP.js",
     "name": "column.esm",
     "imports": [
       "resources/js/app.jsx",
-      "_button.esm-DFguGT-4.js",
-      "_inputtext.esm-CADYYRFm.js",
-      "_dropdown.esm-oe7r9Z3j.js",
-      "_index.esm-BqKDXvfN.js",
-      "_overlayservice.esm-CKjM5C2d.js"
+      "_ripple.esm-D7BIlIxG.js",
+      "_button.esm-JJ432yEX.js",
+      "_inputtext.esm-zp2zpZMt.js",
+      "_dropdown.esm-DOum7Bfj.js",
+      "_index.esm-BX8FYfWh.js",
+      "_index.esm-j4UUYJb9.js",
+      "_index.esm-8RwiMtC4.js",
+      "_index.esm-_W9kXlpd.js",
+      "_overlayservice.esm-BFphrPuR.js"
     ]
   },
-  "_dropdown.esm-oe7r9Z3j.js": {
-    "file": "assets/dropdown.esm-oe7r9Z3j.js",
+  "_dialog.esm-D5EBGr1g.js": {
+    "file": "assets/dialog.esm-D5EBGr1g.js",
+    "name": "dialog.esm",
+    "imports": [
+      "resources/js/app.jsx",
+      "_ripple.esm-D7BIlIxG.js",
+      "_index.esm-_W9kXlpd.js"
+    ]
+  },
+  "_dropdown.esm-DOum7Bfj.js": {
+    "file": "assets/dropdown.esm-DOum7Bfj.js",
     "name": "dropdown.esm",
     "imports": [
       "resources/js/app.jsx",
-      "_button.esm-DFguGT-4.js",
-      "_overlayservice.esm-CKjM5C2d.js",
-      "_index.esm-BqKDXvfN.js"
+      "_ripple.esm-D7BIlIxG.js",
+      "_index.esm-j4UUYJb9.js",
+      "_button.esm-JJ432yEX.js",
+      "_index.esm-_W9kXlpd.js",
+      "_overlayservice.esm-BFphrPuR.js",
+      "_index.esm-BX8FYfWh.js"
     ]
   },
-  "_index.esm-BqKDXvfN.js": {
-    "file": "assets/index.esm-BqKDXvfN.js",
+  "_index.esm-8RwiMtC4.js": {
+    "file": "assets/index.esm-8RwiMtC4.js",
     "name": "index.esm",
     "imports": [
       "resources/js/app.jsx",
-      "_button.esm-DFguGT-4.js"
+      "_ripple.esm-D7BIlIxG.js"
     ]
   },
-  "_index.esm-QW0zQmP6.js": {
-    "file": "assets/index.esm-QW0zQmP6.js",
+  "_index.esm-BX8FYfWh.js": {
+    "file": "assets/index.esm-BX8FYfWh.js",
     "name": "index.esm",
     "imports": [
       "resources/js/app.jsx",
-      "_button.esm-DFguGT-4.js"
+      "_ripple.esm-D7BIlIxG.js"
     ]
   },
-  "_inputicon.esm-D4VjHGLn.js": {
-    "file": "assets/inputicon.esm-D4VjHGLn.js",
+  "_index.esm-Ccpyq-gj.js": {
+    "file": "assets/index.esm-Ccpyq-gj.js",
+    "name": "index.esm",
+    "imports": [
+      "resources/js/app.jsx",
+      "_ripple.esm-D7BIlIxG.js"
+    ]
+  },
+  "_index.esm-Dxx7Y3-P.js": {
+    "file": "assets/index.esm-Dxx7Y3-P.js",
+    "name": "index.esm",
+    "imports": [
+      "resources/js/app.jsx",
+      "_ripple.esm-D7BIlIxG.js"
+    ]
+  },
+  "_index.esm-_W9kXlpd.js": {
+    "file": "assets/index.esm-_W9kXlpd.js",
+    "name": "index.esm",
+    "imports": [
+      "resources/js/app.jsx",
+      "_ripple.esm-D7BIlIxG.js"
+    ]
+  },
+  "_index.esm-j4UUYJb9.js": {
+    "file": "assets/index.esm-j4UUYJb9.js",
+    "name": "index.esm",
+    "imports": [
+      "resources/js/app.jsx",
+      "_ripple.esm-D7BIlIxG.js"
+    ]
+  },
+  "_inputicon.esm-Bird0GLT.js": {
+    "file": "assets/inputicon.esm-Bird0GLT.js",
     "name": "inputicon.esm",
     "imports": [
       "resources/js/app.jsx",
-      "_button.esm-DFguGT-4.js"
+      "_ripple.esm-D7BIlIxG.js"
     ]
   },
-  "_inputmask.esm-kSf7y-6v.js": {
-    "file": "assets/inputmask.esm-kSf7y-6v.js",
+  "_inputmask.esm-A-3TTPUh.js": {
+    "file": "assets/inputmask.esm-A-3TTPUh.js",
     "name": "inputmask.esm",
     "imports": [
       "resources/js/app.jsx",
-      "_button.esm-DFguGT-4.js",
-      "_inputtext.esm-CADYYRFm.js"
+      "_ripple.esm-D7BIlIxG.js",
+      "_inputtext.esm-zp2zpZMt.js"
     ]
   },
-  "_inputtext.esm-CADYYRFm.js": {
-    "file": "assets/inputtext.esm-CADYYRFm.js",
+  "_inputtext.esm-zp2zpZMt.js": {
+    "file": "assets/inputtext.esm-zp2zpZMt.js",
     "name": "inputtext.esm",
     "imports": [
       "resources/js/app.jsx",
-      "_button.esm-DFguGT-4.js"
+      "_ripple.esm-D7BIlIxG.js",
+      "_button.esm-JJ432yEX.js"
     ]
   },
-  "_inputtextarea.esm-CTkE1X3w.js": {
-    "file": "assets/inputtextarea.esm-CTkE1X3w.js",
+  "_inputtextarea.esm-C0KRLQVy.js": {
+    "file": "assets/inputtextarea.esm-C0KRLQVy.js",
     "name": "inputtextarea.esm",
     "imports": [
       "resources/js/app.jsx",
-      "_button.esm-DFguGT-4.js",
-      "_inputtext.esm-CADYYRFm.js"
+      "_ripple.esm-D7BIlIxG.js",
+      "_inputtext.esm-zp2zpZMt.js",
+      "_button.esm-JJ432yEX.js"
     ]
   },
-  "_menu.esm-CEY0kBYF.js": {
-    "file": "assets/menu.esm-CEY0kBYF.js",
+  "_menu.esm-AbE30fgd.js": {
+    "file": "assets/menu.esm-AbE30fgd.js",
     "name": "menu.esm",
     "imports": [
       "resources/js/app.jsx",
-      "_button.esm-DFguGT-4.js",
-      "_overlayservice.esm-CKjM5C2d.js"
+      "_ripple.esm-D7BIlIxG.js",
+      "_index.esm-_W9kXlpd.js",
+      "_overlayservice.esm-BFphrPuR.js"
     ]
   },
-  "_message.esm-C_E-egY6.js": {
-    "file": "assets/message.esm-C_E-egY6.js",
+  "_message.esm-BrukUpI0.js": {
+    "file": "assets/message.esm-BrukUpI0.js",
     "name": "message.esm",
     "imports": [
       "resources/js/app.jsx",
-      "_button.esm-DFguGT-4.js",
-      "_index.esm-BqKDXvfN.js",
-      "_MainLayout-BEoQ329Q.js"
+      "_ripple.esm-D7BIlIxG.js",
+      "_index.esm-BX8FYfWh.js",
+      "_index.esm-Ccpyq-gj.js"
     ]
   },
-  "_multiselect.esm-Ic7voCSL.js": {
-    "file": "assets/multiselect.esm-Ic7voCSL.js",
+  "_multiselect.esm-BZiGY6qu.js": {
+    "file": "assets/multiselect.esm-BZiGY6qu.js",
     "name": "multiselect.esm",
     "imports": [
       "resources/js/app.jsx",
-      "_button.esm-DFguGT-4.js",
-      "_dropdown.esm-oe7r9Z3j.js",
-      "_overlayservice.esm-CKjM5C2d.js",
-      "_MainLayout-BEoQ329Q.js",
-      "_index.esm-BqKDXvfN.js",
-      "_inputtext.esm-CADYYRFm.js"
+      "_ripple.esm-D7BIlIxG.js",
+      "_index.esm-j4UUYJb9.js",
+      "_button.esm-JJ432yEX.js",
+      "_index.esm-_W9kXlpd.js",
+      "_index.esm-Ccpyq-gj.js",
+      "_overlayservice.esm-BFphrPuR.js",
+      "_dropdown.esm-DOum7Bfj.js",
+      "_index.esm-BX8FYfWh.js",
+      "_inputtext.esm-zp2zpZMt.js"
     ]
   },
-  "_overlaypanel.esm-2Z6vJl8A.js": {
-    "file": "assets/overlaypanel.esm-2Z6vJl8A.js",
+  "_overlaypanel.esm-BvfoScnD.js": {
+    "file": "assets/overlaypanel.esm-BvfoScnD.js",
     "name": "overlaypanel.esm",
     "imports": [
       "resources/js/app.jsx",
-      "_button.esm-DFguGT-4.js",
-      "_overlayservice.esm-CKjM5C2d.js"
+      "_ripple.esm-D7BIlIxG.js",
+      "_index.esm-_W9kXlpd.js",
+      "_overlayservice.esm-BFphrPuR.js"
     ]
   },
-  "_overlayservice.esm-CKjM5C2d.js": {
-    "file": "assets/overlayservice.esm-CKjM5C2d.js",
+  "_overlayservice.esm-BFphrPuR.js": {
+    "file": "assets/overlayservice.esm-BFphrPuR.js",
     "name": "overlayservice.esm",
     "imports": [
-      "resources/js/app.jsx",
-      "_button.esm-DFguGT-4.js"
+      "resources/js/app.jsx"
     ]
   },
-  "_proxy-BwbhCJmw.js": {
-    "file": "assets/proxy-BwbhCJmw.js",
+  "_proxy-BOYG_2Zz.js": {
+    "file": "assets/proxy-BOYG_2Zz.js",
     "name": "proxy",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_tag.esm-D5uJ6bjy.js": {
-    "file": "assets/tag.esm-D5uJ6bjy.js",
+  "_ripple.esm-D7BIlIxG.js": {
+    "file": "assets/ripple.esm-D7BIlIxG.js",
+    "name": "ripple.esm",
+    "imports": [
+      "resources/js/app.jsx"
+    ]
+  },
+  "_tag.esm-DJQ0UBer.js": {
+    "file": "assets/tag.esm-DJQ0UBer.js",
     "name": "tag.esm",
     "imports": [
       "resources/js/app.jsx",
-      "_button.esm-DFguGT-4.js"
+      "_ripple.esm-D7BIlIxG.js"
     ]
   },
-  "_toolbar.esm-CjCMXuwv.js": {
-    "file": "assets/toolbar.esm-CjCMXuwv.js",
+  "_toolbar.esm-yVYl_p3W.js": {
+    "file": "assets/toolbar.esm-yVYl_p3W.js",
     "name": "toolbar.esm",
     "imports": [
       "resources/js/app.jsx",
-      "_button.esm-DFguGT-4.js"
+      "_ripple.esm-D7BIlIxG.js"
     ]
   },
   "node_modules/.pnpm/chart.js@4.4.7/node_modules/chart.js/auto/auto.js": {
@@ -235,700 +315,1065 @@
     "file": "assets/primeicons-C6QP2o4f.woff2",
     "src": "node_modules/.pnpm/primeicons@7.0.0/node_modules/primeicons/fonts/primeicons.woff2"
   },
+  "resources/js/Pages/Admin/Institutions/AcademicPeriods/Index.jsx": {
+    "file": "assets/Index-BzEcDH-J.js",
+    "name": "Index",
+    "src": "resources/js/Pages/Admin/Institutions/AcademicPeriods/Index.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.jsx",
+      "_MainLayout-CcQZUA24.js",
+      "_button.esm-JJ432yEX.js",
+      "_column.esm-BlvIhsoP.js",
+      "_message.esm-BrukUpI0.js",
+      "resources/js/Pages/Admin/Institutions/AcademicPeriods/Partials/AcademicPeriodForm.jsx",
+      "_proxy-BOYG_2Zz.js",
+      "_dialog.esm-D5EBGr1g.js",
+      "_ripple.esm-D7BIlIxG.js",
+      "_index.esm-_W9kXlpd.js",
+      "_overlayservice.esm-BFphrPuR.js",
+      "_inputtext.esm-zp2zpZMt.js",
+      "_dropdown.esm-DOum7Bfj.js",
+      "_index.esm-j4UUYJb9.js",
+      "_index.esm-BX8FYfWh.js",
+      "_index.esm-8RwiMtC4.js",
+      "_index.esm-Ccpyq-gj.js",
+      "_calendar.esm-C30OWF2F.js",
+      "_index.esm-Dxx7Y3-P.js",
+      "_checkbox.esm-BtPXWo2M.js"
+    ]
+  },
+  "resources/js/Pages/Admin/Institutions/AcademicPeriods/Partials/AcademicPeriodForm.jsx": {
+    "file": "assets/AcademicPeriodForm-B3J5F-7-.js",
+    "name": "AcademicPeriodForm",
+    "src": "resources/js/Pages/Admin/Institutions/AcademicPeriods/Partials/AcademicPeriodForm.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.jsx",
+      "_dialog.esm-D5EBGr1g.js",
+      "_button.esm-JJ432yEX.js",
+      "_calendar.esm-C30OWF2F.js",
+      "_checkbox.esm-BtPXWo2M.js",
+      "_ripple.esm-D7BIlIxG.js",
+      "_index.esm-_W9kXlpd.js",
+      "_index.esm-j4UUYJb9.js",
+      "_index.esm-Dxx7Y3-P.js",
+      "_index.esm-8RwiMtC4.js",
+      "_inputtext.esm-zp2zpZMt.js",
+      "_overlayservice.esm-BFphrPuR.js",
+      "_index.esm-BX8FYfWh.js"
+    ]
+  },
   "resources/js/Pages/Admin/Institutions/Create.jsx": {
-    "file": "assets/Create-rh05ShHk.js",
+    "file": "assets/Create-DY5Eiw2x.js",
     "name": "Create",
     "src": "resources/js/Pages/Admin/Institutions/Create.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_MainLayout-BEoQ329Q.js",
-      "_inputtext.esm-CADYYRFm.js",
-      "_button.esm-DFguGT-4.js",
-      "_checkbox.esm-BcwXBRvs.js",
-      "_inputicon.esm-D4VjHGLn.js",
-      "_inputmask.esm-kSf7y-6v.js",
-      "_overlayservice.esm-CKjM5C2d.js",
-      "_index.esm-BqKDXvfN.js",
-      "_proxy-BwbhCJmw.js"
+      "_MainLayout-CcQZUA24.js",
+      "_inputtext.esm-zp2zpZMt.js",
+      "_button.esm-JJ432yEX.js",
+      "_checkbox.esm-BtPXWo2M.js",
+      "_inputicon.esm-Bird0GLT.js",
+      "_inputmask.esm-A-3TTPUh.js",
+      "_proxy-BOYG_2Zz.js",
+      "_dialog.esm-D5EBGr1g.js",
+      "_ripple.esm-D7BIlIxG.js",
+      "_index.esm-_W9kXlpd.js",
+      "_overlayservice.esm-BFphrPuR.js",
+      "_index.esm-BX8FYfWh.js"
     ]
   },
   "resources/js/Pages/Admin/Institutions/Edit.jsx": {
-    "file": "assets/Edit-DvROpR_e.js",
+    "file": "assets/Edit-DkWpCDrL.js",
     "name": "Edit",
     "src": "resources/js/Pages/Admin/Institutions/Edit.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_MainLayout-BEoQ329Q.js",
-      "_inputtext.esm-CADYYRFm.js",
-      "_button.esm-DFguGT-4.js",
-      "_checkbox.esm-BcwXBRvs.js",
-      "_inputicon.esm-D4VjHGLn.js",
-      "_inputmask.esm-kSf7y-6v.js",
-      "_overlayservice.esm-CKjM5C2d.js",
-      "_index.esm-BqKDXvfN.js",
-      "_proxy-BwbhCJmw.js"
+      "_MainLayout-CcQZUA24.js",
+      "_inputtext.esm-zp2zpZMt.js",
+      "_button.esm-JJ432yEX.js",
+      "_checkbox.esm-BtPXWo2M.js",
+      "_inputicon.esm-Bird0GLT.js",
+      "_inputmask.esm-A-3TTPUh.js",
+      "_proxy-BOYG_2Zz.js",
+      "_dialog.esm-D5EBGr1g.js",
+      "_ripple.esm-D7BIlIxG.js",
+      "_index.esm-_W9kXlpd.js",
+      "_overlayservice.esm-BFphrPuR.js",
+      "_index.esm-BX8FYfWh.js"
     ]
   },
   "resources/js/Pages/Admin/Institutions/Index.jsx": {
-    "file": "assets/Index-BY7Y41zV.js",
+    "file": "assets/Index-D9lSblUG.js",
     "name": "Index",
     "src": "resources/js/Pages/Admin/Institutions/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_MainLayout-BEoQ329Q.js",
-      "_column.esm-BW-_9exl.js",
-      "_button.esm-DFguGT-4.js",
-      "_inputtext.esm-CADYYRFm.js",
-      "_dropdown.esm-oe7r9Z3j.js",
-      "_toolbar.esm-CjCMXuwv.js",
-      "_inputicon.esm-D4VjHGLn.js",
-      "_overlayservice.esm-CKjM5C2d.js",
-      "_index.esm-BqKDXvfN.js",
-      "_proxy-BwbhCJmw.js"
+      "_MainLayout-CcQZUA24.js",
+      "_column.esm-BlvIhsoP.js",
+      "_button.esm-JJ432yEX.js",
+      "_inputtext.esm-zp2zpZMt.js",
+      "_dropdown.esm-DOum7Bfj.js",
+      "_toolbar.esm-yVYl_p3W.js",
+      "_inputicon.esm-Bird0GLT.js",
+      "_proxy-BOYG_2Zz.js",
+      "_dialog.esm-D5EBGr1g.js",
+      "_ripple.esm-D7BIlIxG.js",
+      "_index.esm-_W9kXlpd.js",
+      "_overlayservice.esm-BFphrPuR.js",
+      "_index.esm-BX8FYfWh.js",
+      "_index.esm-j4UUYJb9.js",
+      "_index.esm-8RwiMtC4.js"
     ]
   },
   "resources/js/Pages/Admin/Institutions/Licenses/Index.jsx": {
-    "file": "assets/Index-xSaIH5_X.js",
+    "file": "assets/Index-hXt93tLE.js",
     "name": "Index",
     "src": "resources/js/Pages/Admin/Institutions/Licenses/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_MainLayout-BEoQ329Q.js",
-      "_column.esm-BW-_9exl.js",
-      "_button.esm-DFguGT-4.js",
-      "_overlayservice.esm-CKjM5C2d.js",
-      "_dropdown.esm-oe7r9Z3j.js",
-      "_index.esm-QW0zQmP6.js",
-      "_inputtext.esm-CADYYRFm.js",
-      "_inputtextarea.esm-CTkE1X3w.js",
-      "_checkbox.esm-BcwXBRvs.js",
-      "_toolbar.esm-CjCMXuwv.js",
-      "_inputicon.esm-D4VjHGLn.js",
-      "_index.esm-BqKDXvfN.js",
-      "_proxy-BwbhCJmw.js"
+      "_MainLayout-CcQZUA24.js",
+      "_column.esm-BlvIhsoP.js",
+      "_button.esm-JJ432yEX.js",
+      "_dialog.esm-D5EBGr1g.js",
+      "_calendar.esm-C30OWF2F.js",
+      "_inputtextarea.esm-C0KRLQVy.js",
+      "_inputtext.esm-zp2zpZMt.js",
+      "_checkbox.esm-BtPXWo2M.js",
+      "_toolbar.esm-yVYl_p3W.js",
+      "_inputicon.esm-Bird0GLT.js",
+      "_proxy-BOYG_2Zz.js",
+      "_ripple.esm-D7BIlIxG.js",
+      "_overlayservice.esm-BFphrPuR.js",
+      "_dropdown.esm-DOum7Bfj.js",
+      "_index.esm-j4UUYJb9.js",
+      "_index.esm-_W9kXlpd.js",
+      "_index.esm-BX8FYfWh.js",
+      "_index.esm-8RwiMtC4.js",
+      "_index.esm-Dxx7Y3-P.js"
     ]
   },
   "resources/js/Pages/Admin/Institutions/Show.jsx": {
-    "file": "assets/Show-xGEdNYPR.js",
+    "file": "assets/Show-DFF79w6B.js",
     "name": "Show",
     "src": "resources/js/Pages/Admin/Institutions/Show.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_MainLayout-BEoQ329Q.js",
-      "_card.esm-DdluRyvv.js",
-      "_button.esm-DFguGT-4.js",
-      "_tag.esm-D5uJ6bjy.js",
-      "_column.esm-BW-_9exl.js",
-      "_index.esm-QW0zQmP6.js",
-      "_overlayservice.esm-CKjM5C2d.js",
-      "_message.esm-C_E-egY6.js",
-      "_index.esm-BqKDXvfN.js",
-      "_proxy-BwbhCJmw.js",
-      "_inputtext.esm-CADYYRFm.js",
-      "_dropdown.esm-oe7r9Z3j.js"
+      "_MainLayout-CcQZUA24.js",
+      "_card.esm-DyOAh_qj.js",
+      "_button.esm-JJ432yEX.js",
+      "_tag.esm-DJQ0UBer.js",
+      "_ripple.esm-D7BIlIxG.js",
+      "_index.esm-Dxx7Y3-P.js",
+      "_index.esm-8RwiMtC4.js",
+      "_index.esm-_W9kXlpd.js",
+      "resources/js/Pages/Admin/Institutions/Show/ShowPageTabs/WorkingHoursTab.jsx",
+      "resources/js/Pages/Admin/Institutions/Show/ShowPageTabs/TeacherTab.jsx",
+      "resources/js/Pages/Admin/Institutions/Show/ShowPageTabs/StudentTab.jsx",
+      "resources/js/Pages/Admin/Institutions/Show/ShowPageTabs/AcademicPeriodTab.jsx",
+      "resources/js/Pages/Admin/Institutions/ShowPageTabs/CalendarTab.jsx",
+      "_proxy-BOYG_2Zz.js",
+      "_dialog.esm-D5EBGr1g.js",
+      "_overlayservice.esm-BFphrPuR.js",
+      "_message.esm-BrukUpI0.js",
+      "_index.esm-BX8FYfWh.js",
+      "_index.esm-Ccpyq-gj.js",
+      "_column.esm-BlvIhsoP.js",
+      "_inputtext.esm-zp2zpZMt.js",
+      "_dropdown.esm-DOum7Bfj.js",
+      "_index.esm-j4UUYJb9.js"
+    ]
+  },
+  "resources/js/Pages/Admin/Institutions/Show/ShowPageTabs/AcademicPeriodTab.jsx": {
+    "file": "assets/AcademicPeriodTab-D7vNIiEY.js",
+    "name": "AcademicPeriodTab",
+    "src": "resources/js/Pages/Admin/Institutions/Show/ShowPageTabs/AcademicPeriodTab.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.jsx",
+      "_button.esm-JJ432yEX.js",
+      "_card.esm-DyOAh_qj.js",
+      "_message.esm-BrukUpI0.js",
+      "_ripple.esm-D7BIlIxG.js",
+      "_index.esm-BX8FYfWh.js",
+      "_index.esm-Ccpyq-gj.js"
+    ]
+  },
+  "resources/js/Pages/Admin/Institutions/Show/ShowPageTabs/StudentTab.jsx": {
+    "file": "assets/StudentTab-QgdLG_3Q.js",
+    "name": "StudentTab",
+    "src": "resources/js/Pages/Admin/Institutions/Show/ShowPageTabs/StudentTab.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.jsx",
+      "_button.esm-JJ432yEX.js",
+      "_column.esm-BlvIhsoP.js",
+      "_ripple.esm-D7BIlIxG.js",
+      "_inputtext.esm-zp2zpZMt.js",
+      "_dropdown.esm-DOum7Bfj.js",
+      "_index.esm-j4UUYJb9.js",
+      "_index.esm-_W9kXlpd.js",
+      "_overlayservice.esm-BFphrPuR.js",
+      "_index.esm-BX8FYfWh.js",
+      "_index.esm-8RwiMtC4.js"
+    ]
+  },
+  "resources/js/Pages/Admin/Institutions/Show/ShowPageTabs/TeacherTab.jsx": {
+    "file": "assets/TeacherTab-C1_ZW_O7.js",
+    "name": "TeacherTab",
+    "src": "resources/js/Pages/Admin/Institutions/Show/ShowPageTabs/TeacherTab.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.jsx",
+      "_button.esm-JJ432yEX.js",
+      "_column.esm-BlvIhsoP.js",
+      "_ripple.esm-D7BIlIxG.js",
+      "_inputtext.esm-zp2zpZMt.js",
+      "_dropdown.esm-DOum7Bfj.js",
+      "_index.esm-j4UUYJb9.js",
+      "_index.esm-_W9kXlpd.js",
+      "_overlayservice.esm-BFphrPuR.js",
+      "_index.esm-BX8FYfWh.js",
+      "_index.esm-8RwiMtC4.js"
+    ]
+  },
+  "resources/js/Pages/Admin/Institutions/Show/ShowPageTabs/WorkingHoursTab.jsx": {
+    "file": "assets/WorkingHoursTab-CuQqFr4s.js",
+    "name": "WorkingHoursTab",
+    "src": "resources/js/Pages/Admin/Institutions/Show/ShowPageTabs/WorkingHoursTab.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.jsx",
+      "_button.esm-JJ432yEX.js",
+      "_card.esm-DyOAh_qj.js",
+      "_message.esm-BrukUpI0.js",
+      "_tag.esm-DJQ0UBer.js",
+      "_ripple.esm-D7BIlIxG.js",
+      "_index.esm-BX8FYfWh.js",
+      "_index.esm-Ccpyq-gj.js"
+    ]
+  },
+  "resources/js/Pages/Admin/Institutions/ShowPageTabs/CalendarTab.jsx": {
+    "file": "assets/CalendarTab-CKhBqdjp.js",
+    "name": "CalendarTab",
+    "src": "resources/js/Pages/Admin/Institutions/ShowPageTabs/CalendarTab.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.jsx",
+      "_ripple.esm-D7BIlIxG.js",
+      "_dialog.esm-D5EBGr1g.js",
+      "_index.esm-_W9kXlpd.js"
+    ]
+  },
+  "resources/js/Pages/Admin/Institutions/SpecialDays/ImportHolidaysForm.jsx": {
+    "file": "assets/ImportHolidaysForm-BciJCAGN.js",
+    "name": "ImportHolidaysForm",
+    "src": "resources/js/Pages/Admin/Institutions/SpecialDays/ImportHolidaysForm.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.jsx",
+      "_dialog.esm-D5EBGr1g.js",
+      "_button.esm-JJ432yEX.js",
+      "_calendar.esm-C30OWF2F.js",
+      "_ripple.esm-D7BIlIxG.js",
+      "_index.esm-_W9kXlpd.js",
+      "_index.esm-j4UUYJb9.js",
+      "_index.esm-Dxx7Y3-P.js",
+      "_index.esm-8RwiMtC4.js",
+      "_inputtext.esm-zp2zpZMt.js",
+      "_overlayservice.esm-BFphrPuR.js"
+    ]
+  },
+  "resources/js/Pages/Admin/Institutions/SpecialDays/Index.jsx": {
+    "file": "assets/Index-D_kR-oVI.js",
+    "name": "Index",
+    "src": "resources/js/Pages/Admin/Institutions/SpecialDays/Index.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.jsx",
+      "_MainLayout-CcQZUA24.js",
+      "_column.esm-BlvIhsoP.js",
+      "_button.esm-JJ432yEX.js",
+      "_toolbar.esm-yVYl_p3W.js",
+      "_inputicon.esm-Bird0GLT.js",
+      "_inputtext.esm-zp2zpZMt.js",
+      "_menu.esm-AbE30fgd.js",
+      "resources/js/Pages/Admin/Institutions/SpecialDays/SpecialDayForm.jsx",
+      "resources/js/Pages/Admin/Institutions/SpecialDays/ImportHolidaysForm.jsx",
+      "_dialog.esm-D5EBGr1g.js",
+      "_proxy-BOYG_2Zz.js",
+      "_ripple.esm-D7BIlIxG.js",
+      "_overlayservice.esm-BFphrPuR.js",
+      "_dropdown.esm-DOum7Bfj.js",
+      "_index.esm-j4UUYJb9.js",
+      "_index.esm-_W9kXlpd.js",
+      "_index.esm-BX8FYfWh.js",
+      "_index.esm-8RwiMtC4.js",
+      "_calendar.esm-C30OWF2F.js",
+      "_index.esm-Dxx7Y3-P.js",
+      "_inputtextarea.esm-C0KRLQVy.js",
+      "_checkbox.esm-BtPXWo2M.js"
+    ]
+  },
+  "resources/js/Pages/Admin/Institutions/SpecialDays/SpecialDayForm.jsx": {
+    "file": "assets/SpecialDayForm-BPNiUg9o.js",
+    "name": "SpecialDayForm",
+    "src": "resources/js/Pages/Admin/Institutions/SpecialDays/SpecialDayForm.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.jsx",
+      "_dialog.esm-D5EBGr1g.js",
+      "_button.esm-JJ432yEX.js",
+      "_calendar.esm-C30OWF2F.js",
+      "_inputtext.esm-zp2zpZMt.js",
+      "_inputtextarea.esm-C0KRLQVy.js",
+      "_checkbox.esm-BtPXWo2M.js",
+      "_ripple.esm-D7BIlIxG.js",
+      "_index.esm-_W9kXlpd.js",
+      "_index.esm-j4UUYJb9.js",
+      "_index.esm-Dxx7Y3-P.js",
+      "_index.esm-8RwiMtC4.js",
+      "_overlayservice.esm-BFphrPuR.js",
+      "_index.esm-BX8FYfWh.js"
     ]
   },
   "resources/js/Pages/Admin/Institutions/Students.jsx": {
-    "file": "assets/Students-C89X7UGL.js",
+    "file": "assets/Students-N32m8EEs.js",
     "name": "Students",
     "src": "resources/js/Pages/Admin/Institutions/Students.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_MainLayout-BEoQ329Q.js",
-      "_column.esm-BW-_9exl.js",
-      "_button.esm-DFguGT-4.js",
-      "_toolbar.esm-CjCMXuwv.js",
-      "_inputicon.esm-D4VjHGLn.js",
-      "_inputtext.esm-CADYYRFm.js",
-      "_overlaypanel.esm-2Z6vJl8A.js",
-      "_checkbox.esm-BcwXBRvs.js",
-      "_overlayservice.esm-CKjM5C2d.js",
-      "_index.esm-BqKDXvfN.js",
-      "_proxy-BwbhCJmw.js",
-      "_dropdown.esm-oe7r9Z3j.js"
+      "_MainLayout-CcQZUA24.js",
+      "_column.esm-BlvIhsoP.js",
+      "_button.esm-JJ432yEX.js",
+      "_toolbar.esm-yVYl_p3W.js",
+      "_inputicon.esm-Bird0GLT.js",
+      "_inputtext.esm-zp2zpZMt.js",
+      "_overlaypanel.esm-BvfoScnD.js",
+      "_checkbox.esm-BtPXWo2M.js",
+      "_ripple.esm-D7BIlIxG.js",
+      "_proxy-BOYG_2Zz.js",
+      "_dialog.esm-D5EBGr1g.js",
+      "_index.esm-_W9kXlpd.js",
+      "_overlayservice.esm-BFphrPuR.js",
+      "_dropdown.esm-DOum7Bfj.js",
+      "_index.esm-j4UUYJb9.js",
+      "_index.esm-BX8FYfWh.js",
+      "_index.esm-8RwiMtC4.js"
     ]
   },
   "resources/js/Pages/Admin/Institutions/Teachers.jsx": {
-    "file": "assets/Teachers-G_hyg1D0.js",
+    "file": "assets/Teachers-sHElVV0h.js",
     "name": "Teachers",
     "src": "resources/js/Pages/Admin/Institutions/Teachers.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_MainLayout-BEoQ329Q.js",
-      "_button.esm-DFguGT-4.js",
-      "_column.esm-BW-_9exl.js",
-      "_overlayservice.esm-CKjM5C2d.js",
-      "_dropdown.esm-oe7r9Z3j.js",
-      "_inputtextarea.esm-CTkE1X3w.js",
-      "_toolbar.esm-CjCMXuwv.js",
-      "_inputicon.esm-D4VjHGLn.js",
-      "_inputtext.esm-CADYYRFm.js",
-      "_index.esm-BqKDXvfN.js",
-      "_proxy-BwbhCJmw.js"
+      "_MainLayout-CcQZUA24.js",
+      "_button.esm-JJ432yEX.js",
+      "_column.esm-BlvIhsoP.js",
+      "_dialog.esm-D5EBGr1g.js",
+      "_dropdown.esm-DOum7Bfj.js",
+      "_inputtextarea.esm-C0KRLQVy.js",
+      "_toolbar.esm-yVYl_p3W.js",
+      "_inputicon.esm-Bird0GLT.js",
+      "_inputtext.esm-zp2zpZMt.js",
+      "_proxy-BOYG_2Zz.js",
+      "_ripple.esm-D7BIlIxG.js",
+      "_overlayservice.esm-BFphrPuR.js",
+      "_index.esm-BX8FYfWh.js",
+      "_index.esm-j4UUYJb9.js",
+      "_index.esm-8RwiMtC4.js",
+      "_index.esm-_W9kXlpd.js"
     ]
   },
   "resources/js/Pages/Admin/Institutions/WorkingHours/Index.jsx": {
-    "file": "assets/Index-BzDGyvp2.js",
+    "file": "assets/Index-DLP64LMs.js",
     "name": "Index",
     "src": "resources/js/Pages/Admin/Institutions/WorkingHours/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_MainLayout-BEoQ329Q.js",
-      "_button.esm-DFguGT-4.js",
-      "_card.esm-DdluRyvv.js",
-      "_menu.esm-CEY0kBYF.js",
-      "_tag.esm-D5uJ6bjy.js",
+      "_MainLayout-CcQZUA24.js",
+      "_button.esm-JJ432yEX.js",
+      "_card.esm-DyOAh_qj.js",
+      "_menu.esm-AbE30fgd.js",
+      "_tag.esm-DJQ0UBer.js",
       "resources/js/Pages/Admin/Institutions/WorkingHours/Partials/WorkingDayForm.jsx",
       "resources/js/Pages/Admin/Institutions/WorkingHours/Partials/SlotForm.jsx",
       "resources/js/Pages/Admin/Institutions/WorkingHours/Partials/SlotEditForm.jsx",
-      "_message.esm-C_E-egY6.js",
-      "_overlayservice.esm-CKjM5C2d.js",
-      "_index.esm-BqKDXvfN.js",
-      "_proxy-BwbhCJmw.js",
-      "_inputtext.esm-CADYYRFm.js",
-      "_dropdown.esm-oe7r9Z3j.js",
-      "_checkbox.esm-BcwXBRvs.js"
+      "_message.esm-BrukUpI0.js",
+      "_proxy-BOYG_2Zz.js",
+      "_dialog.esm-D5EBGr1g.js",
+      "_ripple.esm-D7BIlIxG.js",
+      "_index.esm-_W9kXlpd.js",
+      "_overlayservice.esm-BFphrPuR.js",
+      "_inputtext.esm-zp2zpZMt.js",
+      "_dropdown.esm-DOum7Bfj.js",
+      "_index.esm-j4UUYJb9.js",
+      "_index.esm-BX8FYfWh.js",
+      "_checkbox.esm-BtPXWo2M.js",
+      "_index.esm-Ccpyq-gj.js"
     ]
   },
   "resources/js/Pages/Admin/Institutions/WorkingHours/Partials/SlotEditForm.jsx": {
-    "file": "assets/SlotEditForm-DA0qxiRp.js",
+    "file": "assets/SlotEditForm-Dn1OAhL8.js",
     "name": "SlotEditForm",
     "src": "resources/js/Pages/Admin/Institutions/WorkingHours/Partials/SlotEditForm.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_overlayservice.esm-CKjM5C2d.js",
-      "_button.esm-DFguGT-4.js",
-      "_inputtext.esm-CADYYRFm.js",
-      "_dropdown.esm-oe7r9Z3j.js",
-      "_index.esm-BqKDXvfN.js"
+      "_dialog.esm-D5EBGr1g.js",
+      "_button.esm-JJ432yEX.js",
+      "_inputtext.esm-zp2zpZMt.js",
+      "_dropdown.esm-DOum7Bfj.js",
+      "_ripple.esm-D7BIlIxG.js",
+      "_index.esm-_W9kXlpd.js",
+      "_index.esm-j4UUYJb9.js",
+      "_overlayservice.esm-BFphrPuR.js",
+      "_index.esm-BX8FYfWh.js"
     ]
   },
   "resources/js/Pages/Admin/Institutions/WorkingHours/Partials/SlotForm.jsx": {
-    "file": "assets/SlotForm-BjssUGRe.js",
+    "file": "assets/SlotForm-86yW4PAd.js",
     "name": "SlotForm",
     "src": "resources/js/Pages/Admin/Institutions/WorkingHours/Partials/SlotForm.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_overlayservice.esm-CKjM5C2d.js",
-      "_button.esm-DFguGT-4.js",
-      "_inputtext.esm-CADYYRFm.js",
-      "_dropdown.esm-oe7r9Z3j.js",
-      "_index.esm-BqKDXvfN.js"
+      "_dialog.esm-D5EBGr1g.js",
+      "_button.esm-JJ432yEX.js",
+      "_inputtext.esm-zp2zpZMt.js",
+      "_dropdown.esm-DOum7Bfj.js",
+      "_ripple.esm-D7BIlIxG.js",
+      "_index.esm-_W9kXlpd.js",
+      "_index.esm-j4UUYJb9.js",
+      "_overlayservice.esm-BFphrPuR.js",
+      "_index.esm-BX8FYfWh.js"
     ]
   },
   "resources/js/Pages/Admin/Institutions/WorkingHours/Partials/WorkingDayForm.jsx": {
-    "file": "assets/WorkingDayForm-Bb1GGgO7.js",
+    "file": "assets/WorkingDayForm-CAgqqf1C.js",
     "name": "WorkingDayForm",
     "src": "resources/js/Pages/Admin/Institutions/WorkingHours/Partials/WorkingDayForm.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_overlayservice.esm-CKjM5C2d.js",
-      "_button.esm-DFguGT-4.js",
-      "_inputtext.esm-CADYYRFm.js",
-      "_dropdown.esm-oe7r9Z3j.js",
-      "_checkbox.esm-BcwXBRvs.js",
-      "_index.esm-BqKDXvfN.js"
+      "_dialog.esm-D5EBGr1g.js",
+      "_button.esm-JJ432yEX.js",
+      "_inputtext.esm-zp2zpZMt.js",
+      "_dropdown.esm-DOum7Bfj.js",
+      "_checkbox.esm-BtPXWo2M.js",
+      "_ripple.esm-D7BIlIxG.js",
+      "_index.esm-_W9kXlpd.js",
+      "_index.esm-j4UUYJb9.js",
+      "_overlayservice.esm-BFphrPuR.js",
+      "_index.esm-BX8FYfWh.js"
     ]
   },
   "resources/js/Pages/Admin/Lessons/Create.jsx": {
-    "file": "assets/Create-BrIPmcie.js",
+    "file": "assets/Create-C4sip-zD.js",
     "name": "Create",
     "src": "resources/js/Pages/Admin/Lessons/Create.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_MainLayout-BEoQ329Q.js",
-      "_inputtext.esm-CADYYRFm.js",
-      "_button.esm-DFguGT-4.js",
-      "_checkbox.esm-BcwXBRvs.js",
-      "_inputicon.esm-D4VjHGLn.js",
-      "_card.esm-DdluRyvv.js",
-      "_GradeSelect-ClQ72eSq.js",
-      "_overlayservice.esm-CKjM5C2d.js",
-      "_index.esm-BqKDXvfN.js",
-      "_proxy-BwbhCJmw.js",
-      "_dropdown.esm-oe7r9Z3j.js",
-      "_multiselect.esm-Ic7voCSL.js"
+      "_MainLayout-CcQZUA24.js",
+      "_inputtext.esm-zp2zpZMt.js",
+      "_button.esm-JJ432yEX.js",
+      "_checkbox.esm-BtPXWo2M.js",
+      "_inputicon.esm-Bird0GLT.js",
+      "_card.esm-DyOAh_qj.js",
+      "_GradeSelect-DYEBkRBK.js",
+      "_proxy-BOYG_2Zz.js",
+      "_dialog.esm-D5EBGr1g.js",
+      "_ripple.esm-D7BIlIxG.js",
+      "_index.esm-_W9kXlpd.js",
+      "_overlayservice.esm-BFphrPuR.js",
+      "_index.esm-BX8FYfWh.js",
+      "_dropdown.esm-DOum7Bfj.js",
+      "_index.esm-j4UUYJb9.js",
+      "_multiselect.esm-BZiGY6qu.js",
+      "_index.esm-Ccpyq-gj.js"
     ]
   },
   "resources/js/Pages/Admin/Lessons/Edit.jsx": {
-    "file": "assets/Edit-ChQcBdmR.js",
+    "file": "assets/Edit-Pa2GotvH.js",
     "name": "Edit",
     "src": "resources/js/Pages/Admin/Lessons/Edit.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_MainLayout-BEoQ329Q.js",
-      "_inputtext.esm-CADYYRFm.js",
-      "_button.esm-DFguGT-4.js",
-      "_checkbox.esm-BcwXBRvs.js",
-      "_inputicon.esm-D4VjHGLn.js",
-      "_card.esm-DdluRyvv.js",
-      "_GradeSelect-ClQ72eSq.js",
-      "_overlayservice.esm-CKjM5C2d.js",
-      "_index.esm-BqKDXvfN.js",
-      "_proxy-BwbhCJmw.js",
-      "_dropdown.esm-oe7r9Z3j.js",
-      "_multiselect.esm-Ic7voCSL.js"
+      "_MainLayout-CcQZUA24.js",
+      "_inputtext.esm-zp2zpZMt.js",
+      "_button.esm-JJ432yEX.js",
+      "_checkbox.esm-BtPXWo2M.js",
+      "_inputicon.esm-Bird0GLT.js",
+      "_card.esm-DyOAh_qj.js",
+      "_GradeSelect-DYEBkRBK.js",
+      "_proxy-BOYG_2Zz.js",
+      "_dialog.esm-D5EBGr1g.js",
+      "_ripple.esm-D7BIlIxG.js",
+      "_index.esm-_W9kXlpd.js",
+      "_overlayservice.esm-BFphrPuR.js",
+      "_index.esm-BX8FYfWh.js",
+      "_dropdown.esm-DOum7Bfj.js",
+      "_index.esm-j4UUYJb9.js",
+      "_multiselect.esm-BZiGY6qu.js",
+      "_index.esm-Ccpyq-gj.js"
     ]
   },
   "resources/js/Pages/Admin/Lessons/Index.jsx": {
-    "file": "assets/Index-CYGmU1BE.js",
+    "file": "assets/Index-QDFO6kJc.js",
     "name": "Index",
     "src": "resources/js/Pages/Admin/Lessons/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_MainLayout-BEoQ329Q.js",
-      "_column.esm-BW-_9exl.js",
-      "_button.esm-DFguGT-4.js",
-      "_toolbar.esm-CjCMXuwv.js",
-      "_inputicon.esm-D4VjHGLn.js",
-      "_inputtext.esm-CADYYRFm.js",
-      "_overlaypanel.esm-2Z6vJl8A.js",
-      "_checkbox.esm-BcwXBRvs.js",
-      "_menu.esm-CEY0kBYF.js",
-      "_overlayservice.esm-CKjM5C2d.js",
-      "_index.esm-BqKDXvfN.js",
-      "_proxy-BwbhCJmw.js",
-      "_dropdown.esm-oe7r9Z3j.js"
+      "_MainLayout-CcQZUA24.js",
+      "_column.esm-BlvIhsoP.js",
+      "_button.esm-JJ432yEX.js",
+      "_toolbar.esm-yVYl_p3W.js",
+      "_inputicon.esm-Bird0GLT.js",
+      "_inputtext.esm-zp2zpZMt.js",
+      "_overlaypanel.esm-BvfoScnD.js",
+      "_checkbox.esm-BtPXWo2M.js",
+      "_ripple.esm-D7BIlIxG.js",
+      "_menu.esm-AbE30fgd.js",
+      "_proxy-BOYG_2Zz.js",
+      "_dialog.esm-D5EBGr1g.js",
+      "_index.esm-_W9kXlpd.js",
+      "_overlayservice.esm-BFphrPuR.js",
+      "_dropdown.esm-DOum7Bfj.js",
+      "_index.esm-j4UUYJb9.js",
+      "_index.esm-BX8FYfWh.js",
+      "_index.esm-8RwiMtC4.js"
     ]
   },
   "resources/js/Pages/Admin/Students/Create.jsx": {
-    "file": "assets/Create-C9RLJsxA.js",
+    "file": "assets/Create-zsBCrf5F.js",
     "name": "Create",
     "src": "resources/js/Pages/Admin/Students/Create.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_MainLayout-BEoQ329Q.js",
-      "_inputtext.esm-CADYYRFm.js",
-      "_button.esm-DFguGT-4.js",
-      "_inputtextarea.esm-CTkE1X3w.js",
-      "_inputicon.esm-D4VjHGLn.js",
-      "_card.esm-DdluRyvv.js",
-      "_inputmask.esm-kSf7y-6v.js",
-      "_dropdown.esm-oe7r9Z3j.js",
-      "_GradeSelect-ClQ72eSq.js",
-      "_overlayservice.esm-CKjM5C2d.js",
-      "_index.esm-BqKDXvfN.js",
-      "_proxy-BwbhCJmw.js",
-      "_multiselect.esm-Ic7voCSL.js"
+      "_MainLayout-CcQZUA24.js",
+      "_inputtext.esm-zp2zpZMt.js",
+      "_button.esm-JJ432yEX.js",
+      "_inputtextarea.esm-C0KRLQVy.js",
+      "_inputicon.esm-Bird0GLT.js",
+      "_card.esm-DyOAh_qj.js",
+      "_inputmask.esm-A-3TTPUh.js",
+      "_dropdown.esm-DOum7Bfj.js",
+      "_GradeSelect-DYEBkRBK.js",
+      "_proxy-BOYG_2Zz.js",
+      "_dialog.esm-D5EBGr1g.js",
+      "_ripple.esm-D7BIlIxG.js",
+      "_index.esm-_W9kXlpd.js",
+      "_overlayservice.esm-BFphrPuR.js",
+      "_index.esm-j4UUYJb9.js",
+      "_index.esm-BX8FYfWh.js",
+      "_multiselect.esm-BZiGY6qu.js",
+      "_index.esm-Ccpyq-gj.js"
     ]
   },
   "resources/js/Pages/Admin/Students/Edit.jsx": {
-    "file": "assets/Edit-IlMzxW9w.js",
+    "file": "assets/Edit-CPBtuyak.js",
     "name": "Edit",
     "src": "resources/js/Pages/Admin/Students/Edit.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_MainLayout-BEoQ329Q.js",
-      "_inputtext.esm-CADYYRFm.js",
-      "_button.esm-DFguGT-4.js",
-      "_inputtextarea.esm-CTkE1X3w.js",
-      "_inputicon.esm-D4VjHGLn.js",
-      "_card.esm-DdluRyvv.js",
-      "_inputmask.esm-kSf7y-6v.js",
-      "_dropdown.esm-oe7r9Z3j.js",
-      "_checkbox.esm-BcwXBRvs.js",
-      "_GradeSelect-ClQ72eSq.js",
-      "_overlayservice.esm-CKjM5C2d.js",
-      "_index.esm-BqKDXvfN.js",
-      "_proxy-BwbhCJmw.js",
-      "_multiselect.esm-Ic7voCSL.js"
+      "_MainLayout-CcQZUA24.js",
+      "_inputtext.esm-zp2zpZMt.js",
+      "_button.esm-JJ432yEX.js",
+      "_inputtextarea.esm-C0KRLQVy.js",
+      "_inputicon.esm-Bird0GLT.js",
+      "_card.esm-DyOAh_qj.js",
+      "_inputmask.esm-A-3TTPUh.js",
+      "_dropdown.esm-DOum7Bfj.js",
+      "_checkbox.esm-BtPXWo2M.js",
+      "_GradeSelect-DYEBkRBK.js",
+      "_proxy-BOYG_2Zz.js",
+      "_dialog.esm-D5EBGr1g.js",
+      "_ripple.esm-D7BIlIxG.js",
+      "_index.esm-_W9kXlpd.js",
+      "_overlayservice.esm-BFphrPuR.js",
+      "_index.esm-j4UUYJb9.js",
+      "_index.esm-BX8FYfWh.js",
+      "_multiselect.esm-BZiGY6qu.js",
+      "_index.esm-Ccpyq-gj.js"
     ]
   },
   "resources/js/Pages/Admin/Students/Index.jsx": {
-    "file": "assets/Index-vYiEGfRu.js",
+    "file": "assets/Index-BAeXLm9e.js",
     "name": "Index",
     "src": "resources/js/Pages/Admin/Students/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_MainLayout-BEoQ329Q.js",
-      "_column.esm-BW-_9exl.js",
-      "_button.esm-DFguGT-4.js",
-      "_toolbar.esm-CjCMXuwv.js",
-      "_inputicon.esm-D4VjHGLn.js",
-      "_inputtext.esm-CADYYRFm.js",
-      "_overlaypanel.esm-2Z6vJl8A.js",
-      "_checkbox.esm-BcwXBRvs.js",
-      "_overlayservice.esm-CKjM5C2d.js",
-      "_index.esm-BqKDXvfN.js",
-      "_proxy-BwbhCJmw.js",
-      "_dropdown.esm-oe7r9Z3j.js"
+      "_MainLayout-CcQZUA24.js",
+      "_column.esm-BlvIhsoP.js",
+      "_button.esm-JJ432yEX.js",
+      "_toolbar.esm-yVYl_p3W.js",
+      "_inputicon.esm-Bird0GLT.js",
+      "_inputtext.esm-zp2zpZMt.js",
+      "_overlaypanel.esm-BvfoScnD.js",
+      "_checkbox.esm-BtPXWo2M.js",
+      "_ripple.esm-D7BIlIxG.js",
+      "_proxy-BOYG_2Zz.js",
+      "_dialog.esm-D5EBGr1g.js",
+      "_index.esm-_W9kXlpd.js",
+      "_overlayservice.esm-BFphrPuR.js",
+      "_dropdown.esm-DOum7Bfj.js",
+      "_index.esm-j4UUYJb9.js",
+      "_index.esm-BX8FYfWh.js",
+      "_index.esm-8RwiMtC4.js"
     ]
   },
   "resources/js/Pages/Admin/Students/Show.jsx": {
-    "file": "assets/Show-BZfDm6Zd.js",
+    "file": "assets/Show-DbMZRZ3K.js",
     "name": "Show",
     "src": "resources/js/Pages/Admin/Students/Show.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_MainLayout-BEoQ329Q.js",
-      "_card.esm-DdluRyvv.js",
-      "_button.esm-DFguGT-4.js",
-      "_tag.esm-D5uJ6bjy.js",
-      "_chart.esm-C-wh3kSV.js",
-      "_overlayservice.esm-CKjM5C2d.js",
-      "_index.esm-BqKDXvfN.js",
-      "_proxy-BwbhCJmw.js"
+      "_MainLayout-CcQZUA24.js",
+      "_card.esm-DyOAh_qj.js",
+      "_button.esm-JJ432yEX.js",
+      "_tag.esm-DJQ0UBer.js",
+      "_chart.esm-D0fSyFYP.js",
+      "_proxy-BOYG_2Zz.js",
+      "_dialog.esm-D5EBGr1g.js",
+      "_ripple.esm-D7BIlIxG.js",
+      "_index.esm-_W9kXlpd.js",
+      "_overlayservice.esm-BFphrPuR.js"
     ]
   },
   "resources/js/Pages/Admin/Teachers/Create.jsx": {
-    "file": "assets/Create-B78wmfpg.js",
+    "file": "assets/Create-BKE4oX2d.js",
     "name": "Create",
     "src": "resources/js/Pages/Admin/Teachers/Create.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_MainLayout-BEoQ329Q.js",
-      "_inputtext.esm-CADYYRFm.js",
-      "_button.esm-DFguGT-4.js",
-      "_inputtextarea.esm-CTkE1X3w.js",
-      "_checkbox.esm-BcwXBRvs.js",
-      "_inputicon.esm-D4VjHGLn.js",
-      "_card.esm-DdluRyvv.js",
-      "_inputmask.esm-kSf7y-6v.js",
-      "_LessonSelect-Wnf5y66-.js",
-      "_overlayservice.esm-CKjM5C2d.js",
-      "_index.esm-BqKDXvfN.js",
-      "_proxy-BwbhCJmw.js",
-      "_dropdown.esm-oe7r9Z3j.js",
-      "_multiselect.esm-Ic7voCSL.js"
+      "_MainLayout-CcQZUA24.js",
+      "_inputtext.esm-zp2zpZMt.js",
+      "_button.esm-JJ432yEX.js",
+      "_inputtextarea.esm-C0KRLQVy.js",
+      "_checkbox.esm-BtPXWo2M.js",
+      "_inputicon.esm-Bird0GLT.js",
+      "_card.esm-DyOAh_qj.js",
+      "_inputmask.esm-A-3TTPUh.js",
+      "_LessonSelect-Co9TNZJa.js",
+      "_proxy-BOYG_2Zz.js",
+      "_dialog.esm-D5EBGr1g.js",
+      "_ripple.esm-D7BIlIxG.js",
+      "_index.esm-_W9kXlpd.js",
+      "_overlayservice.esm-BFphrPuR.js",
+      "_index.esm-BX8FYfWh.js",
+      "_dropdown.esm-DOum7Bfj.js",
+      "_index.esm-j4UUYJb9.js",
+      "_multiselect.esm-BZiGY6qu.js",
+      "_index.esm-Ccpyq-gj.js"
     ]
   },
   "resources/js/Pages/Admin/Teachers/Edit.jsx": {
-    "file": "assets/Edit-CK88gU7T.js",
+    "file": "assets/Edit-gi5O7z9r.js",
     "name": "Edit",
     "src": "resources/js/Pages/Admin/Teachers/Edit.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_MainLayout-BEoQ329Q.js",
-      "_inputtext.esm-CADYYRFm.js",
-      "_button.esm-DFguGT-4.js",
-      "_inputtextarea.esm-CTkE1X3w.js",
-      "_checkbox.esm-BcwXBRvs.js",
-      "_inputicon.esm-D4VjHGLn.js",
-      "_card.esm-DdluRyvv.js",
-      "_inputmask.esm-kSf7y-6v.js",
-      "_LessonSelect-Wnf5y66-.js",
-      "_overlayservice.esm-CKjM5C2d.js",
-      "_index.esm-BqKDXvfN.js",
-      "_proxy-BwbhCJmw.js",
-      "_dropdown.esm-oe7r9Z3j.js",
-      "_multiselect.esm-Ic7voCSL.js"
+      "_MainLayout-CcQZUA24.js",
+      "_inputtext.esm-zp2zpZMt.js",
+      "_button.esm-JJ432yEX.js",
+      "_inputtextarea.esm-C0KRLQVy.js",
+      "_checkbox.esm-BtPXWo2M.js",
+      "_inputicon.esm-Bird0GLT.js",
+      "_card.esm-DyOAh_qj.js",
+      "_inputmask.esm-A-3TTPUh.js",
+      "_LessonSelect-Co9TNZJa.js",
+      "_proxy-BOYG_2Zz.js",
+      "_dialog.esm-D5EBGr1g.js",
+      "_ripple.esm-D7BIlIxG.js",
+      "_index.esm-_W9kXlpd.js",
+      "_overlayservice.esm-BFphrPuR.js",
+      "_index.esm-BX8FYfWh.js",
+      "_dropdown.esm-DOum7Bfj.js",
+      "_index.esm-j4UUYJb9.js",
+      "_multiselect.esm-BZiGY6qu.js",
+      "_index.esm-Ccpyq-gj.js"
     ]
   },
   "resources/js/Pages/Admin/Teachers/Index.jsx": {
-    "file": "assets/Index-x_GIlQTb.js",
+    "file": "assets/Index-Zr6ZKpTv.js",
     "name": "Index",
     "src": "resources/js/Pages/Admin/Teachers/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_MainLayout-BEoQ329Q.js",
-      "_column.esm-BW-_9exl.js",
-      "_button.esm-DFguGT-4.js",
-      "_toolbar.esm-CjCMXuwv.js",
-      "_inputicon.esm-D4VjHGLn.js",
-      "_inputtext.esm-CADYYRFm.js",
-      "_overlaypanel.esm-2Z6vJl8A.js",
-      "_checkbox.esm-BcwXBRvs.js",
-      "_overlayservice.esm-CKjM5C2d.js",
-      "_index.esm-BqKDXvfN.js",
-      "_proxy-BwbhCJmw.js",
-      "_dropdown.esm-oe7r9Z3j.js"
+      "_MainLayout-CcQZUA24.js",
+      "_column.esm-BlvIhsoP.js",
+      "_button.esm-JJ432yEX.js",
+      "_toolbar.esm-yVYl_p3W.js",
+      "_inputicon.esm-Bird0GLT.js",
+      "_inputtext.esm-zp2zpZMt.js",
+      "_overlaypanel.esm-BvfoScnD.js",
+      "_checkbox.esm-BtPXWo2M.js",
+      "_ripple.esm-D7BIlIxG.js",
+      "_proxy-BOYG_2Zz.js",
+      "_dialog.esm-D5EBGr1g.js",
+      "_index.esm-_W9kXlpd.js",
+      "_overlayservice.esm-BFphrPuR.js",
+      "_dropdown.esm-DOum7Bfj.js",
+      "_index.esm-j4UUYJb9.js",
+      "_index.esm-BX8FYfWh.js",
+      "_index.esm-8RwiMtC4.js"
     ]
   },
   "resources/js/Pages/Admin/Teachers/Institutions.jsx": {
-    "file": "assets/Institutions-_T5sAm-C.js",
+    "file": "assets/Institutions-BbZ6UYCy.js",
     "name": "Institutions",
     "src": "resources/js/Pages/Admin/Teachers/Institutions.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_MainLayout-BEoQ329Q.js",
-      "_button.esm-DFguGT-4.js",
-      "_column.esm-BW-_9exl.js",
-      "_overlayservice.esm-CKjM5C2d.js",
-      "_dropdown.esm-oe7r9Z3j.js",
-      "_inputtextarea.esm-CTkE1X3w.js",
-      "_toolbar.esm-CjCMXuwv.js",
-      "_inputicon.esm-D4VjHGLn.js",
-      "_inputtext.esm-CADYYRFm.js",
-      "_index.esm-BqKDXvfN.js",
-      "_proxy-BwbhCJmw.js"
+      "_MainLayout-CcQZUA24.js",
+      "_button.esm-JJ432yEX.js",
+      "_column.esm-BlvIhsoP.js",
+      "_dialog.esm-D5EBGr1g.js",
+      "_dropdown.esm-DOum7Bfj.js",
+      "_inputtextarea.esm-C0KRLQVy.js",
+      "_toolbar.esm-yVYl_p3W.js",
+      "_inputicon.esm-Bird0GLT.js",
+      "_inputtext.esm-zp2zpZMt.js",
+      "_proxy-BOYG_2Zz.js",
+      "_ripple.esm-D7BIlIxG.js",
+      "_overlayservice.esm-BFphrPuR.js",
+      "_index.esm-BX8FYfWh.js",
+      "_index.esm-j4UUYJb9.js",
+      "_index.esm-8RwiMtC4.js",
+      "_index.esm-_W9kXlpd.js"
     ]
   },
   "resources/js/Pages/Admin/Teachers/Show.jsx": {
-    "file": "assets/Show-0Pfq1VeZ.js",
+    "file": "assets/Show-CH26cueW.js",
     "name": "Show",
     "src": "resources/js/Pages/Admin/Teachers/Show.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_MainLayout-BEoQ329Q.js",
-      "_card.esm-DdluRyvv.js",
-      "_button.esm-DFguGT-4.js",
-      "_tag.esm-D5uJ6bjy.js",
-      "_column.esm-BW-_9exl.js",
-      "_inputicon.esm-D4VjHGLn.js",
-      "_inputtext.esm-CADYYRFm.js",
-      "_overlayservice.esm-CKjM5C2d.js",
-      "_index.esm-BqKDXvfN.js",
-      "_proxy-BwbhCJmw.js",
-      "_dropdown.esm-oe7r9Z3j.js"
+      "_MainLayout-CcQZUA24.js",
+      "_card.esm-DyOAh_qj.js",
+      "_button.esm-JJ432yEX.js",
+      "_tag.esm-DJQ0UBer.js",
+      "_column.esm-BlvIhsoP.js",
+      "_inputicon.esm-Bird0GLT.js",
+      "_inputtext.esm-zp2zpZMt.js",
+      "_proxy-BOYG_2Zz.js",
+      "_dialog.esm-D5EBGr1g.js",
+      "_ripple.esm-D7BIlIxG.js",
+      "_index.esm-_W9kXlpd.js",
+      "_overlayservice.esm-BFphrPuR.js",
+      "_dropdown.esm-DOum7Bfj.js",
+      "_index.esm-j4UUYJb9.js",
+      "_index.esm-BX8FYfWh.js",
+      "_index.esm-8RwiMtC4.js"
     ]
   },
   "resources/js/Pages/Admin/Teachers/Students.jsx": {
-    "file": "assets/Students-CtprL2mP.js",
+    "file": "assets/Students-ClsujOxf.js",
     "name": "Students",
     "src": "resources/js/Pages/Admin/Teachers/Students.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_MainLayout-BEoQ329Q.js",
-      "_button.esm-DFguGT-4.js",
-      "_column.esm-BW-_9exl.js",
-      "_inputicon.esm-D4VjHGLn.js",
-      "_inputtext.esm-CADYYRFm.js",
-      "_overlayservice.esm-CKjM5C2d.js",
-      "_multiselect.esm-Ic7voCSL.js",
-      "_toolbar.esm-CjCMXuwv.js",
-      "_index.esm-BqKDXvfN.js",
-      "_proxy-BwbhCJmw.js",
-      "_dropdown.esm-oe7r9Z3j.js"
+      "_MainLayout-CcQZUA24.js",
+      "_button.esm-JJ432yEX.js",
+      "_column.esm-BlvIhsoP.js",
+      "_inputicon.esm-Bird0GLT.js",
+      "_inputtext.esm-zp2zpZMt.js",
+      "_dialog.esm-D5EBGr1g.js",
+      "_multiselect.esm-BZiGY6qu.js",
+      "_toolbar.esm-yVYl_p3W.js",
+      "_proxy-BOYG_2Zz.js",
+      "_ripple.esm-D7BIlIxG.js",
+      "_overlayservice.esm-BFphrPuR.js",
+      "_dropdown.esm-DOum7Bfj.js",
+      "_index.esm-j4UUYJb9.js",
+      "_index.esm-_W9kXlpd.js",
+      "_index.esm-BX8FYfWh.js",
+      "_index.esm-8RwiMtC4.js",
+      "_index.esm-Ccpyq-gj.js"
     ]
   },
   "resources/js/Pages/Admin/Topics/Create.jsx": {
-    "file": "assets/Create-DQAEaxcB.js",
+    "file": "assets/Create-B9BrnlkR.js",
     "name": "Create",
     "src": "resources/js/Pages/Admin/Topics/Create.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_inputtext.esm-CADYYRFm.js",
-      "_button.esm-DFguGT-4.js",
-      "_dropdown.esm-oe7r9Z3j.js",
-      "_checkbox.esm-BcwXBRvs.js",
-      "_inputicon.esm-D4VjHGLn.js",
-      "_MainLayout-BEoQ329Q.js",
-      "_GradeSelect-ClQ72eSq.js",
-      "_card.esm-DdluRyvv.js",
-      "_overlayservice.esm-CKjM5C2d.js",
-      "_index.esm-BqKDXvfN.js",
-      "_proxy-BwbhCJmw.js",
-      "_multiselect.esm-Ic7voCSL.js"
+      "_inputtext.esm-zp2zpZMt.js",
+      "_button.esm-JJ432yEX.js",
+      "_dropdown.esm-DOum7Bfj.js",
+      "_checkbox.esm-BtPXWo2M.js",
+      "_inputicon.esm-Bird0GLT.js",
+      "_MainLayout-CcQZUA24.js",
+      "_GradeSelect-DYEBkRBK.js",
+      "_card.esm-DyOAh_qj.js",
+      "_ripple.esm-D7BIlIxG.js",
+      "_index.esm-j4UUYJb9.js",
+      "_index.esm-_W9kXlpd.js",
+      "_overlayservice.esm-BFphrPuR.js",
+      "_index.esm-BX8FYfWh.js",
+      "_proxy-BOYG_2Zz.js",
+      "_dialog.esm-D5EBGr1g.js",
+      "_multiselect.esm-BZiGY6qu.js",
+      "_index.esm-Ccpyq-gj.js"
     ]
   },
   "resources/js/Pages/Admin/Topics/Edit.jsx": {
-    "file": "assets/Edit-a0Za7-v8.js",
+    "file": "assets/Edit-sRQFJLfU.js",
     "name": "Edit",
     "src": "resources/js/Pages/Admin/Topics/Edit.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_inputtext.esm-CADYYRFm.js",
-      "_button.esm-DFguGT-4.js",
-      "_checkbox.esm-BcwXBRvs.js",
-      "_MainLayout-BEoQ329Q.js",
-      "_inputicon.esm-D4VjHGLn.js",
-      "_dropdown.esm-oe7r9Z3j.js",
-      "_GradeSelect-ClQ72eSq.js",
-      "_card.esm-DdluRyvv.js",
-      "_index.esm-BqKDXvfN.js",
-      "_overlayservice.esm-CKjM5C2d.js",
-      "_proxy-BwbhCJmw.js",
-      "_multiselect.esm-Ic7voCSL.js"
+      "_inputtext.esm-zp2zpZMt.js",
+      "_button.esm-JJ432yEX.js",
+      "_checkbox.esm-BtPXWo2M.js",
+      "_MainLayout-CcQZUA24.js",
+      "_inputicon.esm-Bird0GLT.js",
+      "_dropdown.esm-DOum7Bfj.js",
+      "_GradeSelect-DYEBkRBK.js",
+      "_card.esm-DyOAh_qj.js",
+      "_ripple.esm-D7BIlIxG.js",
+      "_index.esm-BX8FYfWh.js",
+      "_proxy-BOYG_2Zz.js",
+      "_dialog.esm-D5EBGr1g.js",
+      "_index.esm-_W9kXlpd.js",
+      "_overlayservice.esm-BFphrPuR.js",
+      "_index.esm-j4UUYJb9.js",
+      "_multiselect.esm-BZiGY6qu.js",
+      "_index.esm-Ccpyq-gj.js"
     ]
   },
   "resources/js/Pages/Admin/Topics/Import.jsx": {
-    "file": "assets/Import-BNeD5_6C.js",
+    "file": "assets/Import-I1y6rREv.js",
     "name": "Import",
     "src": "resources/js/Pages/Admin/Topics/Import.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_button.esm-DFguGT-4.js",
-      "_column.esm-BW-_9exl.js",
-      "_overlayservice.esm-CKjM5C2d.js",
-      "_index.esm-BqKDXvfN.js",
-      "_MainLayout-BEoQ329Q.js",
-      "_tag.esm-D5uJ6bjy.js",
-      "_card.esm-DdluRyvv.js",
-      "_dropdown.esm-oe7r9Z3j.js",
-      "_message.esm-C_E-egY6.js",
-      "_GradeSelect-ClQ72eSq.js",
-      "_inputtext.esm-CADYYRFm.js",
-      "_proxy-BwbhCJmw.js",
-      "_multiselect.esm-Ic7voCSL.js"
+      "_ripple.esm-D7BIlIxG.js",
+      "_button.esm-JJ432yEX.js",
+      "_column.esm-BlvIhsoP.js",
+      "_index.esm-_W9kXlpd.js",
+      "_index.esm-BX8FYfWh.js",
+      "_message.esm-BrukUpI0.js",
+      "_index.esm-Ccpyq-gj.js",
+      "_tag.esm-DJQ0UBer.js",
+      "_card.esm-DyOAh_qj.js",
+      "_dropdown.esm-DOum7Bfj.js",
+      "_dialog.esm-D5EBGr1g.js",
+      "_MainLayout-CcQZUA24.js",
+      "_GradeSelect-DYEBkRBK.js",
+      "_inputtext.esm-zp2zpZMt.js",
+      "_index.esm-j4UUYJb9.js",
+      "_index.esm-8RwiMtC4.js",
+      "_overlayservice.esm-BFphrPuR.js",
+      "_proxy-BOYG_2Zz.js",
+      "_multiselect.esm-BZiGY6qu.js"
     ]
   },
   "resources/js/Pages/Admin/Topics/Index.jsx": {
-    "file": "assets/Index-DVLJ6iu4.js",
+    "file": "assets/Index-Bf8tCrvE.js",
     "name": "Index",
     "src": "resources/js/Pages/Admin/Topics/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_column.esm-BW-_9exl.js",
-      "_button.esm-DFguGT-4.js",
-      "_toolbar.esm-CjCMXuwv.js",
-      "_inputtext.esm-CADYYRFm.js",
-      "_menu.esm-CEY0kBYF.js",
-      "_dropdown.esm-oe7r9Z3j.js",
-      "_MainLayout-BEoQ329Q.js",
-      "_inputicon.esm-D4VjHGLn.js",
-      "_GradeSelect-ClQ72eSq.js",
-      "_overlayservice.esm-CKjM5C2d.js",
-      "_index.esm-BqKDXvfN.js",
-      "_proxy-BwbhCJmw.js",
-      "_multiselect.esm-Ic7voCSL.js"
+      "_column.esm-BlvIhsoP.js",
+      "_button.esm-JJ432yEX.js",
+      "_toolbar.esm-yVYl_p3W.js",
+      "_inputtext.esm-zp2zpZMt.js",
+      "_menu.esm-AbE30fgd.js",
+      "_dropdown.esm-DOum7Bfj.js",
+      "_ripple.esm-D7BIlIxG.js",
+      "_index.esm-Ccpyq-gj.js",
+      "_MainLayout-CcQZUA24.js",
+      "_inputicon.esm-Bird0GLT.js",
+      "_GradeSelect-DYEBkRBK.js",
+      "_index.esm-_W9kXlpd.js",
+      "_index.esm-j4UUYJb9.js",
+      "_index.esm-8RwiMtC4.js",
+      "_index.esm-BX8FYfWh.js",
+      "_overlayservice.esm-BFphrPuR.js",
+      "_proxy-BOYG_2Zz.js",
+      "_dialog.esm-D5EBGr1g.js",
+      "_multiselect.esm-BZiGY6qu.js"
     ]
   },
   "resources/js/Pages/Auth/ConfirmPassword.jsx": {
-    "file": "assets/ConfirmPassword-C0deVIAG.js",
+    "file": "assets/ConfirmPassword-Cs6C3zKu.js",
     "name": "ConfirmPassword",
     "src": "resources/js/Pages/Auth/ConfirmPassword.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_inputtext.esm-CADYYRFm.js",
-      "_button.esm-DFguGT-4.js",
-      "_inputicon.esm-D4VjHGLn.js"
+      "_inputtext.esm-zp2zpZMt.js",
+      "_button.esm-JJ432yEX.js",
+      "_inputicon.esm-Bird0GLT.js",
+      "_ripple.esm-D7BIlIxG.js"
     ]
   },
   "resources/js/Pages/Auth/ForgotPassword.jsx": {
-    "file": "assets/ForgotPassword-BAgrkjJV.js",
+    "file": "assets/ForgotPassword-DYd2F-ul.js",
     "name": "ForgotPassword",
     "src": "resources/js/Pages/Auth/ForgotPassword.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_inputtext.esm-CADYYRFm.js",
-      "_button.esm-DFguGT-4.js",
-      "_inputicon.esm-D4VjHGLn.js"
+      "_inputtext.esm-zp2zpZMt.js",
+      "_button.esm-JJ432yEX.js",
+      "_inputicon.esm-Bird0GLT.js",
+      "_ripple.esm-D7BIlIxG.js"
     ]
   },
   "resources/js/Pages/Auth/Login.jsx": {
-    "file": "assets/Login-YX6ZUHqv.js",
+    "file": "assets/Login-DHWmmSI_.js",
     "name": "Login",
     "src": "resources/js/Pages/Auth/Login.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_inputtext.esm-CADYYRFm.js",
-      "_button.esm-DFguGT-4.js",
-      "_checkbox.esm-BcwXBRvs.js",
-      "_inputicon.esm-D4VjHGLn.js",
-      "_index.esm-BqKDXvfN.js"
+      "_inputtext.esm-zp2zpZMt.js",
+      "_button.esm-JJ432yEX.js",
+      "_checkbox.esm-BtPXWo2M.js",
+      "_inputicon.esm-Bird0GLT.js",
+      "_ripple.esm-D7BIlIxG.js",
+      "_index.esm-BX8FYfWh.js"
     ]
   },
   "resources/js/Pages/Auth/Register.jsx": {
-    "file": "assets/Register-CrSWFNzQ.js",
+    "file": "assets/Register-BDaElxOi.js",
     "name": "Register",
     "src": "resources/js/Pages/Auth/Register.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_inputtext.esm-CADYYRFm.js",
-      "_button.esm-DFguGT-4.js",
-      "_inputicon.esm-D4VjHGLn.js"
+      "_inputtext.esm-zp2zpZMt.js",
+      "_button.esm-JJ432yEX.js",
+      "_inputicon.esm-Bird0GLT.js",
+      "_ripple.esm-D7BIlIxG.js"
     ]
   },
   "resources/js/Pages/Auth/ResetPassword.jsx": {
-    "file": "assets/ResetPassword-4h7Wb86U.js",
+    "file": "assets/ResetPassword-BNXBsTpR.js",
     "name": "ResetPassword",
     "src": "resources/js/Pages/Auth/ResetPassword.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_inputtext.esm-CADYYRFm.js",
-      "_button.esm-DFguGT-4.js",
-      "_inputicon.esm-D4VjHGLn.js"
+      "_inputtext.esm-zp2zpZMt.js",
+      "_button.esm-JJ432yEX.js",
+      "_inputicon.esm-Bird0GLT.js",
+      "_ripple.esm-D7BIlIxG.js"
     ]
   },
   "resources/js/Pages/Auth/VerifyEmail.jsx": {
-    "file": "assets/VerifyEmail-CEBz-vao.js",
+    "file": "assets/VerifyEmail-CnGI99vm.js",
     "name": "VerifyEmail",
     "src": "resources/js/Pages/Auth/VerifyEmail.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_button.esm-DFguGT-4.js"
+      "_button.esm-JJ432yEX.js",
+      "_ripple.esm-D7BIlIxG.js"
     ]
   },
   "resources/js/Pages/Dashboard.jsx": {
-    "file": "assets/Dashboard-BHxlFxgB.js",
+    "file": "assets/Dashboard-DGJlpxLT.js",
     "name": "Dashboard",
     "src": "resources/js/Pages/Dashboard.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_MainLayout-BEoQ329Q.js",
-      "_card.esm-DdluRyvv.js",
-      "_button.esm-DFguGT-4.js",
-      "_chart.esm-C-wh3kSV.js",
-      "_column.esm-BW-_9exl.js",
-      "_overlayservice.esm-CKjM5C2d.js",
-      "_index.esm-BqKDXvfN.js",
-      "_proxy-BwbhCJmw.js",
-      "_inputtext.esm-CADYYRFm.js",
-      "_dropdown.esm-oe7r9Z3j.js"
+      "_MainLayout-CcQZUA24.js",
+      "_card.esm-DyOAh_qj.js",
+      "_button.esm-JJ432yEX.js",
+      "_chart.esm-D0fSyFYP.js",
+      "_column.esm-BlvIhsoP.js",
+      "_proxy-BOYG_2Zz.js",
+      "_dialog.esm-D5EBGr1g.js",
+      "_ripple.esm-D7BIlIxG.js",
+      "_index.esm-_W9kXlpd.js",
+      "_overlayservice.esm-BFphrPuR.js",
+      "_inputtext.esm-zp2zpZMt.js",
+      "_dropdown.esm-DOum7Bfj.js",
+      "_index.esm-j4UUYJb9.js",
+      "_index.esm-BX8FYfWh.js",
+      "_index.esm-8RwiMtC4.js"
     ]
   },
   "resources/js/Pages/Profile/Edit.jsx": {
-    "file": "assets/Edit-CUS2tJDj.js",
+    "file": "assets/Edit-BWtiqcHc.js",
     "name": "Edit",
     "src": "resources/js/Pages/Profile/Edit.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_MainLayout-BEoQ329Q.js",
-      "_card.esm-DdluRyvv.js",
-      "_button.esm-DFguGT-4.js",
-      "_inputtext.esm-CADYYRFm.js",
-      "_overlayservice.esm-CKjM5C2d.js",
-      "_index.esm-BqKDXvfN.js",
-      "_proxy-BwbhCJmw.js"
+      "_MainLayout-CcQZUA24.js",
+      "_card.esm-DyOAh_qj.js",
+      "_button.esm-JJ432yEX.js",
+      "_inputtext.esm-zp2zpZMt.js",
+      "_proxy-BOYG_2Zz.js",
+      "_dialog.esm-D5EBGr1g.js",
+      "_ripple.esm-D7BIlIxG.js",
+      "_index.esm-_W9kXlpd.js",
+      "_overlayservice.esm-BFphrPuR.js"
     ]
   },
   "resources/js/Pages/Welcome.jsx": {
-    "file": "assets/Welcome-CL8rgbpf.js",
+    "file": "assets/Welcome-C2tiJJqk.js",
     "name": "Welcome",
     "src": "resources/js/Pages/Welcome.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_proxy-BwbhCJmw.js"
+      "_proxy-BOYG_2Zz.js"
     ]
   },
   "resources/js/app.jsx": {
-    "file": "assets/app-Dtd8Sel-.js",
+    "file": "assets/app-B5cRkpB-.js",
     "name": "app",
     "src": "resources/js/app.jsx",
     "isEntry": true,
     "dynamicImports": [
+      "resources/js/Pages/Admin/Institutions/AcademicPeriods/Index.jsx",
+      "resources/js/Pages/Admin/Institutions/AcademicPeriods/Partials/AcademicPeriodForm.jsx",
       "resources/js/Pages/Admin/Institutions/Create.jsx",
       "resources/js/Pages/Admin/Institutions/Edit.jsx",
       "resources/js/Pages/Admin/Institutions/Index.jsx",
       "resources/js/Pages/Admin/Institutions/Licenses/Index.jsx",
       "resources/js/Pages/Admin/Institutions/Show.jsx",
+      "resources/js/Pages/Admin/Institutions/Show/ShowPageTabs/AcademicPeriodTab.jsx",
+      "resources/js/Pages/Admin/Institutions/Show/ShowPageTabs/StudentTab.jsx",
+      "resources/js/Pages/Admin/Institutions/Show/ShowPageTabs/TeacherTab.jsx",
+      "resources/js/Pages/Admin/Institutions/Show/ShowPageTabs/WorkingHoursTab.jsx",
+      "resources/js/Pages/Admin/Institutions/ShowPageTabs/CalendarTab.jsx",
+      "resources/js/Pages/Admin/Institutions/SpecialDays/ImportHolidaysForm.jsx",
+      "resources/js/Pages/Admin/Institutions/SpecialDays/Index.jsx",
+      "resources/js/Pages/Admin/Institutions/SpecialDays/SpecialDayForm.jsx",
       "resources/js/Pages/Admin/Institutions/Students.jsx",
       "resources/js/Pages/Admin/Institutions/Teachers.jsx",
       "resources/js/Pages/Admin/Institutions/WorkingHours/Index.jsx",
@@ -963,7 +1408,7 @@
       "resources/js/Pages/Welcome.jsx"
     ],
     "css": [
-      "assets/app-DxgMAb7d.css"
+      "assets/app-BEDS7rb6.css"
     ],
     "assets": [
       "assets/primeicons-DMOk5skT.eot",

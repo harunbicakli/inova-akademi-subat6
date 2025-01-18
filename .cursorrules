@@ -74,6 +74,24 @@ Inertia::render('Users/Index', [
 	2.	Sorgular, Inertia::render içinde değil, fonksiyon içinde tanımlanmalıdır. Bu sayede render süreci hızlandırılır.
 	3.	Karmaşık sorgular dahi deferred olarak dahil edilmelidir.
 
+ConfirmDialog Kullanımı
+	1. <ConfirmDialog /> kapsayıcısı daha önceden initialize edilmiştir.
+	2.Tek yapılması gereken primereact'tan confirmDialog fonksiyonunu kullanarak işlemleri yönetmek.
+	3.Örnek:
+	```jsx
+	confirmDialog({
+		message: 'Bu işlemi gerçekleştirmek istediğinize emin misiniz?',
+		accept: () => {
+			// Kabul edildiğinde yapılacak işlemler
+		},
+		reject: () => {
+			// Reddedildiğinde yapılacak işlemler
+		},
+		...
+	});
+	```
+
+
 Lazy Loading ve Sayfa Optimizasyonu
 1. WhenVisible Kullanımı:
    • Ağır veri yükü olan sayfalarda WhenVisible komponenti kullanılmalıdır

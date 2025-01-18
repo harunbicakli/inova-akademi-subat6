@@ -1,4 +1,3 @@
-
 @import 'primereact/resources/primereact.min.css';
 @import 'primeicons/primeicons.css';
 @layer tailwind-base, primereact, tailwind-utilities;
@@ -40,4 +39,41 @@
     --primary-700: var(--primary-700);
     --primary-800: var(--primary-800);
     --primary-900: var(--primary-900);
+}
+
+/* FullCalendar Custom Theme */
+.fc-custom-theme .fc-toolbar-title {
+    @apply text-gray-900 dark:text-white font-semibold;
+}
+
+.fc-custom-theme .fc-button {
+    @apply bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:ring-opacity-50;
+}
+
+.fc-custom-theme .fc-button-active {
+    @apply bg-blue-500 dark:bg-blue-600 text-white border-blue-500 dark:border-blue-600 hover:bg-blue-600 dark:hover:bg-blue-700;
+}
+
+.fc-custom-theme .fc-daygrid-day-number {
+    @apply text-gray-700 dark:text-gray-200;
+}
+
+.fc-custom-theme .fc-col-header-cell {
+    @apply bg-gray-50 dark:bg-gray-800 text-gray-700 dark:text-gray-200 font-medium py-3;
+}
+
+.fc-custom-theme .fc-daygrid-day {
+    @apply bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700;
+}
+
+.fc-custom-theme .fc-day-today {
+    @apply bg-blue-50 dark:bg-blue-900/20;
+}
+
+.fc-custom-theme .fc-event {
+    @apply cursor-pointer border-0 rounded shadow-sm hover:opacity-90 transition-opacity;
+}
+
+.fc-custom-theme .fc-event-title {
+    @apply font-medium px-2 py-1;
 }

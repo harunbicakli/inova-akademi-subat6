@@ -1,31 +1,29 @@
-import { useRef, useEffect } from 'react';
+import { useEffect } from 'react';
 import { usePage } from '@inertiajs/react';
-import { Toast } from 'primereact/toast';
 import { useTheme } from '@/Contexts/ThemeContext';
 import { useSidebar } from '@/Contexts/SidebarContext';
 import Navbar from '@/Components/Navbar';
 import Topbar from '@/Components/Topbar';
 import { motion } from 'framer-motion';
 import { ConfirmDialog } from 'primereact/confirmdialog';
+import { toast } from 'react-hot-toast';
 
 export default function MainLayout({ children,coloredBg=false }) {
-    const toast = useRef(null);
     const { flash } = usePage().props;
     const { isDark } = useTheme();
     const { isSidebarOpen } = useSidebar();
 
     useEffect(() => {
         if (flash?.success) {
-            toast.current.show({ severity: 'success', summary: 'Başarılı', detail: flash.success });
+            toast.success(flash.success);
         }
         if (flash?.error) {
-            toast.current.show({ severity: 'error', summary: 'Hata', detail: flash.error });
+            toast.error(flash.error);
         }
     }, [flash]);
 
     return (
         <div className={`min-h-screen ${isDark ? 'bg-[#1a1f2c]' : 'bg-gray-100'}`}>
-            <Toast ref={toast} />
             <ConfirmDialog />
             
             {/* Navbar */}

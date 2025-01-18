@@ -75,8 +75,21 @@ class Institution extends Model
         return $this->hasMany(InstitutionTeacher::class);
     }
 
-    public function workingDays()
+    public function workingDays(): HasMany
     {
         return $this->hasMany(InstitutionWorkingDay::class);
+    }
+
+    public function academicPeriods(): HasMany
+    {
+        return $this->hasMany(InstitutionAcademicPeriod::class);
+    }
+
+    /**
+     * Kuruma ait özel günler
+     */
+    public function specialDays(): HasMany
+    {
+        return $this->hasMany(InstitutionSpecialDay::class);
     }
 } 
