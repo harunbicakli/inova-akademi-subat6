@@ -74,4 +74,9 @@ class Institution extends Model
     {
         return $this->hasMany(InstitutionTeacher::class);
     }
+
+    public function workingDays()
+    {
+        return $this->hasMany(InstitutionWorkingDay::class);
+    }
 } 

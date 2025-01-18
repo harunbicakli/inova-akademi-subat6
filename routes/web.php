@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\LessonController;
 use App\Http\Controllers\Admin\TopicController;
 use App\Http\Controllers\Admin\InstitutionTeacherController;
 use App\Http\Controllers\Admin\StudentController;
+use App\Http\Controllers\Admin\InstitutionWorkingHourController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -31,6 +32,23 @@ Route::middleware(['auth'])->group(function () {
     Route::prefix('admin')->name('admin.')->middleware('role:admin')->group(function () {
         // Institutions
         Route::resource('institutions', InstitutionController::class);
+        Route::prefix('institutions/{institution}/students')->name('institutions.students.')->group(function () {
+            Route::get('/', [InstitutionController::class, 'students'])->name('index');
+        });
+         // Kurum Çalışma Saatleri
+         Route::prefix('institutions/{institution}/working-hours')->name('institutions.working-hours.')->group(function () {
+            Route::get('/', [InstitutionWorkingHourController::class, 'index'])->name('index');
+            Route::post('/days', [InstitutionWorkingHourController::class, 'storeDay'])->name('days.store');
+            Route::put('/days/{day}', [InstitutionWorkingHourController::class, 'updateDay'])->name('days.update');
+            Route::delete('/days/{day}', [InstitutionWorkingHourController::class, 'destroyDay'])->name('days.destroy');
+            
+            Route::post('/days/{day}/slots', [InstitutionWorkingHourController::class, 'storeSlots'])->name('days.slots.store');
+            Route::put('/slots/{slot}', [InstitutionWorkingHourController::class, 'updateSlot'])->name('slots.update');
+            Route::delete('/slots/{slot}', [InstitutionWorkingHourController::class, 'destroySlot'])->name('slots.destroy');
+            Route::put('/days/{working_day}/slots', [InstitutionWorkingHourController::class, 'updateAllSlots'])->name('slots.update-all');
+        });
+        Route::put('/institutions/{institution}/working-hours/slots/{slot}', [InstitutionWorkingHourController::class, 'updateSlot'])->name('institutions-working-hours-slots-update');
+
         // Students
         Route::resource('students', StudentController::class);
         // Institution Licenses
@@ -76,6 +94,8 @@ Route::middleware(['auth'])->group(function () {
         Route::post('topics/import/complete', [TopicController::class, 'completeImport'])->name('topics.import.complete');
         Route::get('topics/import/template', [TopicController::class, 'downloadTemplate'])->name('topics.import.template');
         Route::get('topics/export', [TopicController::class, 'export'])->name('topics.export');
+
+       
     });
 });
 

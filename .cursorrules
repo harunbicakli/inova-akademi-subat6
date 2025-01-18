@@ -1,35 +1,169 @@
-- Laravel, bir PHP frameworküdür ve proje bu altyapı üzerine inşa edilmelidir.
-- MVC yapısı kullanılmalı ve kod düzenli bir şekilde organize edilmelidir.
-- Frontend tarafında Inertia.js kullanılmalı ve backend ile frontend entegrasyonu sağlanmalıdır.
-- Frontend için React frameworkü tercih edilmelidir.
-- API sorguları resources/js/requests dizininde organize edilmelidir.
-- Her API sorgusu ayrı bir .js dosyasında fonksiyon olarak yazılmalıdır.
-- API sorguları proje genelinde yeniden kullanılabilir fonksiyonlar olarak tasarlanmalıdır.
-- Tasarım için Tailwind CSS kullanılmalıdır.
-- Kullanıcı arayüzü bileşenleri için PrimeReact UI kütüphanesi tercih edilmelidir.
-- İhtiyaç halinde Headless UI/React bileşenleri kullanılabilir, ancak PrimeReact öncelikli olmalıdır.
-- Primereact buttonlarda default size=small olmalıdır.
-- API Response Format:
-  Success: { success: true, data: {...}, message: 'İşlem başarılı' }
-  Error: { success: false, errors: {...}, message: 'Hata mesajı' }
-- Toast mesajları için react-hot-toast kullanılmalıdır.
-- Tüm input:text,password özel inputlar hariç textarea hariç, alanları IconField ve InputIcon ile ikonlu olarak tasarlanmalıdır Primereact'tan import dilecek iconfield ve inputicon componentleri kullanılacak.
-- DataTable tasarımı ve sayfa yerleşimi resources/js/Pages/Admin/Institutions/Index.jsx dosyasındaki gibi olmalıdır:
-  * Toolbar kullanımı (arama ve aksiyon butonları için)
-  * Responsive tasarım (w-full md:w-96 vb.)
-  * Filtreleme ve sıralama özellikleri(filterDisplay:row)
-  * Tooltip kullanımı
-  * İkon kullanımı (pi-* class'ları)
-  * Tüm butonlarda tooltip
-  * Tablo sütunlarında dark mode class'ları
-  * Toolbar içinde sol ve sağ içerik düzeni
-  * Boş data mesajı
-  * Paginator template ve sayfa boyutu seçenekleri
-  * Default className="rounded-lg overflow-hidden"
-  * Toolbar className="mb-4 dark:bg-gray-900"
-  * Toolbar left kısmında arama inputu (IconField ve InputIcon ile)
-  * Toolbar right kısmında aksiyon butonları
-- Excel Import Kuralları:
-  * Başlık eşleştirmeleri case-insensitive olmalıdır
-  * Başlık eşleştirmeleri için alternatif isimler desteklenmelidir (örn: 'ders', 'ders adi', 'ders adı', 'DERS')
-  * Boş satırlar atlanmalıdır
+Proje Kuralları
+
+Genel Kurallar
+	1.	Backend Framework: Proje Laravel frameworkü üzerine inşa edilmelidir.
+	2.	Kod Düzeni: MVC yapısı kullanılmalı ve kodlar düzenli bir şekilde organize edilmelidir.
+
+Frontend
+	1.	Framework: Frontend için React tercih edilmelidir.
+	2.	Inertia.js: Frontend ve backend entegrasyonu Inertia.js üzerinden sağlanmalıdır.
+	3.	API Sorguları:
+	•	Tüm API sorguları resources/js/requests dizininde organize edilmelidir.
+	•	Her sorgu ayrı bir .js dosyasında, fonksiyon olarak yazılmalıdır.
+	•	API sorguları proje genelinde tekrar kullanılabilir yapıda tasarlanmalıdır.
+	4.	CSS: Tasarım için Tailwind CSS kullanılmalıdır.
+	5.	UI Kütüphanesi:
+	•	Kullanıcı arayüzü bileşenleri için PrimeReact kullanılmalıdır.
+	•	Gerekirse Headless UI/React bileşenleri kullanılabilir, ancak PrimeReact öncelikli olmalıdır.
+	•	PrimeReact butonlarında varsayılan size=small kullanılmalıdır.
+	6.	Toast Mesajları: react-hot-toast kullanılmalıdır.
+	7.	Input Tasarımı:
+	•	Tüm input:text, password gibi alanlar ikonlu olarak tasarlanmalıdır.
+	•	PrimeReact'tan IconField ve InputIcon bileşenleri kullanılacaktır.
+
+API Response Format
+	•	Başarılı Durum:
+
+{ "success": true, "data": {...}, "message": "İşlem başarılı" }
+
+
+	•	Hata Durumu:
+
+{ "success": false, "errors": {...}, "message": "Hata mesajı" }
+
+DataTable Tasarımı
+	1.	DataTable ve sayfa yerleşim kuralları şu şemaya uygun olmalıdır:
+	•	Toolbar Kullanımı: Arama ve aksiyon butonları için.
+	•	Responsive Tasarım: Örneğin, w-full md:w-96.
+	•	Özellikler:
+	•	Filtreleme ve sıralama (filterDisplay:row).
+	•	Tooltip kullanımı.
+	•	İkonlar (pi-* class'ları).
+	•	Diğer Detaylar:
+	•	Boş veri mesajı.
+	•	Sayfalama (Paginator template ve sayfa boyutu seçenekleri).
+	•	Varsayılan className: "rounded-lg overflow-hidden".
+	•	Toolbar className: "mb-4 dark:bg-gray-900".
+	•	Toolbar içeriği:
+	•	Sol: Arama inputu (IconField ve InputIcon ile).
+	•	Sağ: Aksiyon butonları.
+
+Excel Import Kuralları
+	1.	Başlık eşleştirmeleri case-insensitive olmalıdır.
+	2.	Alternatif başlık isimleri desteklenmelidir (örn: 'ders', 'ders adi', 'ders adı', 'DERS').
+	3.	Boş satırlar atlanmalıdır.
+
+Sayfa Şemaları
+	1.	Blank Sayfa:
+	•	Tüm blank sayfalarda resources/js/Layouts/MainLayout.jsx kullanılmalıdır.
+	2.	DataTable Sayfaları:
+	•	Kolon yapısı, resources/js/Pages/Admin/Teachers/Index.jsx şemasına uygun olmalıdır.
+	3.	Ekleme/Düzenleme Sayfaları:
+	•	Şema, resources/js/Pages/Admin/Teachers/Create.jsx dosyasındaki gibi olmalıdır.
+
+Inertia Render Kuralları
+	1.	Deferred Props Kullanımı:
+	•	Inertia::render fonksiyonlarında veriler deferred props ile aktarılmalıdır.
+	•	Örnek:
+
+Inertia::render('Users/Index', [
+    'data' => Inertia::defer(fn () => Permission::all()),
+]);
+
+
+	2.	Sorgular, Inertia::render içinde değil, fonksiyon içinde tanımlanmalıdır. Bu sayede render süreci hızlandırılır.
+	3.	Karmaşık sorgular dahi deferred olarak dahil edilmelidir.
+
+Lazy Loading ve Sayfa Optimizasyonu
+1. WhenVisible Kullanımı:
+   • Ağır veri yükü olan sayfalarda WhenVisible komponenti kullanılmalıdır
+   • Komponent içinde props yerine usePage().props kullanılmalıdır
+   • Örnek kullanım:
+     ```jsx
+     const MyComponent = () => {
+         const data = usePage().props.myData;
+         return <DataTable value={data} />;
+     };
+
+     // Ana sayfada
+     <WhenVisible
+         data="myData"
+         fallback={<LoadingSpinner />}
+     >
+         <MyComponent />
+     </WhenVisible>
+     ```
+
+2. Inertia Render Kuralları:
+   • Lazy loading kullanılan sayfalarda props boş bırakılmalı
+   • Veriler usePage hook'u ile alınmalı
+   • Modal ve dinamik içerikler için sadece layout değişimi yapılmalı
+   • Örnek:
+     ```php
+     // Controller
+     return Inertia::render('Page', [
+         'data' => Inertia::lazy(fn () => $heavyData)
+     ]);
+
+     // Component
+     const { data } = usePage().props;
+     ```
+
+3. Performans Optimizasyonu:
+   • Ağır veriler için WhenVisible kullanılmalı
+   • Görünür olmayan içerikler lazy load edilmeli
+   • Modal ve dinamik içerikler için sayfa yeniden yüklenmemeli
+   • Layout yapısı korunarak içerik değişimi yapılmalı
+
+Kullanıcı Modelleri ve İlişki Kuralları
+
+1. User Model Yapısı:
+   • Tüm kullanıcı rolleri (admin, institution_manager, teacher, student) User modelinde tutulur
+   • Her rol için sabit tanımlar kullanılmalıdır:
+     - ROLE_ADMIN
+     - ROLE_INSTITUTION_MANAGER
+     - ROLE_TEACHER
+     - ROLE_STUDENT
+
+2. Model İlişki Kuralları:
+   • Her alt model (Institution, Teacher, Student) User modeli ile one-to-one ilişkiye sahiptir
+   • İlişkiler belongsTo ve hasOne metodları ile kurulmalıdır
+   • Alt modellerde user_id foreign key olarak kullanılmalıdır
+
+3. Veri Erişim Kuralları:
+   • Kullanıcı girişleri her zaman User modeli üzerinden yapılmalıdır
+   • Alt model verilerine erişim için User->getRoleData() metodu kullanılmalıdır
+   • Alt modellerde name ve email bilgileri User modelinden alınmalıdır (accessor kullanılarak)
+
+4. Model İlişkileri:
+   • bağlantılı işlemlerde record_id(kurum ise institution_id,öğretmen ise teacher_id,öğrenci ise student_id) kullanılmalıdır (user_id değil)
+   • Örnek: Öğrenci-kurum ilişkisinde students.institution_id kullanılır
+   • Kurum yöneticisi erişiminde institutions.user_id kullanılır
+
+5. Model Özellikleri:
+   • Her modelde is_active boolean alanı bulunmalıdır
+   • Tüm modeller için fillable ve casts tanımları yapılmalıdır
+   • İlişkisel veriler için protected $appends kullanılmalıdır
+
+6. Accessor Kullanımı:
+   • Alt modellerde user bilgileri için accessor kullanılmalıdır:
+     ```php
+     protected function name(): Attribute {
+         return Attribute::make(
+             get: fn () => $this->user->name
+         );
+     }
+     ```
+
+7. İlişki Metodları:
+   • BelongsTo ilişkileri için:
+     - user(): BelongsTo
+     - institution(): BelongsTo (gerektiğinde)
+   • HasMany/BelongsToMany ilişkileri için:
+     - students(): HasMany
+     - teachers(): BelongsToMany
+     - mentorTeachers(): BelongsToMany
+
+!!! EN ÖNEMLİSİ TASARIM İLE İLGİLİ BİR SABİT YANİ VARSAYILAN BİR ŞEY BELİRLER İSEK /.cursorrules dosyasına eklenmeli.
+
+!!!!!!BİR DİĞER ÖNEMLİ KISIM İSE ŞU HER DOSYADA MEVCUT YAPIYI İŞLEYİŞİ BOZMADAN EZMEDEN YAPILMASI GEREKİYOR SADECE İSTENİLENE ODAKLANALIM.

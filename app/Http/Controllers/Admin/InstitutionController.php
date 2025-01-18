@@ -252,7 +252,10 @@ class InstitutionController extends Controller
                 'website' => $institution->website,
                 'is_active' => $institution->is_active,
                 'created_at' => $institution->created_at->format('d.m.Y'),
-                'teachers' => $institution->institutionTeachers->map(function ($institutionTeacher) {
+            ],
+            'teachers' => Inertia::lazy(fn () => $institution->institutionTeachers
+                ->take(10)
+                ->map(function ($institutionTeacher) {
                     return [
                         'id' => $institutionTeacher->id,
                         'teacher' => [
@@ -268,8 +271,48 @@ class InstitutionController extends Controller
                             'created_at' => $institutionTeacher->created_at
                         ]
                     ];
+                })),
+            'students' => Inertia::lazy(fn () => $institution->students()
+                ->with('user')
+                ->select('students.id', 'students.phone', 'students.grade', 'students.is_active', 'students.user_id')
+                ->take(20)
+                ->get()
+                ->map(function ($student) {
+                    return [
+                        'id' => $student->id,
+                        'name' => $student->user->name,
+                        'email' => $student->user->email,
+                        'phone' => $student->phone,
+                        'grade' => $student->grade,
+                        'is_active' => $student->is_active
+                    ];
                 })
-            ]
+            ),
+            'workingHours' => Inertia::lazy(fn () => [
+                'workingDays' => $institution->workingDays()->with('slots')->get(),
+                'dayNames' => [
+                    1 => 'Pazartesi',
+                    2 => 'Salı',
+                    3 => 'Çarşamba',
+                    4 => 'Perşembe',
+                    5 => 'Cuma',
+                    6 => 'Cumartesi',
+                    7 => 'Pazar'
+                ],
+                'slotTypes' => [
+                    'lesson' => 'Ders',
+                    'break' => 'Teneffüs'
+                ],
+                'institutionId' => $institution->id
+            ])
+        ]);
+    }
+
+    public function students(Institution $institution)
+    {
+        return Inertia::render('Admin/Institutions/Students', [
+            'institution' => $institution,
+            'students' => Inertia::defer(fn () => $institution->students()->with('institution')->get())
         ]);
     }
 } 

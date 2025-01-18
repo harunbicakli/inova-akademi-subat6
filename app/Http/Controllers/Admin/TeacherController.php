@@ -412,6 +412,9 @@ class TeacherController extends Controller
             if ($teacher->mentorStudents->count() + count($request->student_ids) > $teacher->capacity) {
                 return back()->with('error', 'Öğretmen kapasitesi aşıldı.');
             }
+            if(count($request->student_ids) == 0) {
+                return back()->with('error', 'Lütfen öğrenci seçiniz.');
+            }
 
             DB::beginTransaction();
             
