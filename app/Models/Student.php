@@ -59,6 +59,12 @@ class Student extends Model
             ->withTimestamps();
     }
 
+    public function classrooms(): BelongsToMany
+    {
+        return $this->belongsToMany(InstitutionClassroom::class, 'classroom_students', 'student_id', 'classroom_id')
+            ->withTimestamps();
+    }
+
     // Kurumundaki müsait mentör öğretmenleri getiren metod
     public function getAvailableMentorTeachers()
     {

@@ -327,7 +327,22 @@ class InstitutionController extends Controller
                         ]
                     ];
                 })
-            )
+            ),
+            'classrooms' => Inertia::lazy(fn () => $institution->classrooms()
+            ->with('teacher')
+            ->get()->map(fn ($classroom) => [
+                'id' => $classroom->id,
+                'name' => $classroom->name,
+                'code' => $classroom->code,
+                'capacity' => $classroom->capacity,
+                'teacher' => $classroom->teacher ? [
+                    'id' => $classroom->teacher->id,
+                    'name' => $classroom->teacher->name,
+                ] : null,
+                'student_count' => $classroom->students()->count(),
+                'is_active' => $classroom->is_active,
+                'created_at' => $classroom->created_at->format('d.m.Y'),
+            ])),
         ]);
     }
 

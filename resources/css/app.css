@@ -42,38 +42,81 @@
 }
 
 /* FullCalendar Custom Theme */
+.fc-custom-theme {
+    @apply rounded-lg overflow-hidden;
+}
+
+.fc-custom-theme .fc-toolbar {
+    @apply bg-gray-50 dark:bg-gray-900/50 p-4 mb-0;
+}
+
 .fc-custom-theme .fc-toolbar-title {
-    @apply text-gray-900 dark:text-white font-semibold;
+    @apply text-lg md:text-xl font-semibold text-gray-900 dark:text-white;
 }
 
 .fc-custom-theme .fc-button {
-    @apply bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-600 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:ring-opacity-50;
+    @apply bg-gray-50 hover:bg-gray-100 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 
+           text-gray-800 dark:text-gray-300 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 
+           focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-gray-800 rounded-lg px-4 py-2 
+           text-sm font-medium transition-all duration-200 ease-in-out shadow-sm hover:shadow-md;
 }
 
 .fc-custom-theme .fc-button-active {
-    @apply bg-blue-500 dark:bg-blue-600 text-white border-blue-500 dark:border-blue-600 hover:bg-blue-600 dark:hover:bg-blue-700;
+    @apply bg-blue-100 hover:bg-blue-200 dark:bg-blue-900/50 border-blue-300 dark:border-blue-800 
+           text-blue-800 dark:text-blue-300 hover:text-blue-900 dark:hover:bg-blue-900/70;
+}
+
+.fc-custom-theme .fc-button-group {
+    @apply flex gap-1;
+}
+
+.fc-custom-theme .fc-prev-button,
+.fc-custom-theme .fc-next-button {
+    @apply px-3;
+}
+
+.fc-custom-theme .fc-daygrid-day-frame {
+    @apply min-h-[120px];
 }
 
 .fc-custom-theme .fc-daygrid-day-number {
-    @apply text-gray-700 dark:text-gray-200;
+    @apply text-sm text-gray-700 dark:text-gray-300 font-medium p-2;
 }
 
 .fc-custom-theme .fc-col-header-cell {
-    @apply bg-gray-50 dark:bg-gray-800 text-gray-700 dark:text-gray-200 font-medium py-3;
+    @apply bg-gray-50 dark:bg-gray-900/50 py-3;
 }
 
-.fc-custom-theme .fc-daygrid-day {
-    @apply bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700;
-}
-
-.fc-custom-theme .fc-day-today {
-    @apply bg-blue-50 dark:bg-blue-900/20;
+.fc-custom-theme .fc-col-header-cell-cushion {
+    @apply text-sm font-medium text-gray-700 dark:text-gray-300;
 }
 
 .fc-custom-theme .fc-event {
-    @apply cursor-pointer border-0 rounded shadow-sm hover:opacity-90 transition-opacity;
+    @apply rounded-lg border-none shadow-sm cursor-pointer transition-opacity duration-200 ease-in-out hover:opacity-90;
 }
 
-.fc-custom-theme .fc-event-title {
-    @apply font-medium px-2 py-1;
+.fc-custom-theme .fc-event-main {
+    @apply p-1 px-2;
+}
+
+.fc-custom-theme .fc-h-event {
+    @apply bg-blue-500 dark:bg-blue-600;
+}
+
+.fc-custom-theme .fc-h-event.holiday {
+    @apply bg-red-500 dark:bg-red-600;
+}
+
+@media (max-width: 640px) {
+    .fc-custom-theme .fc-toolbar {
+        @apply flex-col gap-3;
+    }
+
+    .fc-custom-theme .fc-toolbar-chunk {
+        @apply flex justify-center;
+    }
+
+    .fc-custom-theme .fc-daygrid-day-frame {
+        @apply min-h-[80px];
+    }
 }

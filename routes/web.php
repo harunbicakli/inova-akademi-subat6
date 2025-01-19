@@ -13,6 +13,8 @@ use App\Http\Controllers\Admin\InstitutionWorkingHourController;
 use App\Http\Controllers\Admin\InstitutionTermController;
 use App\Http\Controllers\Admin\InstitutionAcademicPeriodController;
 use App\Http\Controllers\Admin\InstitutionSpecialDayController;
+use App\Http\Controllers\Admin\InstitutionClassroomController;
+use App\Http\Controllers\Admin\InstitutionClassroomStudentController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -98,6 +100,24 @@ Route::middleware(['auth'])->group(function () {
                 Route::post('/bulk/destroy', [InstitutionSpecialDayController::class, 'bulkDestroy'])->name('bulk-destroy');
                 Route::put('/bulk/toggle-active', [InstitutionSpecialDayController::class, 'bulkToggleActive'])->name('bulk-toggle-active');
                 Route::put('/bulk/toggle-holiday', [InstitutionSpecialDayController::class, 'bulkToggleHoliday'])->name('bulk-toggle-holiday');
+            });
+
+            // Sınıf Yönetimi
+            Route::prefix('{institution}/classrooms')->name('classrooms.')->group(function () {
+                Route::get('/', [InstitutionClassroomController::class, 'index'])->name('index');
+                Route::get('/create', [InstitutionClassroomController::class, 'create'])->name('create');
+                Route::post('/', [InstitutionClassroomController::class, 'store'])->name('store');
+                Route::get('/{classroom}', [InstitutionClassroomController::class, 'show'])->name('show');
+                Route::get('/{classroom}/edit', [InstitutionClassroomController::class, 'edit'])->name('edit');
+                Route::put('/{classroom}', [InstitutionClassroomController::class, 'update'])->name('update');
+                Route::delete('/{classroom}', [InstitutionClassroomController::class, 'destroy'])->name('destroy');
+
+                // Sınıf Öğrencileri
+                Route::prefix('{classroom}/students')->name('students.')->group(function () {
+                    Route::get('/', [InstitutionClassroomStudentController::class, 'index'])->name('index');
+                    Route::post('/', [InstitutionClassroomStudentController::class, 'store'])->name('store');
+                    Route::delete('/{student}', [InstitutionClassroomStudentController::class, 'destroy'])->name('destroy');
+                });
             });
         });
 

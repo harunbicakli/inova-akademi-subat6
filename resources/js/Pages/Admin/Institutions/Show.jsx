@@ -5,16 +5,14 @@ import MainLayout from '@/Layouts/MainLayout';
 import { Card } from 'primereact/card';
 import { Button } from 'primereact/button';
 import { Tag } from 'primereact/tag';
-import { DataTable } from 'primereact/datatable';
-import { Column } from 'primereact/column';
 import { TabView, TabPanel } from 'primereact/tabview';
-import { Message } from 'primereact/message';
 import LoadingSpinner  from '@/Components/LoadingSpinner';
 import WorkingHoursTab from './Show/ShowPageTabs/WorkingHoursTab';
 import TeacherTab from './Show/ShowPageTabs/TeacherTab';
 import StudentTab from './Show/ShowPageTabs/StudentTab';
 import AcademicPeriodTab from './Show/ShowPageTabs/AcademicPeriodTab';
 import CalendarTab from './ShowPageTabs/CalendarTab';
+import ClassroomTab from './Show/ShowPageTabs/ClassroomTab';
 
 export default function Show({ institution }) {
     return (
@@ -108,89 +106,94 @@ export default function Show({ institution }) {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
                 {/* Sol Kolon - Kurum Bilgileri */}
                 <div className="lg:col-span-2 space-y-4">
-                    <Card className="shadow-sm">
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div>
-                                <p className="text-sm font-medium text-gray-500 dark:text-gray-400">Kurum Adı</p>
-                                <p className="mt-1 text-base text-gray-900 dark:text-white">{institution.name}</p>
-                            </div>
-                            <div>
-                                <p className="text-sm font-medium text-gray-500 dark:text-gray-400">E-posta</p>
-                                <p className="mt-1 text-base text-gray-900 dark:text-white">{institution.email}</p>
-                            </div>
-                            <div>
-                                <p className="text-sm font-medium text-gray-500 dark:text-gray-400">Telefon</p>
-                                <p className="mt-1 text-base text-gray-900 dark:text-white">{institution.phone}</p>
-                            </div>
-                            <div>
-                                <p className="text-sm font-medium text-gray-500 dark:text-gray-400">Durum</p>
-                                <div className="mt-1">
-                                    <Tag 
-                                        value={institution.is_active ? 'Aktif' : 'Pasif'} 
-                                        severity={institution.is_active ? 'success' : 'danger'}
-                                    />
+                    <Card 
+                        className="shadow-sm"
+                        title={"Detaylar"}
+                    >
+                        <TabView className="dark:bg-gray-800 m-0" 
+                            contentClassName="p-0"
+                            scrollable
+                        >
+                            <TabPanel header="Kurum Bilgileri" leftIcon="pi pi-info-circle mr-2">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <p className="text-sm font-medium text-gray-500 dark:text-gray-400">Kurum Adı</p>
+                                        <p className="mt-1 text-base text-gray-900 dark:text-white">{institution.name}</p>
+                                    </div>
+                                    <div>
+                                        <p className="text-sm font-medium text-gray-500 dark:text-gray-400">E-posta</p>
+                                        <p className="mt-1 text-base text-gray-900 dark:text-white">{institution.email}</p>
+                                    </div>
+                                    <div>
+                                        <p className="text-sm font-medium text-gray-500 dark:text-gray-400">Telefon</p>
+                                        <p className="mt-1 text-base text-gray-900 dark:text-white">{institution.phone}</p>
+                                    </div>
+                                    <div>
+                                        <p className="text-sm font-medium text-gray-500 dark:text-gray-400">Durum</p>
+                                        <div className="mt-1">
+                                            <Tag 
+                                                value={institution.is_active ? 'Aktif' : 'Pasif'} 
+                                                severity={institution.is_active ? 'success' : 'danger'}
+                                            />
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <p className="text-sm font-medium text-gray-500 dark:text-gray-400">Vergi No</p>
+                                        <p className="mt-1 text-base text-gray-900 dark:text-white">{institution.tax_number || '-'}</p>
+                                    </div>
+                                    <div>
+                                        <p className="text-sm font-medium text-gray-500 dark:text-gray-400">Vergi Dairesi</p>
+                                        <p className="mt-1 text-base text-gray-900 dark:text-white">{institution.tax_office || '-'}</p>
+                                    </div>
+                                    <div>
+                                        <p className="text-sm font-medium text-gray-500 dark:text-gray-400">Website</p>
+                                        <p className="mt-1 text-base text-gray-900 dark:text-white">
+                                            {institution.website ? (
+                                                <a href={institution.website} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300">
+                                                    {institution.website}
+                                                </a>
+                                            ) : '-'}
+                                        </p>
+                                    </div>
+                                    <div className="col-span-2">
+                                        <p className="text-sm font-medium text-gray-500 dark:text-gray-400">Adres</p>
+                                        <p className="mt-1 text-base text-gray-900 dark:text-white">{institution.address}</p>
+                                    </div>
                                 </div>
-                            </div>
-                            <div>
-                                <p className="text-sm font-medium text-gray-500 dark:text-gray-400">Vergi No</p>
-                                <p className="mt-1 text-base text-gray-900 dark:text-white">{institution.tax_number || '-'}</p>
-                            </div>
-                            <div>
-                                <p className="text-sm font-medium text-gray-500 dark:text-gray-400">Vergi Dairesi</p>
-                                <p className="mt-1 text-base text-gray-900 dark:text-white">{institution.tax_office || '-'}</p>
-                            </div>
-                            <div>
-                                <p className="text-sm font-medium text-gray-500 dark:text-gray-400">Website</p>
-                                <p className="mt-1 text-base text-gray-900 dark:text-white">
-                                    {institution.website ? (
-                                        <a href={institution.website} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300">
-                                            {institution.website}
-                                        </a>
-                                    ) : '-'}
-                                </p>
-                            </div>
-                            <div className="col-span-2">
-                                <p className="text-sm font-medium text-gray-500 dark:text-gray-400">Adres</p>
-                                <p className="mt-1 text-base text-gray-900 dark:text-white">{institution.address}</p>
-                            </div>
-                        </div>
-                    </Card>
-
-                    <Card className="shadow-sm p-0">
-                        <TabView className="dark:bg-gray-800" activeIndex={0}>
-
-
-                            <TabPanel header="Öğrenciler" leftIcon="pi pi-users">
-                                <WhenVisible data="students" fallback={<LoadingSpinner />}>
-                                    <StudentTab />
-                                </WhenVisible>
                             </TabPanel>
-                            <TabPanel header="Öğretmenler" leftIcon="pi pi-users">
+
+                            <TabPanel header="Öğretmenler" leftIcon="pi pi-users mr-2">
                                 <WhenVisible data="teachers" fallback={<LoadingSpinner />}>
                                     <TeacherTab />
                                 </WhenVisible>
                             </TabPanel>
 
-                            <TabPanel header="Çalışma Saatleri" leftIcon="pi pi-clock">
-                                <WhenVisible data="workingHours" fallback={<LoadingSpinner />}>
-                                    <WorkingHoursTab />
+                            <TabPanel header="Öğrenciler" leftIcon="pi pi-users mr-2">
+                                <WhenVisible data="students" fallback={<LoadingSpinner />}>
+                                    <StudentTab />
                                 </WhenVisible>
                             </TabPanel>
 
-                            <TabPanel header="Akademik Dönemler" leftIcon="pi pi-calendar-plus">
+                            <TabPanel header="Sınıflar" leftIcon="pi pi-building mr-2">
+                                <WhenVisible data="classrooms" fallback={<LoadingSpinner />}>
+                                    <ClassroomTab />
+                                </WhenVisible>
+                            </TabPanel>
+
+                            <TabPanel header="Akademik Dönemler" leftIcon="pi pi-calendar-plus mr-2">
                                 <WhenVisible data="academicPeriods" fallback={<LoadingSpinner />}>
                                     <AcademicPeriodTab />
                                 </WhenVisible>
                             </TabPanel>
 
-                            <TabPanel 
-                                header="Takvim" 
-                                leftIcon="pi pi-calendar-plus mr-2"
-                            >
-                                <WhenVisible
-                                    data="calendarEvents"
-                                    fallback={<LoadingSpinner />}
-                                >
+                            <TabPanel header="Çalışma Saatleri" leftIcon="pi pi-clock mr-2">
+                                <WhenVisible data="workingHours" fallback={<LoadingSpinner />}>
+                                    <WorkingHoursTab />
+                                </WhenVisible>
+                            </TabPanel>
+
+                            <TabPanel header="Tatiller & Özel Günler" leftIcon="pi pi-calendar-plus mr-2">
+                                <WhenVisible data="calendarEvents" fallback={<LoadingSpinner />}>
                                     <CalendarTab />
                                 </WhenVisible>
                             </TabPanel>
@@ -209,6 +212,15 @@ export default function Show({ institution }) {
                                     className="p-button-outlined w-full"
                                     size="small"
                                     severity="help"
+                                />
+                            </Link>
+                            <Link href={route('admin.institutions.classrooms.index', institution.id)}>
+                                <Button 
+                                    label="Sınıflar" 
+                                    icon="pi pi-building" 
+                                    className="p-button-outlined w-full"
+                                    size="small"
+                                    severity="info"
                                 />
                             </Link>
                             <Link href={route('admin.institutions.teachers.index', institution.id)}>
@@ -247,31 +259,6 @@ export default function Show({ institution }) {
                                     severity="info"
                                 />
                             </Link>
-                            <Button 
-                                label="Ders Programı" 
-                                icon="pi pi-calendar" 
-                                className="p-button-outlined"
-                                size="small"
-                            />
-                            <Button 
-                                label="Sınav Sonuçları" 
-                                icon="pi pi-chart-bar" 
-                                className="p-button-outlined"
-                                size="small"
-                            />
-                            <Button 
-                                label="Raporlar" 
-                                icon="pi pi-file-pdf" 
-                                className="p-button-outlined"
-                                size="small"
-                            />
-                        </div>
-                    </Card>
-
-                    <Card title="Notlar" className="shadow-sm mt-4">
-                        <div className="text-center text-gray-500 dark:text-gray-400 py-4">
-                            <i className="pi pi-info-circle text-4xl mb-2"></i>
-                            <p>Henüz not eklenmemiş.</p>
                         </div>
                     </Card>
                 </div>
