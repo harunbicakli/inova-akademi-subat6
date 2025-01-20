@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class InstitutionClassroom extends Model
 {
@@ -38,5 +39,14 @@ class InstitutionClassroom extends Model
     {
         return $this->belongsToMany(Student::class, 'classroom_students', 'classroom_id', 'student_id')
             ->withTimestamps();
+    }
+
+    public function schedules(): HasMany
+    {
+        return $this->hasMany(InstitutionClassroomSchedule::class, 'classroom_id');
+    }
+    public function activeSchedule()
+    {
+        return $this->schedules()->where('is_active', true)->with(['academicPeriod', 'slots.lesson', 'slots.teacher', 'slots.daySlot'])->first();
     }
 }

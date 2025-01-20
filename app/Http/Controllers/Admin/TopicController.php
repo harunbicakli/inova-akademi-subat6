@@ -396,4 +396,45 @@ class TopicController extends Controller
             ], 500);
         }
     }
+
+    /**
+     * Sınıflara göre konuları listeler
+     */
+    public function list(Request $request)
+    {
+        try {
+            $validated = $request->validate([
+                'grades' => 'required|array',
+                'grades.*' => 'required|integer|min:1|max:12',
+                'lesson_id' => 'required|exists:lessons,id'
+            ]);
+
+            $topics = Topic::where('lesson_id', $validated['lesson_id'])
+                ->whereIn('grade', $validated['grades'])
+                ->where('is_active', true)
+                ->orderBy('order')
+                ->get(['id', 'name', 'grade', 'code'])
+                ->map(function ($topic) {
+                    return [
+                        'id' => $topic->id,
+                        'name' => $topic->name,
+                        'grade' => $topic->grade,
+                        'code' => $topic->code,
+                        'filter' => sprintf('%s %s %d', $topic->name, $topic->code, $topic->grade)
+                    ];
+                });
+
+            return response()->json([
+                'success' => true,
+                'data' => $topics,
+                'message' => 'Konular başarıyla listelendi.'
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'errors' => ['Konular listelenirken bir hata oluştu.'],
+                'message' => 'Konular listelenirken bir hata oluştu.'
+            ], 500);
+        }
+    }
 }

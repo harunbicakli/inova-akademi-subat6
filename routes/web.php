@@ -15,6 +15,10 @@ use App\Http\Controllers\Admin\InstitutionAcademicPeriodController;
 use App\Http\Controllers\Admin\InstitutionSpecialDayController;
 use App\Http\Controllers\Admin\InstitutionClassroomController;
 use App\Http\Controllers\Admin\InstitutionClassroomStudentController;
+use App\Http\Controllers\Admin\InstitutionClassroomScheduleController;
+use App\Http\Controllers\Admin\InstitutionClassroomScheduleSlotController;
+use App\Http\Controllers\Admin\InstitutionClassroomCurriculumController;
+use App\Http\Controllers\Admin\InstitutionClassroomCurriculumTopicController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -118,6 +122,33 @@ Route::middleware(['auth'])->group(function () {
                     Route::post('/', [InstitutionClassroomStudentController::class, 'store'])->name('store');
                     Route::delete('/{student}', [InstitutionClassroomStudentController::class, 'destroy'])->name('destroy');
                 });
+
+                // Sınıf Ders Programı ve Müfredat
+                Route::prefix('{classroom}/schedules')->name('schedules.')->group(function () {
+                    // Ders Programı
+                    Route::get('/', [InstitutionClassroomScheduleController::class, 'index'])->name('index');
+                    Route::get('/create', [InstitutionClassroomScheduleController::class, 'create'])->name('create');
+                    Route::post('/', [InstitutionClassroomScheduleController::class, 'store'])->name('store');
+                    Route::get('/{schedule}', [InstitutionClassroomScheduleController::class, 'show'])->name('show');
+                    Route::put('/{schedule}/update-status', [InstitutionClassroomScheduleController::class, 'updateStatus'])->name('update-status');
+                    Route::delete('/{schedule}', [InstitutionClassroomScheduleController::class, 'destroy'])->name('destroy');
+
+                    // Ders Saatleri
+                    Route::prefix('{schedule}/slots')->name('slots.')->group(function () {
+                        Route::get('/', [InstitutionClassroomScheduleSlotController::class, 'index'])->name('index');
+                        Route::post('/', [InstitutionClassroomScheduleSlotController::class, 'store'])->name('store');
+                        Route::delete('/{slot}', [InstitutionClassroomScheduleSlotController::class, 'destroy'])->name('destroy');
+                    });
+                    // Müfredat
+                    Route::prefix('{schedule}')->group(function () {
+                        Route::resource('curriculum', InstitutionClassroomCurriculumController::class)->shallow();
+                        Route::resource('curriculum.topics', InstitutionClassroomCurriculumTopicController::class)->shallow();
+                    });
+
+                    // Müfredat Kopyalama
+                    Route::post('{schedule}/copy-curriculum', [InstitutionClassroomCurriculumController::class, 'copyCurriculum'])
+                        ->name('copy-curriculum');
+                });
             });
         });
 
@@ -149,6 +180,7 @@ Route::middleware(['auth'])->group(function () {
         Route::post('topics/bulk-toggle-active', [TopicController::class, 'bulkToggleActive'])->name('topics.bulk-toggle-active');
         Route::post('topics/reorder', [TopicController::class, 'reorder'])->name('topics.reorder');
         Route::get('topics/by-lesson', [TopicController::class, 'getByLesson'])->name('topics.by-lesson');
+        Route::post('topics/list', [TopicController::class, 'list'])->name('topics.list');
         Route::get('topics/import', [TopicController::class, 'importForm'])->name('topics.import');
         Route::post('topics/import', [TopicController::class, 'import'])->name('topics.import.store');
         Route::post('topics/import/complete', [TopicController::class, 'completeImport'])->name('topics.import.complete');

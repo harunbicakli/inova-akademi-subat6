@@ -110,6 +110,8 @@ class InstitutionClassroomController extends Controller
                     'grade' => $student->grade,
                     'created_at' => $student->created_at->format('d.m.Y'),
                 ])),
+            'schedule' => Inertia::lazy(fn () => $classroom->activeSchedule()),
+            'workingDays' => Inertia::lazy(fn () => $institution->workingDays()->with('lessonSlots')->get()),
         ]);
     }
 

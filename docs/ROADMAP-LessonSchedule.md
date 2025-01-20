@@ -3,21 +3,21 @@
 ## 1. Model Yapıları
 
 ### 1.1 Mevcut Modeller ve Güncellemeler
-- [ ] `Institution` modeli - Yeni ilişkilerin eklenmesi
+- [x] `Institution` modeli - Yeni ilişkilerin eklenmesi
   ```php
   public function classroomSchedules() {
       return $this->hasMany(InstitutionClassroomSchedule::class);
   }
   ```
 
-- [ ] `InstitutionClassroom` modeli - Yeni ilişkilerin eklenmesi
+- [x] `InstitutionClassroom` modeli - Yeni ilişkilerin eklenmesi
   ```php
   public function schedules() {
       return $this->hasMany(InstitutionClassroomSchedule::class, 'classroom_id');
   }
   ```
 
-- [ ] `Teacher` modeli - Branch kontrolü için accessor
+- [x] `Teacher` modeli - Branch kontrolü için accessor
   ```php
   public function canTeachLesson($lessonId) {
       return in_array($lessonId, $this->branch);
@@ -25,21 +25,21 @@
   ```
 
 ### 1.2 Yeni Oluşturulacak Modeller
-- [ ] `InstitutionClassroomSchedule`
-- [ ] `InstitutionClassroomScheduleSlot`
-- [ ] `InstitutionClassroomCurriculum`
-- [ ] `InstitutionClassroomCurriculumTopic`
+- [x] `InstitutionClassroomSchedule`
+- [x] `InstitutionClassroomScheduleSlot`
+- [x] `InstitutionClassroomCurriculum`
+- [x] `InstitutionClassroomCurriculumTopic`
 
 ## 2. Controller Yapıları
 
 ### 2.1 Yeni Controller'lar
-- [ ] `InstitutionClassroomScheduleController`
+- [x] `InstitutionClassroomScheduleController`
   - index, create, store, show, edit, update, destroy
-- [ ] `InstitutionClassroomScheduleSlotController`
+- [x] `InstitutionClassroomScheduleSlotController`
   - store, update, destroy
-- [ ] `InstitutionClassroomCurriculumController`
-  - index, store, update
-- [ ] `InstitutionClassroomCurriculumTopicController`
+- [x] `InstitutionClassroomCurriculumController`
+  - index, store, update, copyCurriculums
+- [x] `InstitutionClassroomCurriculumTopicController`
   - store, update
 
 ### 2.2 Mevcut Controller'larda Güncellemeler
@@ -76,13 +76,13 @@ Route::prefix('institutions/{institution}/classrooms/{classroom}')->name('instit
   - Topic seçimi ve yönetimi
 
 ### 4.2 Yeni Sayfalar
-- [ ] `resources/js/Pages/Admin/Institutions/Classrooms/Schedule/Index.jsx`
-- [ ] `resources/js/Pages/Admin/Institutions/Classrooms/Schedule/Create.jsx`
-- [ ] `resources/js/Pages/Admin/Institutions/Classrooms/Schedule/Show.jsx`
-- [ ] `resources/js/Pages/Admin/Institutions/Classrooms/Schedule/Edit.jsx`
+- [x] `resources/js/Pages/Admin/Institutions/Classrooms/Schedule/Index.jsx`
+- [x] `resources/js/Pages/Admin/Institutions/Classrooms/Schedule/Create.jsx`
+- [x] `resources/js/Pages/Admin/Institutions/Classrooms/Schedule/Show.jsx`
+- [x] `resources/js/Pages/Admin/Institutions/Classrooms/Schedule/Edit.jsx`
 
 ### 4.3 Mevcut Sayfalarda Güncellemeler
-- [ ] `resources/js/Pages/Admin/Institutions/Classrooms/Show.jsx`
+- [x] `resources/js/Pages/Admin/Institutions/Classrooms/Show.jsx`
   - Program sekmesi eklenmesi
   - Müfredat sekmesi eklenmesi
 

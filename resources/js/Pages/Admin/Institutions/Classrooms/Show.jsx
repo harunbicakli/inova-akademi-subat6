@@ -10,7 +10,8 @@ import { IconField } from 'primereact/iconfield';
 import { InputIcon } from 'primereact/inputicon';
 import { InputText } from 'primereact/inputtext';
 import { TabView, TabPanel } from 'primereact/tabview';
-
+import WeeklySchedule from '@/Components/WeeklySchedule';
+import LoadingSpinner from '@/Components/LoadingSpinner';
 export default function Show({ institution, classroom }) {
     const [filters, setFilters] = useState({ global: { value: '', matchMode: 'contains' } });
 
@@ -207,11 +208,7 @@ export default function Show({ institution, classroom }) {
                             >
                                 <WhenVisible
                                     data="students"
-                                    fallback={
-                                        <div className="flex justify-center items-center p-4">
-                                            <i className="pi pi-spin pi-spinner text-2xl"></i>
-                                        </div>
-                                    }
+                                    fallback={<LoadingSpinner />}
                                 >
                                     <DataTable
                                         value={usePage().props.students}
@@ -248,6 +245,18 @@ export default function Show({ institution, classroom }) {
                                     </DataTable>
                                 </WhenVisible>
                             </TabPanel>
+                            <TabPanel 
+                                header={
+                                    <div className="inline-flex items-center gap-2">
+                                        <i className="pi pi-calendar"></i>
+                                        <span>Ders Programı</span>
+                                    </div>
+                                }
+                            >
+                                <WhenVisible data={["workingDays", "schedule"]} fallback={<LoadingSpinner />}>
+                                    <WeeklySchedule />
+                                </WhenVisible>
+                            </TabPanel>
                         </TabView>
                     </Card>
                 </div>
@@ -262,6 +271,7 @@ export default function Show({ institution, classroom }) {
                                     icon="pi pi-users"
                                     className="w-full"
                                     size="small"
+                                    outlined
                                 />
                             </Link>
                             <Link href={route('admin.institutions.classrooms.edit', [institution.id, classroom.id])}>
@@ -271,6 +281,17 @@ export default function Show({ institution, classroom }) {
                                     severity="warning"
                                     className="w-full"
                                     size="small"
+                                    outlined
+                                />
+                            </Link>
+                            <Link href={route('admin.institutions.classrooms.schedules.index', [institution.id, classroom.id])}>
+                                <Button
+                                    label="Ders Programları"
+                                    icon="pi pi-calendar"
+                                    className="w-full"
+                                    size="small"
+                                    severity="info"
+                                    outlined
                                 />
                             </Link>
                         </div>

@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Builder;
 
 class Teacher extends Model
 {
@@ -89,5 +90,24 @@ class Teacher extends Model
     {
         return $this->belongsToMany(Student::class, 'student_mentor_teachers')
             ->withTimestamps();
+    }
+
+    /**
+     * Check if teacher can teach the given lesson based on their branch
+     *
+     * @param int $lessonId
+     * @return bool
+     */
+    public function canTeachLesson($lessonId): bool
+    {
+        return in_array($lessonId, $this->branch);
+    }
+
+    /**
+     * Scope a query to only include active teachers.
+     */
+    public function scopeActive(Builder $query): void
+    {
+        $query->wherePivot('is_active', true);
     }
 } 

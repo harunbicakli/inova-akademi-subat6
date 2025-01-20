@@ -35,6 +35,8 @@ class InstitutionWorkingDay extends Model
         7 => 'Pazar',
     ];
 
+    public $appends = ['day_name', 'name'];
+
     // İlişkiler
     public function institution()
     {
@@ -45,10 +47,23 @@ class InstitutionWorkingDay extends Model
     {
         return $this->hasMany(InstitutionDaySlot::class);
     }
+    public function lessonSlots()
+    {
+        return $this->hasMany(InstitutionDaySlot::class)->where('type', 'lesson');
+    }
+    public function breakSlots()
+    {
+        return $this->hasMany(InstitutionDaySlot::class)->where('type', 'break');
+    }
 
     // Accessor
     public function getDayNameAttribute()
     {
         return self::$days[$this->day_of_week] ?? null;
     }
+    public function getNameAttribute()
+    {
+        return self::$days[$this->day_of_week] ?? null;
+    }
+
 }
