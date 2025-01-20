@@ -62,16 +62,16 @@ Route::prefix('institutions/{institution}/classrooms/{classroom}')->name('instit
 ## 4. Frontend Yapısı
 
 ### 4.1 Yeni Komponentler
-- [ ] `resources/js/Components/Schedule/WeeklySchedule.jsx`
+- [x] `resources/js/Components/Schedule/WeeklySchedule.jsx`
   - Haftalık program görünümü
   - Slot yönetimi
   - Drag & Drop desteği
 
-- [ ] `resources/js/Components/Schedule/SlotForm.jsx`
+- [x] `resources/js/Components/Schedule/SlotForm.jsx`
   - Ders ve öğretmen seçimi
   - Validasyon kontrolleri
 
-- [ ] `resources/js/Components/Curriculum/WeeklyTopics.jsx`
+- [x] `resources/js/Components/Curriculum/WeeklyTopics.jsx`
   - Haftalık konu planı
   - Topic seçimi ve yönetimi
 
