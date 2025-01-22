@@ -1,20 +1,24 @@
 import { Dialog } from 'primereact/dialog';
-import { useForm, usePage } from '@inertiajs/react';
+import { useForm, usePage, router } from '@inertiajs/react';
 import { TabView, TabPanel } from 'primereact/tabview';
 import GradeSelect from '@/Components/GradeSelect';
 import { Button } from 'primereact/button';
 import { classNames } from 'primereact/utils';
 import { MultiSelect } from 'primereact/multiselect';
 import { Dropdown } from 'primereact/dropdown';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import axios from 'axios';
 import toast from 'react-hot-toast';
 
-export default function CreateModal({ visible, onHide }) {
-    const { institution, classroom, schedule, weeks, uniqueLessons } = usePage().props;
+export default function CreateModal({ visible, onHide, onSubmit }) {
+    const { weeks: allWeeks, uniqueLessons } = usePage().props;
     
     const [activeTab, setActiveTab] = useState(0);
     const [topicsMap, setTopicsMap] = useState({}); // Her ders için ayrı topic listesi
+    const [loadingStates, setLoadingStates] = useState({}); // Her ders için loading state
+
+    // Sadece müfredatı olmayan haftaları filtrele
+    const availableWeeks = allWeeks.filter(week => !week.has_curriculum);
 
     const { data, setData, post, processing, errors, reset } = useForm({
         week_number: '',
@@ -26,9 +30,20 @@ export default function CreateModal({ visible, onHide }) {
     });
 
     const fetchTopics = async (lessonId, grades) => {
-        if (!grades || grades.length === 0) return;
+        if (!grades || grades.length === 0) {
+            setTopicsMap(prev => ({
+                ...prev,
+                [lessonId]: []
+            }));
+            return;
+        }
 
         try {
+            setLoadingStates(prev => ({
+                ...prev,
+                [lessonId]: true
+            }));
+
             const response = await axios.post(route('admin.topics.list'), {
                 grades: grades,
                 lesson_id: lessonId
@@ -43,13 +58,43 @@ export default function CreateModal({ visible, onHide }) {
         } catch (error) {
             console.error('Konular yüklenirken hata oluştu:', error);
             toast.error('Konular yüklenirken bir hata oluştu');
+            setTopicsMap(prev => ({
+                ...prev,
+                [lessonId]: []
+            }));
+        } finally {
+            setLoadingStates(prev => ({
+                ...prev,
+                [lessonId]: false
+            }));
         }
     };
-
+    const resetAllStates = () => {
+        reset();
+        setActiveTab(0);
+        setTopicsMap({});
+        setLoadingStates({});
+        setData({
+            week_number: '',
+            topics: uniqueLessons.map(lesson => ({
+                lesson_id: lesson.id,
+                grade: [],
+                topic_ids: []
+            }))
+        });
+    }
+    useEffect(() => {
+        resetAllStates();
+    }, [visible]);
     const handleGradeChange = (grades, index) => {
         const updatedTopics = [...data.topics];
         updatedTopics[index].grade = grades;
+        updatedTopics[index].topic_ids = []; // Sınıf değiştiğinde seçili konuları sıfırla
         setData('topics', updatedTopics);
+
+        // Sınıf değiştiğinde otomatik olarak konuları yükle
+        const lessonId = uniqueLessons[index].id;
+        fetchTopics(lessonId, grades);
     };
 
     const handleTopicChange = (topicIds, index) => {
@@ -64,21 +109,11 @@ export default function CreateModal({ visible, onHide }) {
         // Boş topic_ids olan dersleri filtrele
         const filteredTopics = data.topics.filter(topic => topic.topic_ids.length > 0);
         
-        post(route('admin.institutions.classrooms.schedules.curriculum.store', [
-            institution.id,
-            classroom.id,
-            schedule.id
-        ]), {
+        onSubmit({
             ...data,
             topics: filteredTopics
         }, {
-            preserveScroll: true,
-            onSuccess: ({props}) => {
-                if(props.flash.error === null){
-                    reset();
-                    onHide();
-                }
-            }
+            resetAllStates
         });
     };
 
@@ -120,12 +155,27 @@ export default function CreateModal({ visible, onHide }) {
                     <Dropdown
                         id="week_number"
                         value={data.week_number}
-                        options={weeks}
+                        options={availableWeeks}
                         onChange={(e) => setData('week_number', e.value)}
                         optionLabel="formatted"
                         optionValue="week_number"
                         placeholder="Hafta Seçiniz"
                         className={classNames({ 'p-invalid': errors.week_number })}
+                        itemTemplate={(option) => (
+                            <div className="flex flex-col">
+                                <span className="font-medium">{option.week_number}. Hafta</span>
+                                <span className="text-sm text-gray-500">{option.start_date} - {option.end_date}</span>
+                            </div>
+                        )}
+                        valueTemplate={(option) => {
+                            if (!option) return <span className="text-gray-400">Hafta Seçiniz</span>;
+                            return (
+                                <div className="flex flex-col">
+                                    <span className="font-medium">{option.week_number}. Hafta</span>
+                                    <span className="text-sm text-gray-500">{option.start_date} - {option.end_date}</span>
+                                </div>
+                            );
+                        }}
                     />
                     {errors.week_number && (
                         <small className="text-red-500">{errors.week_number}</small>
@@ -155,17 +205,9 @@ export default function CreateModal({ visible, onHide }) {
 
                                     {data.topics[index].grade.length > 0 && (
                                         <div className="flex flex-col gap-2">
-                                            <div className="flex justify-between items-center">
-                                                <label className="font-medium text-gray-700 dark:text-gray-200">
-                                                    Konular
-                                                </label>
-                                                <Button
-                                                    label="Konuları Listele"
-                                                    icon="pi pi-refresh"
-                                                    size="small"
-                                                    onClick={() => fetchTopics(lesson.id, data.topics[index].grade)}
-                                                />
-                                            </div>
+                                            <label className="font-medium text-gray-700 dark:text-gray-200">
+                                                Konular
+                                            </label>
                                             <MultiSelect
                                                 value={data.topics[index].topic_ids}
                                                 options={topicsMap[lesson.id] || []}
@@ -181,9 +223,10 @@ export default function CreateModal({ visible, onHide }) {
                                                 )}
                                                 filterBy="filter"
                                                 optionValue="id"
-                                                placeholder="Konuları Seçiniz"
+                                                placeholder={loadingStates[lesson.id] ? "Konular yükleniyor..." : "Konuları Seçiniz"}
                                                 className={classNames({ 'p-invalid': errors.topics?.[index]?.topic_ids })}
                                                 display="chip"
+                                                loading={loadingStates[lesson.id]}
                                             />
                                             {errors.topics?.[index]?.topic_ids && (
                                                 <small className="text-red-500">{errors.topics[index].topic_ids}</small>
@@ -191,24 +234,27 @@ export default function CreateModal({ visible, onHide }) {
 
                                             {/* Seçilen Konuların Listesi */}
                                             {data.topics[index].topic_ids.length > 0 && (
-                                                <div className="mt-4">
-                                                    <h3 className="text-lg font-medium mb-2">Seçilen Konular</h3>
-                                                    <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-4">
-                                                        <div className="grid grid-cols-1 gap-2">
-                                                            {data.topics[index].topic_ids.map(topicId => {
-                                                                const topic = (topicsMap[lesson.id] || []).find(t => t.id === topicId);
-                                                                if (!topic) return null;
-                                                                
-                                                                return (
-                                                                    <div 
-                                                                        key={topic.id} 
-                                                                        className="flex items-center justify-between bg-white dark:bg-gray-700 p-2 rounded-lg shadow-sm"
-                                                                    >
-                                                                        <div className="flex items-center gap-2">
-                                                                            <span className="font-medium">{topic.name}</span>
-                                                                            <span className="text-sm text-gray-500">({topic.code})</span>
-                                                                            <span className="text-sm text-gray-500">{topic.grade}. Sınıf</span>
-                                                                        </div>
+                                                <div className="flex flex-col gap-2">
+                                                    <label className="font-medium text-gray-700 dark:text-gray-200">
+                                                        Seçili Konular
+                                                    </label>
+                                                    <div className="flex flex-col gap-2 bg-gray-50 dark:bg-gray-800 p-3 rounded-lg">
+                                                        {data.topics[index].topic_ids.map(topicId => {
+                                                            const topic = (topicsMap[lesson.id] || []).find(t => t.id === topicId);
+                                                            if (!topic) return null;
+                                                            
+                                                            return (
+                                                                <div 
+                                                                    key={topic.id} 
+                                                                    className="flex items-center gap-2 bg-white dark:bg-gray-700 p-2 rounded-lg"
+                                                                >
+                                                                    <span className="font-medium">{topic.code}</span>
+                                                                    <span className="text-gray-600 dark:text-gray-400">-</span>
+                                                                    <span>{topic.name}</span>
+                                                                    <span className="ml-auto flex items-center gap-2">
+                                                                        <span className="bg-yellow-100 text-yellow-800 text-xs font-medium px-2.5 py-0.5 rounded dark:bg-yellow-900 dark:text-yellow-300">
+                                                                            {topic.grade}. Sınıf
+                                                                        </span>
                                                                         <Button
                                                                             icon="pi pi-times"
                                                                             rounded
@@ -219,11 +265,13 @@ export default function CreateModal({ visible, onHide }) {
                                                                                 const newTopicIds = data.topics[index].topic_ids.filter(id => id !== topic.id);
                                                                                 handleTopicChange(newTopicIds, index);
                                                                             }}
+                                                                            tooltip="Konuyu Kaldır"
+                                                                            tooltipOptions={{ position: 'top' }}
                                                                         />
-                                                                    </div>
-                                                                );
-                                                            })}
-                                                        </div>
+                                                                    </span>
+                                                                </div>
+                                                            );
+                                                        })}
                                                     </div>
                                                 </div>
                                             )}

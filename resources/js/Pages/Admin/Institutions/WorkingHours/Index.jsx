@@ -34,8 +34,10 @@ export default function Index({ institution, workingDays, dayNames, slotTypes })
                     institution: institution.id,
                     day: day.id
                 }), {
-                    onSuccess: () => {
-                        toast.success('Gün başarıyla silindi 🗑️');
+                    onSuccess: ({props}) => {
+                        if(props.flash.error === null){
+                            router.reload();
+                        }
                     },
                     onError: () => {
                         toast.error('Gün silinirken bir hata oluştu 😕');
@@ -59,8 +61,10 @@ export default function Index({ institution, workingDays, dayNames, slotTypes })
                     institution: institution.id,
                     slot: slot.id
                 }), {
-                    onSuccess: () => {
-                        toast.success('Slot başarıyla silindi 🗑️');
+                    onSuccess: ({props}) => {
+                        if(props.flash.error === null){
+                            router.reload();
+                        }
                     },
                     onError: () => {
                         toast.error('Slot silinirken bir hata oluştu 😕');

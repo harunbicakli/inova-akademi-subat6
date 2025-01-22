@@ -17,7 +17,7 @@ class InstitutionClassroomCurriculumTopic extends Model
     protected $casts = [
         'topic_ids' => 'array',
     ];
-
+    public $appends = ['topics'];
     public function curriculum(): BelongsTo
     {
         return $this->belongsTo(InstitutionClassroomCurriculum::class, 'curriculum_id');
@@ -26,5 +26,18 @@ class InstitutionClassroomCurriculumTopic extends Model
     public function lesson(): BelongsTo
     {
         return $this->belongsTo(Lesson::class);
+    }
+
+    public function topics()
+    {
+        if (!$this->topic_ids) {
+            return collect([]);
+        }
+        return Topic::whereIn('id', $this->topic_ids)->get();
+    }
+
+    public function getTopicsAttribute()
+    {
+        return $this->topics();
     }
 } 

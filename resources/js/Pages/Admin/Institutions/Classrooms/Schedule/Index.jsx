@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState } from 'react';
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import { FilterMatchMode } from 'primereact/api';
 import { DataTable } from 'primereact/datatable';
@@ -6,15 +6,11 @@ import { Column } from 'primereact/column';
 import { Button } from 'primereact/button';
 import { InputText } from 'primereact/inputtext';
 import { Tag } from 'primereact/tag';
-import { ConfirmDialog, confirmDialog } from 'primereact/confirmdialog';
+import { confirmDialog } from 'primereact/confirmdialog';
 import { Toolbar } from 'primereact/toolbar';
 import { InputIcon } from 'primereact/inputicon';
 import { IconField } from 'primereact/iconfield';
 import MainLayout from '@/Layouts/MainLayout';
-import toast from 'react-hot-toast';
-import { useLocalStorage } from 'primereact/hooks';
-import { OverlayPanel } from 'primereact/overlaypanel';
-import { Checkbox } from 'primereact/checkbox';
 import { WhenVisible } from '@inertiajs/react';
 import LoadingSpinner from '@/Components/LoadingSpinner';
 import { Dropdown } from 'primereact/dropdown';
@@ -42,8 +38,10 @@ const ScheduleList = () => {
             accept: () => {
                 router.delete(route('admin.institutions.classrooms.schedules.destroy', [schedule.institution_id, schedule.classroom_id, schedule.id]), {
                     preserveScroll: true,
-                    onSuccess: () => {
-                        toast.success('Ders programı başarıyla silindi');
+                    onSuccess: ({props}) => {
+                        if(props.flash.error === null){
+                            router.reload();
+                        }
                     },
                 });
             },
@@ -116,27 +114,9 @@ const ScheduleList = () => {
                     severity="info"
                     rounded
                     size="small"
-                    tooltip="Detay"
+                    tooltip="Detay & Düzenle"
                     tooltipOptions={{ position: 'top' }}
                     onClick={() => router.get(route('admin.institutions.classrooms.schedules.show', [institution.id, classroom.id, schedule.id]))}
-                />
-                <Button
-                    icon="pi pi-book"
-                    severity="help"
-                    rounded
-                    size="small"
-                    tooltip="Ders Planları"
-                    tooltipOptions={{ position: 'top' }}
-                    onClick={() => router.get(route('admin.institutions.classrooms.schedules.curriculum.index', [institution.id, classroom.id,schedule.id]))}
-                />
-                <Button
-                    icon="pi pi-pencil"
-                    severity="warning"
-                    rounded
-                    size="small"
-                    tooltip="Programı Düzenle"
-                    tooltipOptions={{ position: 'top' }}
-                    onClick={() => router.get(route('admin.institutions.classrooms.schedules.slots.index', [institution.id, classroom.id, schedule.id]))}
                 />
                 <Button 
                     icon="pi pi-trash" 

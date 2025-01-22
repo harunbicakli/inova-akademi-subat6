@@ -102,6 +102,9 @@ class InstitutionAcademicPeriodController extends Controller
         ]);
 
         try {
+            if($academicPeriod->schedules()->exists()){
+                return back()->with('error', 'Düzenlemek istediğiniz dönemle bağlantılı ders programı bulunmaktadır.');
+            }
             DB::beginTransaction();
 
             if ($validated['is_active'] && !$academicPeriod->is_active) {
@@ -124,6 +127,9 @@ class InstitutionAcademicPeriodController extends Controller
     public function destroy(Institution $institution, InstitutionAcademicPeriod $academicPeriod)
     {
         try {
+            if($academicPeriod->schedules()->exists()){
+                return back()->with('error', 'Silmek istediğiniz dönemle bağlantılı ders programı bulunmaktadır.');
+            }
             DB::beginTransaction();
 
             $academicPeriod->delete();

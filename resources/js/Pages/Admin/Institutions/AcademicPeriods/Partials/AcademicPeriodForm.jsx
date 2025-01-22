@@ -34,17 +34,19 @@ export default function AcademicPeriodForm({ show, onHide, academicPeriod, insti
 
         if (academicPeriod) {
             put(route('admin.institutions.academic-periods.update', [institution.id, academicPeriod.id]), {
-                onSuccess: () => {
-                    toast.success('Akademik dönem başarıyla güncellendi');
-                    onHide();
+                onSuccess: ({props}) => {
+                   if(props.flash.error === null){
+                        onHide();
+                   }
                 }
             });
         } else {
             post(route('admin.institutions.academic-periods.store', institution.id), {
-                onSuccess: () => {
-                    toast.success('Akademik dönem başarıyla oluşturuldu');
-                    onHide();
-                }
+                onSuccess: ({props}) => {
+                    if(props.flash.error === null){
+                         onHide();
+                    }
+                 }
             });
         }
     };

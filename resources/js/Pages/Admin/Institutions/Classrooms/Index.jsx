@@ -11,7 +11,6 @@ import { Toolbar } from 'primereact/toolbar';
 import { InputIcon } from 'primereact/inputicon';
 import { IconField } from 'primereact/iconfield';
 import MainLayout from '@/Layouts/MainLayout';
-import toast from 'react-hot-toast';
 import { useLocalStorage } from 'primereact/hooks';
 import { OverlayPanel } from 'primereact/overlaypanel';
 import { Checkbox } from 'primereact/checkbox';
@@ -50,9 +49,6 @@ export default function Index({ institution, classrooms }) {
             accept: () => {
                 router.delete(route('admin.institutions.classrooms.destroy', [institution.id, classroom.id]), {
                     preserveScroll: true,
-                    onSuccess: () => {
-                        toast.success('Sınıf başarıyla silindi');
-                    },
                 });
             },
         });

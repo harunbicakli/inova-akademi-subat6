@@ -32,10 +32,11 @@ export default function Students({ teacher, availableStudents }) {
         }
         post(route('admin.teachers.students.store', teacher.id), {
             preserveScroll: true,
-            onSuccess: () => {
-                setSelectedStudents([]);
-                setShowDialog(false);
-                toast.success('Öğrenciler başarıyla eklendi.');
+            onSuccess: ({props}) => {
+                if(props.flash.error === null){
+                    setSelectedStudents([]);
+                    setShowDialog(false);
+                }
             },
             onError: (errors) => {
                 console.error('Hata:', errors);
@@ -53,9 +54,7 @@ export default function Students({ teacher, availableStudents }) {
             rejectLabel: 'Hayır',
             acceptClassName: 'p-button-danger',
             accept: () => {
-                destroy(route('admin.teachers.students.destroy', [teacher.id, student.id]), {
-                    onSuccess: () => toast.success('Öğrenci bağlantısı kaldırıldı.')
-                });
+                destroy(route('admin.teachers.students.destroy', [teacher.id, student.id]));
             }
         });
     };

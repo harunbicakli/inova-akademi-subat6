@@ -1,5 +1,5 @@
 import React from 'react';
-import { Head } from '@inertiajs/react';
+import { Head, router } from '@inertiajs/react';
 import MainLayout from '@/Layouts/MainLayout';
 import { InputText } from 'primereact/inputtext';
 import { Button } from 'primereact/button';
@@ -26,8 +26,10 @@ const Create = () => {
     const handleSubmit = (e) => {
         e.preventDefault();
         post(route('admin.institutions.store'), {
-            onSuccess: () => {
-                window.location = route('admin.institutions.index');
+            onSuccess: ({props}) => {
+                if(props.flash.error === null){
+                    router.visit(route('admin.institutions.index'));
+                }
             }
         });
     };

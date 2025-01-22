@@ -48,4 +48,8 @@ class InstitutionAcademicPeriod extends Model
         $endMonth = $months[$this->end_date->format('m') - 1];
         return $this->start_date->format('d') . " " . $startMonth ." ".$this->start_date->format('Y'). ' - ' . $this->end_date->format('d') . " " . $endMonth ." ".$this->end_date->format('Y');
     }
+    public function schedules()
+    {
+        return $this->hasMany(InstitutionClassroomSchedule::class, 'academic_period_id');
+    }
 } 

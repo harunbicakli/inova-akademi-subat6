@@ -58,7 +58,7 @@ class InstitutionSpecialDay extends Model
      * Geçmiş bir tarih mi?
      */
     public function isPastDate(): bool
-    {
+    { 
         return $this->date->isPast();
     }
 

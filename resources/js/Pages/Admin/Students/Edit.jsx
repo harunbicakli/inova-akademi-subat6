@@ -12,7 +12,6 @@ import { InputMask } from 'primereact/inputmask';
 import { Dropdown } from 'primereact/dropdown';
 import { Checkbox } from 'primereact/checkbox';
 import GradeSelect from '@/Components/GradeSelect';
-import toast from 'react-hot-toast';
 
 export default function Edit({ student, institutions, availableMentorTeachers, currentMentorTeacher }) {
     const { data, setData, put, processing, errors } = useForm({
@@ -29,11 +28,7 @@ export default function Edit({ student, institutions, availableMentorTeachers, c
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        put(route('admin.students.update', student.id), {
-            onSuccess: () => {
-                toast.success('Öğrenci başarıyla güncellendi.');
-            }
-        });
+        put(route('admin.students.update', student.id));
     };
 
     return (

@@ -11,7 +11,6 @@ import { Card } from 'primereact/card';
 import { InputMask } from 'primereact/inputmask';
 import { Dropdown } from 'primereact/dropdown';
 import GradeSelect from '@/Components/GradeSelect';
-import toast from 'react-hot-toast';
 
 export default function Create({ institutions, availableMentorTeachers }) {
     const { data, setData, post, processing, errors, reset } = useForm({
@@ -29,9 +28,10 @@ export default function Create({ institutions, availableMentorTeachers }) {
     const handleSubmit = (e) => {
         e.preventDefault();
         post(route('admin.students.store'), {
-            onSuccess: () => {
-                reset();
-                toast.success('Öğrenci başarıyla oluşturuldu.');
+            onSuccess: ({props}) => {
+                if(props.flash.error === null){
+                    reset();
+                }
             }
         });
     };

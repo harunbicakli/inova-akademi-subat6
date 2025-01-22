@@ -6,7 +6,6 @@ import { useMemo } from 'react';
 import { TabView, TabPanel } from 'primereact/tabview';
 import { Button } from 'primereact/button';
 import { confirmDialog } from 'primereact/confirmdialog';
-import toast from 'react-hot-toast';
 import { router } from '@inertiajs/react';
 
 // Haftalık Program Bileşeni

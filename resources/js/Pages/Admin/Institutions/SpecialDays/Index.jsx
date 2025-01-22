@@ -54,10 +54,9 @@ export default function Index({ institution, specialDays }) {
                     ids: selectedSpecialDays.map(day => day.id),
                     preserveScroll: true,
                     onSuccess: (page) => {
-                        if (page.props.flash.success) {
-                            toast.success(page.props.flash.success);
+                        if (page.props.flash.error === null) {
+                            setSelectedSpecialDays([]);
                         }
-                        setSelectedSpecialDays([]);
                     }
                 });
             }
@@ -77,10 +76,9 @@ export default function Index({ institution, specialDays }) {
                     is_active: isActive,
                     preserveScroll: true,
                     onSuccess: (page) => {
-                        if (page.props.flash.success) {
-                            toast.success(page.props.flash.success);
+                        if (page.props.flash.error === null) {
+                            setSelectedSpecialDays([]);
                         }
-                        setSelectedSpecialDays([]);
                     }
                 });
             }
@@ -100,10 +98,9 @@ export default function Index({ institution, specialDays }) {
                     is_holiday: isHoliday,
                     preserveScroll: true,
                     onSuccess: (page) => {
-                        if (page.props.flash.success) {
-                            toast.success(page.props.flash.success);
+                        if (page.props.flash.error === null) {
+                            setSelectedSpecialDays([]);
                         }
-                        setSelectedSpecialDays([]);
                     }
                 });
             }
@@ -284,12 +281,7 @@ export default function Index({ institution, specialDays }) {
             rejectLabel: 'Hayır',
             accept: () => {
                 router.delete(route('admin.institutions.special-days.destroy', [institution.id, specialDay.id]), {
-                    preserveScroll: true,
-                    onSuccess: (page) => {
-                        if (page.props.flash.success) {
-                            toast.success(page.props.flash.success);
-                        }
-                    }
+                    preserveScroll: true
                 });
             }
         });

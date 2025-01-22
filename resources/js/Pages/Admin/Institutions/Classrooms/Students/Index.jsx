@@ -40,9 +40,10 @@ export default function Index({ institution, classroom }) {
             acceptClassName: 'p-button-danger',
             accept: () => {
                 router.delete(route('admin.institutions.classrooms.students.destroy', [institution.id, classroom.id, student.id]), {
-                    onSuccess: () => {
-                        toast.success('Öğrenci başarıyla çıkarıldı.');
-                        router.reload();
+                    onSuccess: ({props}) => {
+                        if(props.flash.error === null){
+                            router.reload();
+                        }
                     },
                 });
             },

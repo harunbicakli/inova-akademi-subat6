@@ -56,9 +56,10 @@ export default function WorkingDayForm({ show, onHide, day, institution, dayName
                 institution: institution.id,
                 day: day.id
             }), submitData, {
-                onSuccess: () => {
-                    toast.success('Çalışma günü başarıyla güncellendi 🎉');
-                    onHide();
+                onSuccess: ({props}) => {
+                    if(props.flash.error === null){
+                        onHide();
+                    }
                 },
                 onError: () => {
                     toast.error('Çalışma günü güncellenirken bir hata oluştu 😕');
@@ -68,10 +69,11 @@ export default function WorkingDayForm({ show, onHide, day, institution, dayName
             post(route('admin.institutions.working-hours.days.store', {
                 institution: institution.id
             }), submitData, {
-                onSuccess: () => {
-                    toast.success('Çalışma günü başarıyla eklendi 🎉');
-                    reset();
-                    onHide();
+                onSuccess: ({props}) => {
+                    if(props.flash.error === null){
+                        reset();
+                        onHide();
+                    }
                 },
                 onError: () => {
                     toast.error('Çalışma günü eklenirken bir hata oluştu 😕');

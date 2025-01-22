@@ -6,10 +6,9 @@ import { Button } from 'primereact/button';
 import { Tag } from 'primereact/tag';
 import { TabView, TabPanel } from 'primereact/tabview';
 import { confirmDialog } from 'primereact/confirmdialog';
-import { toast } from 'react-hot-toast';
 import WeeklySchedule from '@/Components/WeeklySchedule';
 import LoadingSpinner from '@/Components/LoadingSpinner';
-
+import CurriculumTab from './CurriculumTab';
 export default function Show({ institution, classroom, schedule }) {
 
     const handleDelete = (schedule) => {
@@ -20,8 +19,10 @@ export default function Show({ institution, classroom, schedule }) {
             accept: () => {
                 router.delete(route('admin.institutions.classrooms.schedules.destroy', [schedule.institution_id, schedule.classroom_id, schedule.id]), {
                     preserveScroll: true,
-                    onSuccess: () => {
-                        toast.success('Ders programı başarıyla silindi');
+                    onSuccess: ({props}) => {
+                        if(props.flash.error === null){
+                            router.reload();
+                        }
                     },
                 });
             },
@@ -30,7 +31,7 @@ export default function Show({ institution, classroom, schedule }) {
 
     return (
         <MainLayout>
-            <Head title={`${schedule.name} - Program Detay`} />
+            <Head title={`${classroom.name} - Ders Programı Detay`} />
             <div className="flex justify-between items-center mb-6">
                 <div>
                     <h1 className="text-2xl font-semibold text-gray-900 dark:text-white">
@@ -97,6 +98,18 @@ export default function Show({ institution, classroom, schedule }) {
                                     <WeeklySchedule />
                                 </WhenVisible>
                             </TabPanel>
+                            <TabPanel 
+                                header={
+                                    <div className="inline-flex items-center gap-2">
+                                        <i className="pi pi-book"></i>
+                                        <span>Müfredat</span>
+                                    </div>
+                                }
+                            >
+                                <WhenVisible data={"curriculums"} fallback={<LoadingSpinner />}>
+                                    <CurriculumTab />
+                                </WhenVisible>
+                            </TabPanel>
                         </TabView>
                     </Card>
                 </div>
@@ -105,21 +118,21 @@ export default function Show({ institution, classroom, schedule }) {
                 <div>
                     <Card title="Hızlı İşlemler" className="shadow-sm">
                         <div className="flex flex-col gap-2">
-                            <Link href={route('admin.institutions.classrooms.schedules.curriculum.index', [institution.id, classroom.id, schedule.id])}>
-                                <Button
-                                    label="Ders Planları"
-                                    icon="pi pi-book"
-                                    severity="help"
-                                    className="w-full"
-                                    size="small"
-                                    outlined
-                                />
-                            </Link>
                             <Link href={route('admin.institutions.classrooms.schedules.slots.index', [institution.id, classroom.id, schedule.id])}>
                                 <Button
                                     label="Programı Düzenle"
                                     icon="pi pi-pencil"
                                     severity="warning"
+                                    className="w-full"
+                                    size="small"
+                                    outlined
+                                />
+                            </Link>
+                            <Link href={route('admin.institutions.classrooms.schedules.curriculum.index', [institution.id, classroom.id, schedule.id])}>
+                                <Button
+                                    label="Müfredatı Düzenle"
+                                    icon="pi pi-book"
+                                    severity="help"
                                     className="w-full"
                                     size="small"
                                     outlined

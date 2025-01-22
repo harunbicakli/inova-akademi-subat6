@@ -90,7 +90,7 @@ class Institution extends Model
      */
     public function specialDays(): HasMany
     {
-        return $this->hasMany(InstitutionSpecialDay::class);
+        return $this->hasMany(InstitutionSpecialDay::class, 'institution_id');
     }
 
     public function classrooms(): HasMany
@@ -101,5 +101,60 @@ class Institution extends Model
     public function classroomSchedules(): HasMany
     {
         return $this->hasMany(InstitutionClassroomSchedule::class);
+    }
+
+    /**
+     * Kuruma ait müfredat kaydı olan ders programlarını getirir
+     * 
+     * @return \Illuminate\Support\Collection
+     */
+    public function getScheduleCurriculumsForCopy()
+    {
+        // Önce kurumun tüm sınıflarını al
+        $classroomIds = $this->classrooms()->pluck('id');
+        $i = 0;
+        // Bu sınıflara ait schedule'ları al
+        return InstitutionClassroomSchedule::whereIn('classroom_id', $classroomIds)
+            ->with(['classroom'])
+            ->whereHas('curriculums') // Sadece müfredat kaydı olan schedule'ları getir
+            ->get()
+            ->map(function ($schedule) use (&$i) {
+                $i++;
+                return [
+                    'id' => $schedule->id,
+                    'name' => sprintf(
+                        '%s sınıfına ait %s dönemine ait %s numaralı %s ders programına ait müfredat',
+                        $schedule->classroom->name,
+                        $schedule->academic_period->name,
+                        $i,
+                        $schedule->is_active ? 'aktif' : 'pasif'
+                    ),
+                ];
+            });
+    }
+
+    public function getCalendarEvents()
+    {
+        return $this->specialDays()->orderBy('date', 'asc')
+        ->get()
+        ->map(function ($day) {
+            return [
+                'id' => $day->id,
+                'title' => $day->title,
+                'start' => $day->date,
+                'end' => $day->date,
+                'allDay' => true,
+                'backgroundColor' => $day->is_holiday ? '#ef4444' : '#3b82f6',
+                'borderColor' => $day->is_holiday ? '#dc2626' : '#2563eb',
+                'textColor' => '#ffffff',
+                'extendedProps' => [
+                    'event_type' => 'special_day',
+                    'description' => $day->description,
+                    'is_active' => $day->is_active,
+                    'is_holiday' => $day->is_holiday,
+                    'source' => $day->source
+                ]
+            ];
+        });
     }
 } 

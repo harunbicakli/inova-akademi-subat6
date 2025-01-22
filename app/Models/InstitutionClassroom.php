@@ -49,4 +49,10 @@ class InstitutionClassroom extends Model
     {
         return $this->schedules()->where('is_active', true)->with(['academicPeriod', 'slots.lesson', 'slots.teacher', 'slots.daySlot'])->first();
     }
+
+    public function activeScheduleCurriculums()
+    {
+        return $this->activeSchedule()
+            ->getCurriculumCalendar();
+    }
 }

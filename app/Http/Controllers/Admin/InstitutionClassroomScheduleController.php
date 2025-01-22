@@ -47,7 +47,7 @@ class InstitutionClassroomScheduleController extends Controller
             ]);
 
             DB::beginTransaction();
-
+            $classroom->schedules()->update(['is_active' => false]);
             $schedule = $classroom->schedules()->create([
                 'institution_id' => $institution->id,
                 'academic_period_id' => $validated['academic_period_id'],
@@ -69,14 +69,15 @@ class InstitutionClassroomScheduleController extends Controller
             return back()->with('error', 'Ders programı oluşturulurken bir hata oluştu: ' . $e->getMessage());
         }
     }
-
+ 
     public function show(Institution $institution, InstitutionClassroom $classroom, InstitutionClassroomSchedule $schedule)
     {
         return Inertia::render('Admin/Institutions/Classrooms/Schedule/Show', [
             'institution' => $institution,
             'classroom' => $classroom,
             'schedule' => $schedule->load(['academicPeriod', 'slots.lesson', 'slots.teacher', 'slots.daySlot']),
-            'workingDays' => Inertia::lazy(fn () => $institution->workingDays()->with('lessonSlots')->get())
+            'workingDays' => Inertia::lazy(fn () => $institution->workingDays()->with('lessonSlots')->get()),
+            'curriculums' => Inertia::lazy(fn () => $schedule->getCurriculumCalendar()),
         ]);
     }
 
@@ -117,6 +118,16 @@ class InstitutionClassroomScheduleController extends Controller
         } catch (\Exception $e) {
             DB::rollBack();
             return back()->with('error', 'Ders programı durumu güncellenirken bir hata oluştu: ' . $e->getMessage());
+        }
+    }
+
+    public function destroyCurriculums(Institution $institution, InstitutionClassroom $classroom, InstitutionClassroomSchedule $schedule)
+    {
+        try {
+            $schedule->curriculums()->delete();
+            return back()->with('success', 'Müfredat kayıtları başarıyla silindi.');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Müfredat kayıtları silinirken bir hata oluştu: ' . $e->getMessage());
         }
     }
 } 

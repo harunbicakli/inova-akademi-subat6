@@ -39,7 +39,6 @@ export default function Index({ lessons, filters: initialFilters }) {
 
     const { getByLesson, bulkDestroy, bulkToggleActive, reorder } = useTopics({
         onSuccess: (message, action) => {
-            toast.success(message);
             if (action && action !== 'fetch' && filters.lesson_id && filters.grade) {
                 fetchTopics();
             }

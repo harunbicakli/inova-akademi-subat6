@@ -56,15 +56,25 @@ const Index = ({ institution, licenses }) => {
         );
 
         const rightContents = (
-            <Button 
-                label="Yeni Lisans" 
-                icon="pi pi-plus"
-                size="small"
-                severity="success"
-                tooltip="Yeni Lisans Ekle"
-                tooltipOptions={{ position: 'left' }}
-                onClick={() => setShowDialog(true)}
-            />
+            <div className="flex gap-2">
+                    <Button 
+                        label="Yeni Lisans" 
+                        icon="pi pi-plus"
+                        size="small"
+                        severity="success"
+                        tooltip="Yeni Lisans Ekle"
+                        tooltipOptions={{ position: 'left' }}
+                        onClick={() => setShowDialog(true)}
+                    />
+                    <Link href={route('admin.institutions.show', institution.id)}>
+                        <Button
+                            label="Geri Dön"
+                            icon="pi pi-arrow-left"
+                            severity="secondary"
+                            size="small"
+                        />
+                    </Link>
+                </div>
         ); 
 
         return (
@@ -82,17 +92,21 @@ const Index = ({ institution, licenses }) => {
         e.preventDefault();
         if (editingLicense) {
             put(route('admin.institutions.licenses.update', [institution.id, editingLicense.id]), {
-                onSuccess: () => {
-                    setShowDialog(false);
-                    reset();
-                    setEditingLicense(null);
+                onSuccess: ({props}) => {
+                    if(props.flash.error === null){
+                        setShowDialog(false);
+                        reset();
+                        setEditingLicense(null);
+                    }
                 }
             });
         } else {
             post(route('admin.institutions.licenses.store', institution.id), {
-                onSuccess: () => {
-                    setShowDialog(false);
-                    reset();
+                onSuccess: ({props}) => {
+                    if(props.flash.error === null){
+                        setShowDialog(false);
+                        reset();
+                    }
                 }
             });
         }

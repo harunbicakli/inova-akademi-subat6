@@ -112,6 +112,7 @@ class InstitutionClassroomController extends Controller
                 ])),
             'schedule' => Inertia::lazy(fn () => $classroom->activeSchedule()),
             'workingDays' => Inertia::lazy(fn () => $institution->workingDays()->with('lessonSlots')->get()),
+            'curriculums' => Inertia::lazy(fn () => $classroom->activeScheduleCurriculums()),
         ]);
     }
 

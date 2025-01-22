@@ -12,6 +12,7 @@ import { InputText } from 'primereact/inputtext';
 import { TabView, TabPanel } from 'primereact/tabview';
 import WeeklySchedule from '@/Components/WeeklySchedule';
 import LoadingSpinner from '@/Components/LoadingSpinner';
+import CurriculumTab from './Schedule/CurriculumTab';
 export default function Show({ institution, classroom }) {
     const [filters, setFilters] = useState({ global: { value: '', matchMode: 'contains' } });
 
@@ -255,6 +256,18 @@ export default function Show({ institution, classroom }) {
                             >
                                 <WhenVisible data={["workingDays", "schedule"]} fallback={<LoadingSpinner />}>
                                     <WeeklySchedule />
+                                </WhenVisible>
+                            </TabPanel>
+                            <TabPanel 
+                                header={
+                                    <div className="inline-flex items-center gap-2">
+                                        <i className="pi pi-book"></i>
+                                        <span>Müfredat</span>
+                                    </div>
+                                }
+                            >
+                                <WhenVisible data={"curriculums"} fallback={<LoadingSpinner />}>
+                                    <CurriculumTab />
                                 </WhenVisible>
                             </TabPanel>
                         </TabView>

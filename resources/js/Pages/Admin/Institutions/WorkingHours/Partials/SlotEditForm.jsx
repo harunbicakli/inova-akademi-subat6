@@ -77,10 +77,11 @@ export default function SlotEditForm({ show, onHide, slot, institution, slotType
             institution: institution.id,
             working_day: slot.working_day.id
         }), {
-            onSuccess: () => {
-                toast.success('Slotlar başarıyla güncellendi 🎉');
-                router.reload();
-                onHide();
+            onSuccess: ({props}) => {
+                if(props.flash.error === null){
+                    router.reload();
+                    onHide();
+                }
             },
             onError: () => {
                 toast.error('Slotlar güncellenirken bir hata oluştu 😕');

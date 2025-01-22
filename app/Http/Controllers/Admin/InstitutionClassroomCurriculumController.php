@@ -13,44 +13,36 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 use Illuminate\Validation\ValidationException;
+use App\Exports\CurriculumExport;
+use Maatwebsite\Excel\Facades\Excel;
 
 class InstitutionClassroomCurriculumController extends Controller
 {
     public function index(Institution $institution, InstitutionClassroom $classroom, InstitutionClassroomSchedule $schedule)
     {
+        $uniqueLessons = $schedule->getUniqueSlotLessons();
+        
         return Inertia::render('Admin/Institutions/Classrooms/Schedule/Curriculum/Index', [
             'institution' => $institution,
             'classroom' => $classroom,
             'schedule' => $schedule,
             'weeks' => $schedule->getWeeks(),
-            'uniqueLessons' => $schedule->getUniqueSlotLessons(),
+            'uniqueLessons' => $uniqueLessons,
             'curriculums' => Inertia::lazy(fn () => $schedule->curriculums()
                 ->with(['topics.lesson'])
                 ->orderBy('week_number')
                 ->get()),
-            'topics' => Inertia::lazy(fn () => Topic::where('is_active', true)
+            'topics' => Inertia::defer(fn () => Topic::where('is_active', true)
+                ->whereIn('lesson_id', collect($uniqueLessons)->pluck('id'))
                 ->orderBy('order')
-                ->get(['id', 'name', 'grade', 'lesson_id']))
+                ->get(['id', 'name', 'code', 'grade', 'lesson_id'])),
+            'forCopy' => Inertia::lazy(fn () => $institution->getScheduleCurriculumsForCopy())
         ]);
     }
 
     public function store(Request $request, Institution $institution, InstitutionClassroom $classroom, InstitutionClassroomSchedule $schedule)
     {
         try {
-            // Önce boş topic_ids olan dersleri kontrol et
-            $topics = collect($request->topics)->filter(function ($topic) {
-                return empty($topic['topic_ids']);
-            })->values()->all();
-
-            if (!empty($topics)) {
-                $lessons = collect($request->topics)->filter(function ($topic) {
-                    return empty($topic['topic_ids']);
-                })->pluck('lesson_id')->unique()->all();
-                throw ValidationException::withMessages([
-                    'topics' => join(', ', Lesson::whereIn('id', $lessons)->pluck('name')->all()).' dersleri için konu seçilmemiştir.'
-                ]);
-            }
-
             // Diğer validasyon kuralları
             $validator = \Illuminate\Support\Facades\Validator::make($request->all(), [
                 'week_number' => [
@@ -88,7 +80,9 @@ class InstitutionClassroomCurriculumController extends Controller
             $curriculum = $schedule->curriculums()->create([
                 'week_number' => $validated['week_number']
             ]);
-
+            $topics = collect($validated['topics'])->filter(function ($topic) {
+                return !empty($topic['topic_ids']);
+            })->values()->all();
             foreach ($topics as $topic) {
                 $curriculum->topics()->create([
                     'lesson_id' => $topic['lesson_id'],
@@ -106,22 +100,27 @@ class InstitutionClassroomCurriculumController extends Controller
         }
     }
 
-    public function update(Request $request, InstitutionClassroomCurriculum $curriculum)
+    public function update(Request $request, Institution $institution, InstitutionClassroom $classroom, InstitutionClassroomSchedule $schedule, InstitutionClassroomCurriculum $curriculum)
     {
         try {
-            $validated = $request->validate([
-                'topics' => 'required|array',
+            // Validasyon kuralları
+            $validator = \Illuminate\Support\Facades\Validator::make($request->all(), [
+                'topics' => 'present|array',
                 'topics.*.lesson_id' => 'required|exists:lessons,id',
-                'topics.*.topic_ids' => 'required|array',
-                'topics.*.topic_ids.*' => 'required|integer'
+                'topics.*.topic_ids' => 'required|array|min:1',
+                'topics.*.topic_ids.*' => 'required|integer|exists:topics,id'
             ], [
                 'topics.required' => 'En az bir konu seçilmelidir.',
                 'topics.array' => 'Konular listesi geçerli değil.',
                 'topics.*.lesson_id.required' => 'Ders seçimi zorunludur.',
                 'topics.*.lesson_id.exists' => 'Seçilen ders geçerli değil.',
                 'topics.*.topic_ids.required' => 'Konu seçimi zorunludur.',
-                'topics.*.topic_ids.array' => 'Konular listesi geçerli değil.'
+                'topics.*.topic_ids.array' => 'Konular listesi geçerli değil.',
+                'topics.*.topic_ids.min' => 'En az bir konu seçilmelidir.',
+                'topics.*.topic_ids.*.exists' => 'Seçilen konulardan bazıları geçerli değil.'
             ]);
+
+            $validated = $validator->validated();
 
             DB::beginTransaction();
 
@@ -129,7 +128,11 @@ class InstitutionClassroomCurriculumController extends Controller
             $curriculum->topics()->delete();
 
             // Yeni konuları ekleyelim
-            foreach ($validated['topics'] as $topic) {
+            $topics = collect($validated['topics'])->filter(function ($topic) {
+                return !empty($topic['topic_ids']);
+            })->values()->all();
+
+            foreach ($topics as $topic) {
                 $curriculum->topics()->create([
                     'lesson_id' => $topic['lesson_id'],
                     'topic_ids' => $topic['topic_ids']
@@ -138,7 +141,7 @@ class InstitutionClassroomCurriculumController extends Controller
 
             DB::commit();
 
-            return back()->with('success', 'Haftalık müfredat başarıyla güncellendi.');
+            return back()->with('success', $curriculum->week_number.'. haftaya ait müfredat başarıyla güncellendi.');
 
         } catch (\Exception $e) {
             DB::rollBack();
@@ -194,5 +197,34 @@ class InstitutionClassroomCurriculumController extends Controller
             DB::rollBack();
             return back()->with('error', 'Müfredat kopyalanırken bir hata oluştu: ' . $e->getMessage());
         }
+    }
+    public function destroy(Institution $institution, InstitutionClassroom $classroom, InstitutionClassroomSchedule $schedule, InstitutionClassroomCurriculum $curriculum)
+    {
+        try {
+            $weekNumber = $curriculum->week_number;
+            $curriculum->delete();
+            return back()->with('success', $weekNumber.' haftasına ait müfredat başarıyla silindi');
+        } catch (\Exception $e) {
+            return back()->with('error', 'Müfredat silinirken bir hata oluştu: ' . $e->getMessage());
+        }
+    }
+
+    public function export(Institution $institution, InstitutionClassroom $classroom, InstitutionClassroomSchedule $schedule)
+    {
+        $curriculums = $schedule->curriculums()
+            ->with(['topics.lesson'])
+            ->orderBy('week_number')
+            ->get();
+
+        $export = new CurriculumExport($curriculums);
+        
+        $filename = sprintf(
+            '%s_%s_%s_mufredat.xlsx',
+            $classroom->name,
+            str_replace(' ', '-', str_replace(' - ', '-', $schedule->academicPeriod->name)),
+            $export->getUniqueCode()
+        );
+
+        return Excel::download($export, $filename);
     }
 } 

@@ -25,11 +25,7 @@ const Edit = ({ institution }) => {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        put(route('admin.institutions.update', institution.id), {
-            onSuccess: (data) => {
-                
-            }
-        });
+        put(route('admin.institutions.update', institution.id));
     };
 
     return (

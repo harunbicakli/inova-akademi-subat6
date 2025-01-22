@@ -5,7 +5,6 @@ import { Dropdown } from 'primereact/dropdown';
 import { classNames } from 'primereact/utils';
 import { useState, useMemo } from 'react';
 import { useForm } from '@inertiajs/react';
-import toast from 'react-hot-toast';
 import LessonSelect from '@/Components/LessonSelect';
 
 const SlotForm = () => {

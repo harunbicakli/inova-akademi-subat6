@@ -306,28 +306,7 @@ class InstitutionController extends Controller
                 'institutionId' => $institution->id
             ]),
             'academicPeriods' => Inertia::lazy(fn () => $institution->academicPeriods()->orderBy('start_date', 'desc')->get()),
-            'calendarEvents' => Inertia::lazy(fn () => $institution->specialDays()
-                ->orderBy('date', 'asc')
-                ->get()
-                ->map(function ($day) {
-                    return [
-                        'id' => $day->id,
-                        'title' => $day->title,
-                        'start' => $day->date,
-                        'end' => $day->date,
-                        'allDay' => true,
-                        'backgroundColor' => $day->is_holiday ? '#ef4444' : '#3b82f6',
-                        'borderColor' => $day->is_holiday ? '#dc2626' : '#2563eb',
-                        'textColor' => '#ffffff',
-                        'extendedProps' => [
-                            'description' => $day->description,
-                            'is_active' => $day->is_active,
-                            'is_holiday' => $day->is_holiday,
-                            'source' => $day->source
-                        ]
-                    ];
-                })
-            ),
+            'calendarEvents' => Inertia::lazy(fn () => $institution->getCalendarEvents()),
             'classrooms' => Inertia::lazy(fn () => $institution->classrooms()
             ->with('teacher')
             ->get()->map(fn ($classroom) => [

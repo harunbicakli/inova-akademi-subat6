@@ -51,10 +51,11 @@ export default function SlotForm({ show, onHide, day, institution, slotTypes }) 
             institution: institution.id,
             day: day.id
         }), {
-            onSuccess: () => {
-                toast.success('Slot başarıyla eklendi 🎉');
-                reset();
-                onHide();
+            onSuccess: ({props}) => {
+                if(props.flash.error === null){
+                    reset();
+                    onHide();
+                }
             },
             onError: () => {
                 toast.error('Slot eklenirken bir hata oluştu 😕');
