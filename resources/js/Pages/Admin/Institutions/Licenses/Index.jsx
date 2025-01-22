@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Head, useForm, router } from '@inertiajs/react';
+import { Head, useForm, router,Link } from '@inertiajs/react';
 import MainLayout from '@/Layouts/MainLayout';
 import { DataTable } from 'primereact/datatable';
 import { Column } from 'primereact/column';
