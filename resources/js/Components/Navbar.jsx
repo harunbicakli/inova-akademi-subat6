@@ -162,6 +162,12 @@ export default function Navbar() {
                 { name: 'Sınav Sonuçları', href: '/sinavlar/sonuclar', active: false },
                 { name: 'Sınav Şemaları', href: '/sinavlar/semalar', active: false }
             ]
+        },
+        {
+            name: 'Sistem Logları',
+            icon: 'pi-cog',
+            href: route('system.logs'),
+            active: route().current('system.logs')
         }
     ], []);
 

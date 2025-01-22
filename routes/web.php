@@ -24,6 +24,7 @@ use Inertia\Inertia;
 use App\Helpers\GoogleCalendarHelper;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Http;
+use App\Http\Controllers\SystemController;
 
 Route::get('/', function () {
     return Inertia::render('Welcome', [
@@ -194,12 +195,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-});
-
-Route::middleware(['auth'])->group(function () {
+    Route::get('/logs', [SystemController::class, 'logs'])->name('system.logs');
     Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
     Route::post('/notifications/mark-as-read', [NotificationController::class, 'markAsRead'])->name('notifications.markAsRead');
     Route::delete('/notifications/{id}', [NotificationController::class, 'destroy'])->name('notifications.destroy');
 });
+
+
 
 require __DIR__.'/auth.php';
