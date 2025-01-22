@@ -9,7 +9,7 @@ use App\Helpers\GoogleCalendarHelper;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
-
+use Illuminate\Support\Str;
 class InstitutionSpecialDayController extends Controller
 {
     /**
@@ -85,7 +85,7 @@ class InstitutionSpecialDayController extends Controller
             'start_date' => 'required|date',
             'end_date' => 'required|date|after_or_equal:start_date'
         ]);
-
+        $randomStringForUnique = Str::random(10);
         $startDate = Carbon::parse($validated['start_date']);
         $endDate = Carbon::parse($validated['end_date']);
 
@@ -105,7 +105,7 @@ class InstitutionSpecialDayController extends Controller
                 'is_holiday' => true,
                 'is_active' => true,
                 'source' => InstitutionSpecialDay::SOURCE_GOOGLE_CALENDAR,
-                'google_calendar_event_id' => $holiday['google_calendar_event_id'],
+                'google_calendar_event_id' => $holiday['google_calendar_event_id'] . $randomStringForUnique,
                 'metadata' => $holiday['metadata']
             ]);
 

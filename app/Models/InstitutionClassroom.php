@@ -52,7 +52,10 @@ class InstitutionClassroom extends Model
 
     public function activeScheduleCurriculums()
     {
-        return $this->activeSchedule()
-            ->getCurriculumCalendar();
+        $schedule = $this->activeSchedule();
+        if($schedule){
+            return $schedule->getCurriculumCalendar();
+        }
+        return [];
     }
 }

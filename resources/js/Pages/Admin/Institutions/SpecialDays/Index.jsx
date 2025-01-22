@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { Head, router } from '@inertiajs/react';
+import { Head, router,Link } from '@inertiajs/react';
 import MainLayout from '@/Layouts/MainLayout';
 import { DataTable } from 'primereact/datatable';
 import { Column } from 'primereact/column';
@@ -175,7 +175,7 @@ export default function Index({ institution, specialDays }) {
         const rightContents = (
             <div className="flex gap-2">
                 <Button
-                    label="Google Takvimden İçe Aktar"
+                    tooltip="Google Takvimden İçe Aktar"
                     icon="pi pi-google"
                     onClick={() => setShowImportForm(true)}
                     severity="help"
@@ -190,6 +190,14 @@ export default function Index({ institution, specialDays }) {
                         setShowForm(true);
                     }}
                 />
+                <Link href={route('admin.institutions.show', institution.id)}>
+                        <Button
+                            label="Geri Dön"
+                            icon="pi pi-arrow-left"
+                            severity="secondary"
+                            size="small"
+                        />
+                    </Link>
             </div>
         );
 
@@ -295,7 +303,7 @@ export default function Index({ institution, specialDays }) {
             <span 
                 className="cursor-pointer hover:text-blue-500"
                 onClick={() => {
-                    setSelectedDescription(description);
+                    setSelectedDescription(description); 
                     setShowDescriptionModal(true);
                 }}
             >
