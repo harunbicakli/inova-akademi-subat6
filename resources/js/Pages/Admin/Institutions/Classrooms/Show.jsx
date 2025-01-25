@@ -13,6 +13,8 @@ import { TabView, TabPanel } from 'primereact/tabview';
 import WeeklySchedule from '@/Components/WeeklySchedule';
 import LoadingSpinner from '@/Components/LoadingSpinner';
 import CurriculumTab from './Schedule/CurriculumTab';
+import AnnouncementsTab from './ShowTabs/AnnouncementsTab';
+
 export default function Show({ institution, classroom }) {
     const [filters, setFilters] = useState({ global: { value: '', matchMode: 'contains' } });
 
@@ -270,6 +272,16 @@ export default function Show({ institution, classroom }) {
                                     <CurriculumTab />
                                 </WhenVisible>
                             </TabPanel>
+                            <TabPanel header={
+                                <div className="inline-flex items-center gap-2">
+                                    <i className="pi pi-bell"></i>
+                                    <span>Duyurular</span>
+                                </div>
+                            }>
+                               <WhenVisible data={"announcements"} fallback={<LoadingSpinner />}>
+                                    <AnnouncementsTab />
+                               </WhenVisible>
+                            </TabPanel>
                         </TabView>
                     </Card>
                 </div>
@@ -304,6 +316,16 @@ export default function Show({ institution, classroom }) {
                                     className="w-full"
                                     size="small"
                                     severity="info"
+                                    outlined
+                                />
+                            </Link>
+                            <Link href={route('admin.institutions.classrooms.announcements.index', [institution.id, classroom.id])}>
+                                <Button
+                                    label="Duyurular"
+                                    icon="pi pi-bell"
+                                    className="w-full"
+                                    size="small"
+                                    severity="success"
                                     outlined
                                 />
                             </Link>

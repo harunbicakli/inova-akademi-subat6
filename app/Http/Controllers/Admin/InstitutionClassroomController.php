@@ -113,6 +113,37 @@ class InstitutionClassroomController extends Controller
             'schedule' => Inertia::lazy(fn () => $classroom->activeSchedule()),
             'workingDays' => Inertia::lazy(fn () => $institution->workingDays()->with('lessonSlots')->get()),
             'curriculums' => Inertia::lazy(fn () => $classroom->activeScheduleCurriculums()),
+            'announcements' => Inertia::lazy(fn () => $classroom->announcements()
+            ->with(['attachments', 'createdBy'])
+            ->withCount(['attachments', 'readers'])
+            ->orderByDesc('created_at')
+            ->get()
+            ->map(function ($announcement) {
+                return [
+                    'id' => $announcement->id,
+                    'title' => $announcement->title,
+                    'content' => $announcement->content,
+                    'is_active' => $announcement->is_active,
+                    'created_at' => $announcement->created_at,
+                    'attachments_count' => $announcement->attachments_count,
+                    'readers_count' => $announcement->readers_count,
+                    'created_by' => [
+                        'name' => $announcement->createdBy->name,
+                    ],
+                    'classroom_id' => $announcement->classroom_id,
+                    'attachments' => $announcement->attachments->map(function ($attachment) {
+                        return [
+                            'id' => $attachment->id,
+                            'title' => $attachment->title,
+                            'type' => $attachment->type,
+                            'url' => $attachment->url,
+                            'mime_type' => $attachment->mime_type,
+                            'size' => $attachment->size,
+                            'download_url' => $attachment->download_url,
+                        ];
+                    }),
+                ];
+            })),
         ]);
     }
 

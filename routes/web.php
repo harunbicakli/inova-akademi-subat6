@@ -18,6 +18,8 @@ use App\Http\Controllers\Admin\InstitutionClassroomStudentController;
 use App\Http\Controllers\Admin\InstitutionClassroomScheduleController;
 use App\Http\Controllers\Admin\InstitutionClassroomScheduleSlotController;
 use App\Http\Controllers\Admin\InstitutionClassroomCurriculumController;
+use App\Http\Controllers\Admin\ClassroomAnnouncementController;
+use App\Http\Controllers\Admin\InstitutionClassroomAnnouncementController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -25,6 +27,7 @@ use App\Helpers\GoogleCalendarHelper;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Http;
 use App\Http\Controllers\SystemController;
+use App\Http\Controllers\FileController;
 
 Route::get('/', function () {
     return Inertia::render('Welcome', [
@@ -151,6 +154,18 @@ Route::middleware(['auth'])->group(function () {
 
                    
                 });
+
+                // Sınıf Duyuruları
+                Route::prefix('{classroom}/announcements')->name('announcements.')->group(function () {
+                    Route::get('/', [InstitutionClassroomAnnouncementController::class, 'index'])->name('index');
+                    Route::get('/create', [InstitutionClassroomAnnouncementController::class, 'create'])->name('create');
+                    Route::post('/', [InstitutionClassroomAnnouncementController::class, 'store'])->name('store');
+                    Route::get('/{announcement}', [InstitutionClassroomAnnouncementController::class, 'show'])->name('show');
+                    Route::get('/{announcement}/edit', [InstitutionClassroomAnnouncementController::class, 'edit'])->name('edit');
+                    Route::put('/{announcement}', [InstitutionClassroomAnnouncementController::class, 'update'])->name('update');
+                    Route::delete('/{announcement}', [InstitutionClassroomAnnouncementController::class, 'destroy'])->name('destroy');
+                    Route::delete('/attachments/{attachment}', [InstitutionClassroomAnnouncementController::class, 'deleteAttachment'])->name('delete-attachment');
+                });
             });
         });
 
@@ -188,6 +203,11 @@ Route::middleware(['auth'])->group(function () {
         Route::post('topics/import/complete', [TopicController::class, 'completeImport'])->name('topics.import.complete');
         Route::get('topics/import/template', [TopicController::class, 'downloadTemplate'])->name('topics.import.template');
         Route::get('topics/export', [TopicController::class, 'export'])->name('topics.export');
+
+        // Classroom Announcements
+        Route::resource('classroom-announcements', ClassroomAnnouncementController::class);
+        Route::delete('classroom-announcements/attachments/{attachment}', [ClassroomAnnouncementController::class, 'deleteAttachment'])
+            ->name('classroom-announcements.delete-attachment');
     });
 });
 
@@ -201,6 +221,10 @@ Route::middleware('auth')->group(function () {
     Route::delete('/notifications/{id}', [NotificationController::class, 'destroy'])->name('notifications.destroy');
 });
 
-
+// Dosya indirme route'u
+Route::get('download/{path}', [FileController::class, 'download'])
+    ->where('path', '.*')
+    ->middleware(['auth'])
+    ->name('download.file');
 
 require __DIR__.'/auth.php';

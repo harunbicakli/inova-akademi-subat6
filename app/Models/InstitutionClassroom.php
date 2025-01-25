@@ -45,6 +45,12 @@ class InstitutionClassroom extends Model
     {
         return $this->hasMany(InstitutionClassroomSchedule::class, 'classroom_id');
     }
+
+    public function announcements(): HasMany
+    {
+        return $this->hasMany(ClassroomAnnouncement::class, 'classroom_id');
+    }
+
     public function activeSchedule()
     {
         return $this->schedules()->where('is_active', true)->with(['academicPeriod', 'slots.lesson', 'slots.teacher', 'slots.daySlot'])->first();

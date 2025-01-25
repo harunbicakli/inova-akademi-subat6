@@ -1,0 +1,1 @@
+const B=(t,o=2)=>{if(!t)return"0 Bytes";const s=1024,a=o<0?0:o,n=["Bytes","KB","MB","GB","TB"],r=Math.floor(Math.log(t)/Math.log(s));return`${parseFloat((t/Math.pow(s,r)).toFixed(a))} ${n[r]}`};export{B as f};
