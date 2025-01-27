@@ -210,7 +210,7 @@ export default function Navbar() {
                         <div className="flex flex-col h-full">
                             <div className="h-16 flex items-center gap-2 px-4 border-b border-gray-200 dark:border-gray-700">
                                 <img src="https://inova.dev.furkans-space.com/img/logo/logo-light.svg" alt="Logo" className="w-8 h-8" />
-                                <span className="text-lg font-semibold text-primary-500 dark:text-white">{import.meta.env.VITE_APP_NAME}</span>
+                                <span className="text-lg font-semibold text-primary-500 dark:text-white">İnova Akademi</span>
                             </div>
                             <nav className="flex-1 p-2 space-y-1 overflow-y-auto">
                                 {navigation.map((item, index) => (
