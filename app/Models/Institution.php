@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use App\Models\Exams\AnswerKey;
+use App\Models\Exams\ExamSchema;
 
 class Institution extends Model
 {
@@ -156,5 +158,14 @@ class Institution extends Model
                 ]
             ];
         });
+    }
+    public function answerKeys(): HasMany
+    {
+        return $this->hasMany(AnswerKey::class);
+    }
+
+    public function opticalPapers(): HasMany
+    {
+        return $this->hasMany(OpticalPaper::class);
     }
 } 

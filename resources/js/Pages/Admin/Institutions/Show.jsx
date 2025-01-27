@@ -259,6 +259,24 @@ export default function Show({ institution }) {
                                     severity="info"
                                 />
                             </Link>
+                            <Link href={route('admin.institutions.optical-papers.index', institution.id)}>
+                                <Button 
+                                    label="Optik Formlar" 
+                                    icon="pi pi-file-pdf" 
+                                    className="p-button-outlined w-full"
+                                    size="small"
+                                    severity="info"
+                                />
+                            </Link>
+                            <Link href={route('admin.institutions.exams.answer-keys.index', institution.id)}>
+                                <Button 
+                                    label="Cevap Anahtarları" 
+                                    icon="pi pi-key" 
+                                    className="p-button-outlined w-full"
+                                    size="small"
+                                    severity="warning"
+                                />
+                            </Link>
                         </div>
                     </Card>
                 </div>

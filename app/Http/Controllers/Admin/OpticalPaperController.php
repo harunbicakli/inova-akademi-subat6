@@ -32,7 +32,7 @@ class OpticalPaperController extends Controller
     {
         try {
             return Inertia::render('Admin/OpticalPapers/Index', [
-                'papers' => Inertia::lazy(fn () => OpticalPaper::with(['creator', 'areas.lesson'])
+                'papers' => Inertia::lazy(fn () => OpticalPaper::with(['creator', 'areas.lesson', 'institution'])
                     ->latest()
                     ->get())
             ]);
@@ -72,7 +72,15 @@ class OpticalPaperController extends Controller
 
             // FMT dosyasını geçici olarak sakla
             $file = $request->file('fmt_file');
-            $tempPath = $file->store('temp/fmt', 'private');
+            $filename = uniqid() . '.' . $file->getClientOriginalExtension();
+            $tempPath = $file->storeAs('temp/fmt', $filename, 'private');
+            \Log::info('FMT dosya yolu:', [
+                'original_name' => $file->getClientOriginalName(),
+                'stored_path' => $tempPath,
+                'full_path' => Storage::disk('private')->path($tempPath),
+                'mime_type' => $file->getMimeType(),
+                'extension' => $file->getClientOriginalExtension()
+            ]);
 
             // FMT dosyasını parse et
             $reader = new FmtReader(Storage::disk('private')->get($tempPath));
@@ -167,9 +175,11 @@ class OpticalPaperController extends Controller
             ], $this->validationMessages);
 
             // FMT dosyasını kalıcı dizine taşı
-            $permanentPath = Storage::disk('private')->putFile(
-                'optical_papers', 
-                Storage::disk('private')->path($temp['temp_path'])
+            $permanentFilename = uniqid() . '.fmt';
+            $permanentPath = Storage::disk('private')->putFileAs(
+                'optical_papers',
+                Storage::disk('private')->path($temp['temp_path']),
+                $permanentFilename
             );
 
             // OpticalPaper oluştur
@@ -245,7 +255,7 @@ class OpticalPaperController extends Controller
     {
         try {
             return Inertia::render('Admin/OpticalPapers/Show', [
-                'paper' => $opticalPaper->load(['creator', 'areas.lesson'])
+                'paper' => $opticalPaper->load(['creator', 'areas.lesson', 'institution'])
             ]);
         } catch (\Exception $e) {
             return back()->with('error', 'Optik form detayları yüklenirken hata oluştu: ' . $e->getMessage());

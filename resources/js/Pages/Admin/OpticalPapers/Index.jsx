@@ -21,13 +21,15 @@ export default function Index({ papers }) {
         global: { value: null, matchMode: FilterMatchMode.CONTAINS },
         name: { value: null, matchMode: FilterMatchMode.CONTAINS },
         original_name: { value: null, matchMode: FilterMatchMode.CONTAINS },
-        creator: { value: null, matchMode: FilterMatchMode.CONTAINS }
+        "creator.name": { value: null, matchMode: FilterMatchMode.CONTAINS },
+        "institution.name": { value: null, matchMode: FilterMatchMode.CONTAINS }
     });
     const [globalFilterValue, setGlobalFilterValue] = useState('');
     const [selectedColumns, setSelectedColumns] = useLocalStorage([
         'name',
         'original_name',
         'lesson_count',
+        'institution.name',
         'creator.name',
         'is_public',
         'actions'
@@ -106,7 +108,13 @@ export default function Index({ papers }) {
             acceptIcon: 'pi pi-check',
             rejectIcon: 'pi pi-times',
             accept: () => {
-                router.delete(route('admin.optical-papers.destroy', id));
+                router.delete(route('admin.optical-papers.destroy', id), {
+                    preserveScroll: true,
+                    preserveState: true,
+                    onSuccess: () => {
+                        router.reload({ only: ['papers'] });
+                    }
+                });
             }
         });
     };
@@ -181,6 +189,16 @@ export default function Index({ papers }) {
         return new Date(rowData.created_at).toLocaleDateString('tr-TR');
     };
 
+    const institutionBodyTemplate = (rowData) => {
+        if (rowData.institution) {
+            return <Link 
+                className="text-primary-500 hover:text-primary-600 hover:underline"
+            href={route('admin.institutions.show', rowData.institution.id)}>{rowData.institution.name}</Link>;
+        } else {
+            return <>-</>;
+        }
+    };
+
     const columns = [
         {
             field: 'name',
@@ -204,6 +222,15 @@ export default function Index({ papers }) {
             hidden: !selectedColumns.includes('lesson_count'),
             sortable: true,
             body: lessonCountBodyTemplate,
+            className: 'dark:text-gray-200'
+        },
+        {
+            field: 'institution.name',
+            header: 'Kurum',
+            hidden: !selectedColumns.includes('institution.name'),
+            filter: true,
+            filterPlaceholder: 'Kurum Ara',
+            body: institutionBodyTemplate,
             className: 'dark:text-gray-200'
         },
         {
