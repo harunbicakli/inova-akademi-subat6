@@ -185,7 +185,7 @@ export default function Show({ paper }) {
 
                 {/* Sağ Kolon - Hızlı Erişim */}
                 <div className="lg:col-span-1">
-                    <Card title="Form Detayları" className="shadow-sm mt-6">
+                    <Card title="Form Detayları" className="shadow-sm">
                         <div className="space-y-4">
                             <div>
                                 <p className="text-sm font-medium text-gray-500 dark:text-gray-400">Kağıt Boyutu</p>

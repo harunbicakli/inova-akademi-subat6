@@ -221,8 +221,6 @@ export default function Index({ admins }) {
                     currentPageReportTemplate="{first} - {last} / {totalRecords}"
                     emptyMessage="Kayıt bulunamadı."
                     className="rounded-lg overflow-hidden"
-                    size="small"
-                    stripedRows
                     removableSort
                     filterDisplay="row"
                 >

@@ -115,14 +115,14 @@ export default function Index({ papers }) {
         if (rowData.is_public) {
             return <i 
                 className="pi pi-globe text-green-500 tooltip-target-public"
-                data-pr-tooltip="Aktif" 
+                data-pr-tooltip="Herkese açık" 
                 data-pr-position="right"
                 data-pr-at="right top"
               />;
         } else {
             return <i 
                 className="pi pi-lock text-red-500 tooltip-target-public" 
-                data-pr-tooltip="Pasif" 
+                data-pr-tooltip="Gizli.Sadece ekleyen kurum kullanabilir." 
                 data-pr-position="right"
                 data-pr-at="right top"
             />;
