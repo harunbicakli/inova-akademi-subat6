@@ -113,7 +113,7 @@ export default function Topbar() {
                         </button>
 
                         {/* Bildirimler */}
-                        <NotificationsDropdown />
+                        {/*<NotificationsDropdown /> */}
 
                         {/* Profil Dropdown */}
                         <Menu as="div" className="relative">

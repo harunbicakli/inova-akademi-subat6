@@ -89,6 +89,16 @@ export default function Navbar() {
             active: false
         },
         {
+            name: 'Yöneticiler',
+            icon: 'pi-users',
+            href: route('admin.admins.index'),
+            active: route().current('admin.admins.*'),
+            submenu: [
+                { name: 'Tümünü Görüntüle', href: route('admin.admins.index'), active: route().current('admin.admins.index') },
+                { name: 'Yeni Yönetici Ekle', href: route('admin.admins.create'), active: route().current('admin.admins.create') }
+            ]
+        },
+        {
             name: 'Kurumlar',
             icon: 'pi-building',
             href: route('admin.institutions.index'),
@@ -144,17 +154,17 @@ export default function Navbar() {
             ]
         },
         {
-            name: 'Optik Şemaları',
-            icon: 'pi-file',
-            href: '/optik-semalari',
-            active: false,
+            name: 'Optik Formlar',
+            icon: 'pi-file-arrow-up',
+            href: route('admin.optical-papers.index'),
+            active: route().current('admin.optical-papers.*'),
             submenu: [
-                { name: 'Tümünü Görüntüle', href: '/optik-semalari', active: false },
-                { name: 'Yeni Optik Şeması Ekle', href: '/optik-semalari/create', active: false }
+                { name: 'Tümünü Görüntüle', href: route('admin.optical-papers.index'), active: route().current('admin.optical-papers.index') },
+                { name: 'Yeni Optik Şeması Ekle', href: route('admin.optical-papers.create'), active: route().current('admin.optical-papers.create') }
             ]
         },
         {
-            name: 'Sınavlar',
+            name: 'Sınavlar(Yakında)',
             icon: 'pi-list',
             href: '/sinavlar',
             active: false,
@@ -200,7 +210,7 @@ export default function Navbar() {
                         <div className="flex flex-col h-full">
                             <div className="h-16 flex items-center gap-2 px-4 border-b border-gray-200 dark:border-gray-700">
                                 <img src="https://inova.dev.furkans-space.com/img/logo/logo-light.svg" alt="Logo" className="w-8 h-8" />
-                                <span className="text-lg font-semibold text-gray-900 dark:text-white">İnova Akademi</span>
+                                <span className="text-lg font-semibold text-primary-500 dark:text-white">{import.meta.env.VITE_APP_NAME}</span>
                             </div>
                             <nav className="flex-1 p-2 space-y-1 overflow-y-auto">
                                 {navigation.map((item, index) => (

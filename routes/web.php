@@ -20,6 +20,7 @@ use App\Http\Controllers\Admin\InstitutionClassroomScheduleSlotController;
 use App\Http\Controllers\Admin\InstitutionClassroomCurriculumController;
 use App\Http\Controllers\Admin\ClassroomAnnouncementController;
 use App\Http\Controllers\Admin\InstitutionClassroomAnnouncementController;
+use App\Http\Controllers\Admin\InstitutionClassroomHomeworkController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -28,6 +29,8 @@ use Carbon\Carbon;
 use Illuminate\Support\Facades\Http;
 use App\Http\Controllers\SystemController;
 use App\Http\Controllers\FileController;
+use Illuminate\Support\Facades\Storage;
+use App\Http\Controllers\Admin\AdminController;
 
 Route::get('/', function () {
     return Inertia::render('Welcome', [
@@ -45,6 +48,8 @@ Route::middleware(['auth'])->group(function () {
 
     // Admin routes
     Route::prefix('admin')->name('admin.')->middleware('role:admin')->group(function () {
+        // Sistem Yöneticileri
+        Route::resource('admins', AdminController::class)->except(['show']);
         // Institutions
         Route::prefix('institutions')->name('institutions.')->group(function () {
             Route::get('/', [InstitutionController::class, 'index'])->name('index');
@@ -166,6 +171,18 @@ Route::middleware(['auth'])->group(function () {
                     Route::delete('/{announcement}', [InstitutionClassroomAnnouncementController::class, 'destroy'])->name('destroy');
                     Route::delete('/attachments/{attachment}', [InstitutionClassroomAnnouncementController::class, 'deleteAttachment'])->name('delete-attachment');
                 });
+
+                // Sınıf ödevleri
+                Route::prefix('{classroom}/homeworks')->name('homeworks.')->group(function () {
+                    Route::get('/', [InstitutionClassroomHomeworkController::class, 'index'])->name('index');
+                    Route::get('/create', [InstitutionClassroomHomeworkController::class, 'create'])->name('create');
+                    Route::post('/', [InstitutionClassroomHomeworkController::class, 'store'])->name('store');
+                    Route::get('/{homework}', [InstitutionClassroomHomeworkController::class, 'show'])->name('show');
+                    Route::get('/{homework}/edit', [InstitutionClassroomHomeworkController::class, 'edit'])->name('edit');
+                    Route::put('/{homework}', [InstitutionClassroomHomeworkController::class, 'update'])->name('update');
+                    Route::delete('/{homework}', [InstitutionClassroomHomeworkController::class, 'destroy'])->name('destroy');
+                    Route::delete('/{homework}/attachments/{attachment}', [InstitutionClassroomHomeworkController::class, 'deleteAttachment'])->name('delete-attachment');
+                });
             });
         });
 
@@ -203,11 +220,28 @@ Route::middleware(['auth'])->group(function () {
         Route::post('topics/import/complete', [TopicController::class, 'completeImport'])->name('topics.import.complete');
         Route::get('topics/import/template', [TopicController::class, 'downloadTemplate'])->name('topics.import.template');
         Route::get('topics/export', [TopicController::class, 'export'])->name('topics.export');
+        // Optical Papers
+        Route::prefix('optical-papers')->name('optical-papers.')->group(function () {
+            Route::get('/', [App\Http\Controllers\Admin\OpticalPaperController::class, 'index'])->name('index');
+            Route::get('/create', [App\Http\Controllers\Admin\OpticalPaperController::class, 'create'])->name('create');
+            Route::post('/prepare-store', [App\Http\Controllers\Admin\OpticalPaperController::class, 'prepareStore'])->name('prepare-store');
+            Route::get('/match-lessons', [App\Http\Controllers\Admin\OpticalPaperController::class, 'matchLessons'])->name('match-lessons');
+            Route::post('/finish', [App\Http\Controllers\Admin\OpticalPaperController::class, 'finish'])->name('finish');
+            Route::get('/{opticalPaper}', [App\Http\Controllers\Admin\OpticalPaperController::class, 'show'])->name('show');
+            Route::get('/{opticalPaper}/edit', [App\Http\Controllers\Admin\OpticalPaperController::class, 'edit'])->name('edit');
+            Route::put('/{opticalPaper}', [App\Http\Controllers\Admin\OpticalPaperController::class, 'update'])->name('update');
+            Route::delete('/{opticalPaper}', [App\Http\Controllers\Admin\OpticalPaperController::class, 'destroy'])->name('destroy');
+        });
 
-        // Classroom Announcements
-        Route::resource('classroom-announcements', ClassroomAnnouncementController::class);
-        Route::delete('classroom-announcements/attachments/{attachment}', [ClassroomAnnouncementController::class, 'deleteAttachment'])
-            ->name('classroom-announcements.delete-attachment');
+        // Test Route - FMT Parser
+        Route::get('test-fmt-parser', function() {
+            $fmtContent = Storage::get('tests/optic.fmt');
+            $reader = new \App\Services\FmtReader($fmtContent);
+            $details = $reader->getFmtDetails();
+            
+            return response()->json($details, 200, [], JSON_PRETTY_PRINT);
+        });
+
     });
 });
 

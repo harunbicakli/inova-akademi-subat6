@@ -8,10 +8,16 @@ class FileController extends Controller
 {
     public function download($path)
     {
-        if (!Storage::exists($path)) {
-            abort(404);
+        // Önce public diskinde kontrol et
+        if (Storage::exists($path)) {
+            return Storage::download($path);
         }
 
-        return Storage::download($path);
+        // Public'te yoksa private diskinde kontrol et
+        if (Storage::disk('private')->exists($path)) {
+            return Storage::disk('private')->download($path);
+        }
+
+        abort(404);
     }
 } 

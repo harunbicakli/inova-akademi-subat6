@@ -101,7 +101,7 @@ class InstitutionClassroomAnnouncementController extends Controller
                         }
 
                         // Dosyayı yükle
-                        $path = $file->store('classroom-announcements');
+                        $path = $file->store('classroom-announcements', 'private');
                         if (!$path) {
                             throw new \Exception('Dosya yüklenirken bir hata oluştu');
                         }
@@ -301,7 +301,7 @@ class InstitutionClassroomAnnouncementController extends Controller
                         }
 
                         // Dosyayı yükle
-                        $path = $file->store('classroom-announcements');
+                        $path = $file->store('classroom-announcements', 'private');
                         if (!$path) {
                             throw new \Exception('Dosya yüklenirken bir hata oluştu');
                         }
@@ -341,20 +341,47 @@ class InstitutionClassroomAnnouncementController extends Controller
 
     public function destroy(Institution $institution, InstitutionClassroom $classroom, ClassroomAnnouncement $announcement)
     {
-        // Önce ekleri sil
-        $announcement->attachments->each->delete();
-        
-        // Sonra duyuruyu sil
-        $announcement->delete();
+        try {
+            DB::beginTransaction();
 
-        return redirect()->route('admin.institutions.classrooms.announcements.index', [$institution->id, $classroom->id])
-            ->with('success', 'Duyuru başarıyla silindi.');
+            // Önce ekleri sil
+            foreach ($announcement->attachments as $attachment) {
+                if ($attachment->type !== 'link' && Storage::disk('private')->exists($attachment->path)) {
+                Storage::disk('private')->delete($attachment->path);
+                }
+            }
+
+            $announcement->attachments->each->delete();
+            
+            $announcement->delete();
+
+            DB::commit();
+
+            return redirect()->route('admin.institutions.classrooms.announcements.index', [$institution->id, $classroom->id])
+                ->with('success', 'Duyuru başarıyla silindi.');
+
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return back()->with('error', 'Duyuru silinirken bir hata oluştu: ' . $e->getMessage());
+        }
     }
 
     public function deleteAttachment(Institution $institution, InstitutionClassroom $classroom, ClassroomAnnouncementAttachment $attachment)
     {
-        $attachment->delete();
+        try {   
+            DB::beginTransaction();
 
-        return back()->with('success', 'Ek başarıyla silindi.');
+            if ($attachment->type !== 'link' && Storage::disk('private')->exists($attachment->path)) {
+                Storage::disk('private')->delete($attachment->path);
+            }
+            $attachment->delete();
+            DB::commit();
+
+            return back()->with('success', 'Ek başarıyla silindi.');
+
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return back()->with('error', 'Ek silinirken bir hata oluştu: ' . $e->getMessage());
+        }
     }
 }

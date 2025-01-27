@@ -107,4 +107,13 @@ class User extends Authenticatable
             default => null,
         };
     }
+    public static function role($role)
+    {
+        return self::where('role', $role);
+    }
+
+    public function hasRole($role)
+    {
+        return $this->role === $role;
+    }
 }

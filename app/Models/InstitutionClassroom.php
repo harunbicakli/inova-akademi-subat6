@@ -64,4 +64,16 @@ class InstitutionClassroom extends Model
         }
         return [];
     }
+
+    // Ödevler ilişkisi
+    public function homeworks(): HasMany
+    {
+        return $this->hasMany(ClassroomHomework::class, 'classroom_id');
+    }
+
+    // Aktif ödevler
+    public function activeHomeworks(): HasMany
+    {
+        return $this->homeworks()->where('is_active', true);
+    }
 }

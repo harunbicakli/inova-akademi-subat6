@@ -36,6 +36,13 @@ function AnnouncementDetailModal({ announcement, visible, onHide }) {
             breakpoints={{ '960px': '75vw', '641px': '100vw' }}
             footer={
                 <div className="flex justify-end gap-2">
+                    <Button
+                        label="Kapat"
+                        icon="pi pi-times"
+                        severity="secondary"
+                        size="small"
+                        onClick={onHide}
+                    />
                     <Link href={route('admin.institutions.classrooms.announcements.show', [
                         institution.id,
                         announcement.classroom_id,
@@ -47,13 +54,7 @@ function AnnouncementDetailModal({ announcement, visible, onHide }) {
                             size="small"
                         />
                     </Link>
-                    <Button
-                        label="Kapat"
-                        icon="pi pi-times"
-                        severity="secondary"
-                        size="small"
-                        onClick={onHide}
-                    />
+                    
                 </div>
             }
         >

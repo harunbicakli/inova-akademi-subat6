@@ -144,6 +144,37 @@ class InstitutionClassroomController extends Controller
                     }),
                 ];
             })),
+            'homeworks' => Inertia::lazy(fn () => $classroom->homeworks()
+                ->with(['lesson', 'attachments'])
+                ->latest()
+                ->get()
+                ->map(function ($homework) {
+                    return [
+                        'id' => $homework->id,
+                        'title' => $homework->title,
+                        'content' => $homework->content,
+                        'is_active' => $homework->is_active,
+                        'due_date' => $homework->due_date,
+                        'lesson' => [
+                            'id' => $homework->lesson->id,
+                            'name' => $homework->lesson->name,
+                        ],
+                        'created_by' => [
+                            'name' => $homework->createdBy->name,
+                        ],
+                        'attachments' => $homework->attachments->map(function ($attachment) {
+                            return [
+                                'id' => $attachment->id,
+                                'type' => $attachment->type,
+                                'title' => $attachment->title,
+                                'path' => $attachment->path,
+                                'mime_type' => $attachment->mime_type,
+                                'size' => $attachment->size,
+                            ];
+                        }),
+                        'created_at' => $homework->created_at,
+                    ];
+                })),
         ]);
     }
 
