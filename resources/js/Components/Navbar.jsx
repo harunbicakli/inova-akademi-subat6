@@ -167,10 +167,10 @@ export default function Navbar() {
             name: 'Sınavlar(Yakında)',
             icon: 'pi-list',
             href: '/sinavlar',
-            active: false,
+            active: route().current('admin.exams.*'),
             submenu: [
                 { name: 'Sınav Sonuçları', href: '/sinavlar/sonuclar', active: false },
-                { name: 'Sınav Şemaları', href: '/sinavlar/semalar', active: false }
+                { name: 'Sınav Şemaları', href: route('admin.exams.schemas.index'), active: route().current('admin.exams.schemas.*') }
             ]
         },
         {

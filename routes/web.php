@@ -233,13 +233,8 @@ Route::middleware(['auth'])->group(function () {
             Route::delete('/{opticalPaper}', [App\Http\Controllers\Admin\OpticalPaperController::class, 'destroy'])->name('destroy');
         });
 
-        // Test Route - FMT Parser
-        Route::get('test-fmt-parser', function() {
-            $fmtContent = Storage::get('tests/optic.fmt');
-            $reader = new \App\Services\FmtReader($fmtContent);
-            $details = $reader->getFmtDetails();
-            
-            return response()->json($details, 200, [], JSON_PRETTY_PRINT);
+        Route::prefix('exams')->name('exams.')->group(function () {
+            Route::resource('schemas', \App\Http\Controllers\Admin\Exams\SchemaController::class)->except(['show']);
         });
 
     });

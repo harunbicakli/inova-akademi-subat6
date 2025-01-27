@@ -13,6 +13,7 @@ export default function LessonSelect({
     hideLabel = false, 
     multiple = false,
     listBox = false,
+    getLessonState=false,
     ...props 
 }) {
     const [options, setOptions] = useState([]);
@@ -22,6 +23,9 @@ export default function LessonSelect({
         const fetchLessons = async () => {
             try {
                 const response = await getLessons();
+                if (getLessonState !== false) {
+                    getLessonState(response.data);
+                } 
                 setOptions(response.data);
             } catch (error) {
                 console.error('Dersler yüklenirken hata oluştu:', error);
