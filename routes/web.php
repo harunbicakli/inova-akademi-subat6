@@ -17,6 +17,7 @@ use App\Http\Controllers\SystemController;
 use App\Http\Controllers\FileController;
 use Illuminate\Support\Facades\Storage;
 use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Admin\Exams\AnswerKeyController;
 
 Route::get('/', function () {
     return Inertia::render('Welcome', [
@@ -182,23 +183,24 @@ Route::middleware(['auth'])->group(function () {
                 Route::delete('/{opticalPaper}', 'OpticalPaperController@destroy')->name('destroy');
             });
             // Exams
-            Route::prefix('{institution}/exams')->name('exams.')->group(function () {
+            Route::prefix('{institution}/exams')->name('exams.')->namespace('Exams')->group(function () {
                 // Answer Keys Routes
                 Route::prefix('answer-keys')->name('answer-keys.')->group(function () {
-                    Route::get('/', [\App\Http\Controllers\Admin\Exams\AnswerKeyController::class, 'index'])->name('index');
-                    Route::get('/create', [\App\Http\Controllers\Admin\Exams\AnswerKeyController::class, 'create'])->name('create');
-                    Route::post('/', [\App\Http\Controllers\Admin\Exams\AnswerKeyController::class, 'store'])->name('store');
-                    Route::get('/{answerKey}', [\App\Http\Controllers\Admin\Exams\AnswerKeyController::class, 'show'])->name('show');
-                    Route::get('/{answerKey}/edit', [\App\Http\Controllers\Admin\Exams\AnswerKeyController::class, 'edit'])->name('edit');
-                    Route::put('/{answerKey}', [\App\Http\Controllers\Admin\Exams\AnswerKeyController::class, 'update'])->name('update');
-                    Route::delete('/{answerKey}', [\App\Http\Controllers\Admin\Exams\AnswerKeyController::class, 'destroy'])->name('destroy');
-                    
+                    Route::get('/preview-import',  'AnswerKeyController@checkImportSession')->name('check-import');
+                    Route::post('/preview-import',  'AnswerKeyController@previewImport')->name('preview-import');
+                    Route::get('/',  'AnswerKeyController@index')->name('index');
+                    Route::get('/create',  'AnswerKeyController@create')->name('create');
+                    Route::post('/',  'AnswerKeyController@store')->name('store');
+                    Route::get('/{answerKey}',  'AnswerKeyController@show')->name('show');
+                    Route::get('/{answerKey}/edit',  'AnswerKeyController@edit')->name('edit');
+                    Route::put('/{answerKey}',  'AnswerKeyController@update')->name('update');
+                    Route::delete('/{answerKey}',  'AnswerKeyController@destroy')->name('destroy');
+                    Route::get('/{answerKey}/export',  'AnswerKeyController@export')->name('export');
+                    Route::post('/download-template',  'AnswerKeyController@downloadTemplate')->name('download-template');
                     // Lesson specific routes
                     Route::prefix('{answerKey}/lesson/{lesson}')->name('lesson.')->group(function () {
-                        Route::get('/', [\App\Http\Controllers\Admin\Exams\AnswerKeyController::class, 'lessonAnswers'])->name('answers');
-                        Route::post('/', [\App\Http\Controllers\Admin\Exams\AnswerKeyController::class, 'storeLessonAnswers'])->name('store');
-                        Route::put('/', [\App\Http\Controllers\Admin\Exams\AnswerKeyController::class, 'updateLessonAnswers'])->name('update');
-                        Route::delete('/', [\App\Http\Controllers\Admin\Exams\AnswerKeyController::class, 'destroyLessonAnswers'])->name('destroy');
+                        Route::get('/',  'AnswerKeyController@lessonAnswers')->name('answers');
+                        Route::put('/',  'AnswerKeyController@updateLessonAnswers')->name('update');
                     });
                 });
             });

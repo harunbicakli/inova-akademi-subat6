@@ -1,10 +1,16 @@
 import axios from 'axios';
 
 export const useTopics = ({ onSuccess, onError } = {}) => {
-    const getByLesson = async ({ lesson_id, grade }) => {
+    const getByLesson = async ({ lesson_id, grade = null }) => {
         try {
+            const body = {
+                lesson_id
+            }
+            if(grade !== null){
+                body.grade = grade;
+            }
             const response = await axios.get(route('admin.topics.by-lesson'), {
-                params: { lesson_id, grade }
+                params: body
             });
             onSuccess?.(response.data.message, 'fetch');
             return response.data;

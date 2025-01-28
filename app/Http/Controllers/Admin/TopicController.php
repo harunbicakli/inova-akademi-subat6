@@ -213,12 +213,11 @@ class TopicController extends Controller
 
     public function getByLesson(Request $request)
     {
-        $validated = $request->validate([
-            'lesson_id' => 'required|exists:lessons,id',
-            'grade' => 'nullable|integer|min:'.self::GRADE_MIN.'|max:'.self::GRADE_MAX
-        ]);
-
         try {
+            $validated = $request->validate([
+                'lesson_id' => 'required|exists:lessons,id',
+                'grade' => 'nullable|integer|min:'.self::GRADE_MIN.'|max:'.self::GRADE_MAX
+            ]);
             $query = Topic::where('lesson_id', $validated['lesson_id']);
 
             // Eğer sınıf belirtilmişse sadece o sınıfın konularını getir
@@ -238,7 +237,8 @@ class TopicController extends Controller
         } catch (\Exception $e) {
             return response()->json([
                 'success' => false,
-                'message' => 'Konular getirilirken bir hata oluştu.'
+                'message' => 'Konular getirilirken bir hata oluştu.',
+                'error' => $e->getMessage()
             ], 500);
         }
     }
