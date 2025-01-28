@@ -189,14 +189,20 @@ function Show() {
         { 
             field: 'lesson_name', 
             header: 'Ders',
-            sortable: true
+            sortable: true,
+            filter: true,
+            filterPlaceholder: 'Ders ara',
+            filterMatchMode: 'contains'
         },
         { 
             field: 'question_number', 
             header: 'Soru No',
             sortable: true,
             bodyClassName: 'text-center',
-            headerClassName: 'text-center'
+            headerClassName: 'text-center',
+            filter: true,
+            filterPlaceholder: 'Soru No ara',
+            filterMatchMode: 'equals'
         },
         {
             field: `answers.${bookType}`,
@@ -210,7 +216,11 @@ function Show() {
             field: `topics.${bookType}.name`,
             header: 'Konu',
             body: (rowData) => topicTemplate(rowData, bookType),
-            sortable: true
+            sortable: true,
+            filter: true,
+            filterPlaceholder: 'Konu ara',
+            filterMatchMode: 'contains',
+            filterValue:""
         }
     ];
 
@@ -356,7 +366,10 @@ function Show() {
                                         sortField="lesson_name"
                                         sortOrder={1}
                                         paginator
+                                        filterDisplay="row"
                                         rows={10}
+                                        sortMode="multiple"
+                                        removableSort
                                         rowsPerPageOptions={[10, 20, 50]}
                                         emptyMessage="Cevap bulunamadı."
                                         currentPageReportTemplate="Toplam {totalRecords} cevaptan {first} - {last} arası gösteriliyor"
@@ -403,12 +416,6 @@ function Show() {
                                 size="small"
                                 severity="danger"
                                 onClick={handleDelete}
-                            />
-                            <Button 
-                                label="Yazdır" 
-                                icon="pi pi-print" 
-                                className="p-button-outlined w-full"
-                                size="small"
                             />
                             <Button 
                                 label="Excel'e Aktar" 
