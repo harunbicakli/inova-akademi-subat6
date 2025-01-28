@@ -22,14 +22,15 @@ class AnswerKeyExport implements WithMultipleSheets
 
     public function __construct($answers, $includeTopics = true)
     {
-        $this->answers = $answers;
+        // İlişkileri önceden yükle
+        $this->answers = $answers->load(['lesson', 'topic']);
         $this->includeTopics = $includeTopics;
         
         // Kitapçık türlerini belirle
-        $this->bookTypes = $answers->pluck('book_number')->unique()->sort()->values()->all();
+        $this->bookTypes = $this->answers->pluck('book_number')->unique()->sort()->values()->all();
         
         // Dersleri belirle
-        $this->lessons = $answers->pluck('lesson.name')->unique()->sort()->values()->all();
+        $this->lessons = $this->answers->pluck('lesson.name')->unique()->sort()->values()->all();
     }
 
     public function sheets(): array
@@ -77,12 +78,14 @@ class AnswerKeyExport implements WithMultipleSheets
                     $questions = [];
                     $maxQuestionCount = 0;
 
+                    // Cevapları derslere göre grupla
+                    $groupedAnswers = $this->answers
+                        ->where('book_number', $this->bookType)
+                        ->groupBy('lesson.name');
+
                     // Her ders için maksimum soru sayısını bul
                     foreach ($this->lessons as $lesson) {
-                        $count = $this->answers
-                            ->where('lesson.name', $lesson)
-                            ->where('book_number', $this->bookType)
-                            ->count();
+                        $count = $groupedAnswers->get($lesson, collect())->count();
                         $maxQuestionCount = max($maxQuestionCount, $count);
                     }
 
@@ -90,9 +93,7 @@ class AnswerKeyExport implements WithMultipleSheets
                     for ($i = 0; $i < $maxQuestionCount; $i++) {
                         $row = [];
                         foreach ($this->lessons as $lesson) {
-                            $answer = $this->answers
-                                ->where('lesson.name', $lesson)
-                                ->where('book_number', $this->bookType)
+                            $answer = $groupedAnswers->get($lesson, collect())
                                 ->sortBy('question_number')
                                 ->values()
                                 ->get($i);
@@ -101,12 +102,23 @@ class AnswerKeyExport implements WithMultipleSheets
                                 $row[] = $answer->question_number;
                                 $row[] = $answer->answer;
                                 if ($this->includeTopics) {
-                                    $row[] = $answer->topic 
-                                        ? sprintf('%s (%s - %d. Sınıf)', 
-                                            $answer->topic->name, 
-                                            $answer->topic->code, 
-                                            $answer->topic->grade)
-                                        : '';
+                                    $topicInfo = '';
+                                    try {
+                                        if ($answer->topic) {
+                                            $topicInfo = sprintf('%s (%s - %d. Sınıf)', 
+                                                $answer->topic->name ?? '', 
+                                                $answer->topic->code ?? '', 
+                                                $answer->topic->grade ?? 0
+                                            );
+                                        }
+                                    } catch (\Exception $e) {
+                                        \Log::error('Topic info error: ' . $e->getMessage(), [
+                                            'answer_id' => $answer->id,
+                                            'lesson' => $lesson,
+                                            'book_type' => $this->bookType
+                                        ]);
+                                    }
+                                    $row[] = $topicInfo;
                                 }
                             } else {
                                 $row[] = '';
