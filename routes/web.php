@@ -59,7 +59,7 @@ Route::middleware(['auth'])->group(function () {
                 Route::post('/days', 'WorkingHourController@storeDay')->name('days.store');
                 Route::put('/days/{day}', 'WorkingHourController@updateDay')->name('days.update');
                 Route::delete('/days/{day}', 'WorkingHourController@destroyDay')->name('days.destroy');
-                
+
                 Route::post('/days/{day}/slots', 'WorkingHourController@storeSlots')->name('days.slots.store');
                 Route::put('/slots/{slot}', 'WorkingHourController@updateSlot')->name('slots.update');
                 Route::delete('/slots/{slot}', 'WorkingHourController@destroySlot')->name('slots.destroy');
@@ -145,7 +145,7 @@ Route::middleware(['auth'])->group(function () {
                         Route::post('copy', 'CurriculumController@copyCurriculum')->name('copy');
                     });
 
-                   
+
                 });
 
                 // Sınıf Duyuruları
@@ -201,6 +201,10 @@ Route::middleware(['auth'])->group(function () {
                     Route::post('excel', 'ExamController@importExcelStore')->name('excel.import.prepare');
                     Route::get('excel/complete', 'ExamController@completeImportPage')->name('excel.import.preview');
                     Route::post('excel/complete', 'ExamController@completeImport')->name('excel.import.complete');
+                    Route::get('fmt', 'ExamFmtController@importFmt')->name('fmt');
+                    Route::post('fmt', 'ExamFmtController@importFmtStore')->name('fmt.import.prepare');
+                    Route::get('fmt/complete', 'ExamFmtController@completeImportPage')->name('fmt.import.preview');
+                    Route::post('fmt/complete', 'ExamFmtController@completeImport')->name('fmt.import.complete');
                 });
                 Route::prefix('{exam}/export')->name('export.')->group(function () {
                     Route::get('excel', 'ExamController@exportExcel')->name('excel');
@@ -242,7 +246,7 @@ Route::middleware(['auth'])->group(function () {
 
         // Students
         Route::resource('students', StudentController::class);
-        
+
         // Teachers
         Route::resource('teachers', TeacherController::class);
         Route::prefix('teachers/{teacher}/institutions')->name('teachers.institutions.')->group(function () {
@@ -299,12 +303,12 @@ Route::middleware(['auth'])->group(function () {
             Route::get('/{batchExam}/edit', 'BatchExamController@edit')->name('edit');
             Route::put('/{batchExam}', 'BatchExamController@update')->name('update');
             Route::delete('/{batchExam}', 'BatchExamController@destroy')->name('destroy');
-            
+
         });
         Route::get('documentation', [HomeController::class, 'index'])->name('documentation.index');
         Route::get('documentation/{path}', [HomeController::class, 'show'])->name('documentation.show')->where('path', '.*');
 
-       
+
     });
 });
 

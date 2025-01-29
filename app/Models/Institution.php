@@ -181,4 +181,8 @@ class Institution extends Model
         return $this->belongsToMany(BatchExam::class, 'batch_exam_institutions')
             ->withTimestamps();
     }
+    public function availableOpticalPapers()
+    {
+        return OpticalPaper::where('institution_id', $this->id)->orWhere('is_public', true);
+    }
 } 

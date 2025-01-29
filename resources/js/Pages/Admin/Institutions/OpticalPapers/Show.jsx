@@ -15,19 +15,46 @@ export default function Show({ paper, institution }) {
         }
         return null;
     };
-
+    /**
+     * 
+     * const areaLabels = {
+        'identity': 'Kimlik Numarası',
+        'book_number': 'Kitapçık',
+        'lesson': 'Ders',
+        'name_surname': 'Ad Soyad',
+        'branch': 'Şube',
+        'classroom': 'Sınıf',
+        'graduate': 'Mezun',
+        'exam_type': 'Sınav Tipi',
+        'area': 'Alan',
+        'gender': 'Cinsiyet',
+        'bracket': 'Ayraç',
+        'number': 'Numara',
+        'school_type': 'Okul Tipi',
+    };
+     */
     const areaTypeBodyTemplate = (rowData) => {
         const types = {
             'identity': { label: 'Kimlik', severity: 'info' },
             'book_number': { label: 'Kitapçık', severity: 'warning' },
             'lesson': { label: 'Ders', severity: 'success' },
-            'name_surname': { label: 'Ad Soyad', severity: 'help' }
+            'name_surname': { label: 'Ad Soyad', severity: 'help' },
+            'branch': { label: 'Şube', severity: 'info' },
+            'classroom': { label: 'Sınıf', severity: 'warning' },
+            'graduate': { label: 'Mezun', severity: 'success' },
+            'exam_type': { label: 'Sınav Tipi', severity: 'help' },
+            'area': { label: 'Alan', severity: 'info' },
+            'gender': { label: 'Cinsiyet', severity: 'warning' },
+            'bracket': { label: 'Ayraç', severity: 'success' },
+            'number': { label: 'Numara', severity: 'help' },
+            'school_type': { label: 'Okul Tipi', severity: 'info' }
         };
 
         return (
             <Tag 
                 value={types[rowData.name]?.label || rowData.name} 
                 severity={types[rowData.name]?.severity || 'info'}
+                className="w-full text-center"
             />
         );
     };
@@ -172,11 +199,8 @@ export default function Show({ paper, institution }) {
                         >
                             <Column field="order" header="Sıra" sortable />
                             <Column field="name" header="Alan Tipi" body={areaTypeBodyTemplate} sortable />
-                            <Column field="x_start" header="X Başlangıç" sortable />
-                            <Column field="x_end" header="X Bitiş" sortable />
-                            <Column field="y_start" header="Y Başlangıç" sortable />
-                            <Column field="y_end" header="Y Bitiş" sortable />
                             <Column field="total_length" header="Uzunluk" sortable />
+                            <Column field="allowed_chars" header="İzin Verilen Karakterler" sortable />
                             <Column field="lesson.name" header="Ders" body={lessonBodyTemplate} sortable />
                         </DataTable>
                     </Card>

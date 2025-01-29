@@ -226,34 +226,94 @@ class FmtReader
         }, $this->compiledData);
         $optimizedResult = [];
         foreach ($prepareOptimizedResult as $key => $value) {
-            //lesson 
-            if ($value['level'] == "Y" && ($value["x_length"] == 5 || $value["x_length"] == 4) && $value["total_length"] > 24) {
-                    $value['name'] = "lesson";
-                    $optimizedResult[] = $value;
-                    continue;
+            $value['name'] = $this->detectLineType($value);
+            if(is_array($value['name'])) {
+                $data = $value['name'];
+                $value['name'] = $data['name'];
+                $value['original_name'] = $data['original_name'];
             }
-            if ($value['level'] == "D" && $value["total_length"] == 11) {
-                    $value['name'] = "identity";
-                    $optimizedResult[] = $value;
-                    continue;
+            if($value['name'] == "name_surname") {
+                $value['allowed_chars'] = "ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ";
             }
-            if ($value["total_length"] == 1) {
-                    $value['name'] = "book_number";
-                    $optimizedResult[] = $value;
-                    continue;
-            }
-            if (strpos($value['allowed_chars'],"PRS") && strpos($value['allowed_chars'],"EFG")) {
-                $value['name'] = "name_surname";
-                $optimizedResult[] = $value;
-                continue;
-            }
+            $optimizedResult[] = $value;
         }
         return [
             "paper" => $this->firstLineDataOrganized,
             "areas" => $optimizedResult,
         ];
     }
+    public function detectLineType(array $line)
+    {
+        //branch
+        if($line["total_length"] == 1) {
+            if(str_contains($line['allowed_chars'],"ABCDEFGHIK")) {
+                return "branch";
+            }
+        }
+        //graduate
+        if($line["total_length"] == 1) {
+            if($line['allowed_chars'] == "M") {
+                return "graduate";
+            }
+        }
+        //school_type
+        if($line["total_length"] == 1) {
+            if($line['allowed_chars'] == "AM") {
+                return "school_type";
+            }
+        }
+        //classroom
+        if($line["total_length"] == 2) {
+            if(str_contains($line['allowed_chars'],"0123456789")) {
+                return "classroom";
+            }
+        }
+        //lesson
+        if ($line['level'] == "Y" && ($line["x_length"] == 5 || $line["x_length"] == 4) && $line["total_length"] > 24) {
+            return "lesson";
+        }
+        //identity
+        if ($line['level'] == "D" && $line["total_length"] == 11) {
+            return [
+                "name" => "number",
+                "original_name" => $line['name']
+            ];
+        }
+        //book_number
+        if($line["total_length"] == 1) {
+            if(str_contains($line['allowed_chars'],"ABCDE")) {
+                return "book_number";
+            }
+        }
+        //bracket
+        if($line["x_start"] == 1 && $line["y_start"] == 1 && $line["x_end"] == 1 && $line["y_end"] == 1 && $line["total_length"] == 1) {
+            return "bracket";
+        }
+        //name_surname
+        if(str_contains($line['allowed_chars'],"PRS") && str_contains($line['allowed_chars'],"EFG") && $line["total_length"] > 10) {
+            return "name_surname";
+        }
+        // exam_type
+        if($line["total_length"] == 1) {
+            if($line['allowed_chars'] == "TA123") {
+                return "exam_type";
+            }
+        }
+        // area (Eşit Ağarlık,Sayısal,Sözel,Dil)
+        if($line["total_length"] == 1) {
+            if($line['allowed_chars'] == "1234") {
+                return "area";
+            }
+        }
+        // gender
+        if($line["total_length"] == 1) {
+            if(str_contains($line['allowed_chars'],"K E") || str_contains($line['allowed_chars'],"E K") || str_contains($line['allowed_chars'],"EK ") || str_contains($line['allowed_chars'],"KE ") || str_contains($line['allowed_chars']," EK") || str_contains($line['allowed_chars']," KE") ) {
+                return "gender";
+            }
+        }
+        return "unknown";
 
+    }
     /**
      * @throws Exception
      */

@@ -9,7 +9,6 @@ import LoadingSpinner from '@/Components/LoadingSpinner';
 
 export default function Show() {
     const { institution, exam } = usePage().props;
-
     return (
         <MainLayout>
             <Head title={`${exam.name} - Sınav Detay`} />
@@ -105,11 +104,11 @@ export default function Show() {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
                 {/* Sol Kolon - Sınav Bilgileri */}
                 <div className="lg:col-span-2 space-y-4">
-                    <Card 
+                    <Card
                         className="shadow-sm"
                         title="Detaylar"
                     >
-                        <TabView className="dark:bg-gray-800 m-0" 
+                        <TabView className="dark:bg-gray-800 m-0"
                             contentClassName="p-0"
                             scrollable
                         >
@@ -136,8 +135,8 @@ export default function Show() {
                                     <div>
                                         <p className="text-sm font-medium text-gray-500 dark:text-gray-400">Durum</p>
                                         <div className="mt-1">
-                                            <Tag 
-                                                value={exam.is_active ? 'Aktif' : 'Pasif'} 
+                                            <Tag
+                                                value={exam.is_active ? 'Aktif' : 'Pasif'}
                                                 severity={exam.is_active ? 'success' : 'danger'}
                                             />
                                         </div>
@@ -187,27 +186,36 @@ export default function Show() {
                     <Card title="Hızlı Erişim" className="shadow-sm">
                         <div className="grid grid-cols-1 gap-3">
                             <Link href={route('admin.institutions.exams.participants.index', [institution.id, exam.id])}>
-                                <Button 
-                                    label="Katılımcıları Görüntüle" 
-                                    icon="pi pi-users" 
+                                <Button
+                                    label="Katılımcıları Görüntüle"
+                                    icon="pi pi-users"
                                     className="p-button-outlined w-full"
                                     size="small"
                                     severity="success"
                                 />
                             </Link>
                             <Link href={route('admin.institutions.exams.import.excel', [institution.id, exam.id])}>
-                                <Button 
-                                    label="Excel İçe Aktar" 
-                                    icon="pi pi-file-excel" 
+                                <Button
+                                    label="Excel İçe Aktar"
+                                    icon="pi pi-file-excel"
                                 className="p-button-outlined w-full"
                                 size="small"
                                     severity="info"
                                 />
                             </Link>
-                           
-                                <Button 
-                                    label="Excel İndir" 
-                                    icon="pi pi-file-excel" 
+                            <Link href={route('admin.institutions.exams.import.fmt', [institution.id, exam.id])}>
+                                <Button
+                                    label="Fmt İçe Aktar"
+                                    icon="pi pi-file"
+                                    className="p-button-outlined w-full"
+                                    size="small"
+                                    severity="info"
+                                />
+                            </Link>
+
+                                <Button
+                                    label="Excel İndir"
+                                    icon="pi pi-file-excel"
                                     className="p-button-outlined w-full"
                                     size="small"
                                     severity="help"
@@ -215,9 +223,9 @@ export default function Show() {
                                         window.open(route('admin.institutions.exams.export.excel', [institution.id, exam.id]), '_blank');
                                     }}
                                 />
-                            <Button 
-                                label="Rapor Oluştur(Geliştirme Aşamasında)" 
-                                icon="pi pi-file-pdf" 
+                            <Button
+                                label="Rapor Oluştur(Geliştirme Aşamasında)"
+                                icon="pi pi-file-pdf"
                                 className="p-button-outlined w-full"
                                 size="small"
                                 severity="warning"
@@ -231,4 +239,4 @@ export default function Show() {
             </div>
         </MainLayout>
     );
-} 
+}
