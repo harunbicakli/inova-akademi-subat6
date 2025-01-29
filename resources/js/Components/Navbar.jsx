@@ -178,6 +178,12 @@ export default function Navbar() {
             icon: 'pi-cog',
             href: route('system.logs'),
             active: route().current('system.logs')
+        },
+        {
+            name: 'Dokümanlar',
+            icon: 'pi-file',
+            href: route('admin.documentation.index'),
+            active: route().current('admin.documentation.index')
         }
     ], []);
 

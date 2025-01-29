@@ -265,8 +265,6 @@ $validationMessages = [
 ];
 ```
 
-## Yapılacaklar
-
 ### 1. Konu Ekleme/Düzenleme Özelliği
 
 #### Genel Akış

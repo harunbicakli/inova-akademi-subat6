@@ -18,6 +18,7 @@ use App\Http\Controllers\FileController;
 use Illuminate\Support\Facades\Storage;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\Exams\AnswerKeyController;
+use App\Http\Controllers\Admin\HomeController;
 
 Route::get('/', function () {
     return Inertia::render('Welcome', [
@@ -257,6 +258,8 @@ Route::middleware(['auth'])->group(function () {
             Route::resource('schemas', \App\Http\Controllers\Admin\Exams\SchemaController::class)->except(['show']);
         });
 
+        Route::get('documentation', [HomeController::class, 'index'])->name('documentation.index');
+        Route::get('documentation/{path}', [HomeController::class, 'show'])->name('documentation.show')->where('path', '.*');
     });
 });
 
