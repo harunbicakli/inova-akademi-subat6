@@ -1,138 +1,132 @@
-# Sınav Yönetim Sistemi - Geliştirme Yol Haritası
+# Sınav Yönetim Sistemi Geliştirme Yol Haritası
 
 ## Faz 1: Temel Altyapı (2 Hafta)
 
-### Hafta 1: Veritabanı ve Model Yapısı
-- [ ] Migrationların oluşturulması
-  - exam_schemas
-  - exam_schema_details
-  - answer_keys
-  - answer_key_details
-  - exams
-  - exam_results
-- [ ] Model sınıflarının oluşturulması
-  - ExamSchema
-  - ExamSchemaDetail
-  - AnswerKey
-  - AnswerKeyDetail
-  - Exam
-  - ExamResult
-- [ ] Model ilişkilerinin tanımlanması
-- [ ] Factory ve Seeder sınıflarının hazırlanması
+### 1.1 Veritabanı Yapısı (3 Gün)
+- [x] Exam şeması güncelleme
+- [x] System Exam Institutions pivot tablosu
+- [x] Exam Participants tablosu
+- [x] Exam Results tablosu
+- [x] İlişkiler ve indeksler
 
-### Hafta 2: Servis Katmanı
-- [ ] ExamService sınıfının oluşturulması
-- [ ] AnswerKeyService sınıfının oluşturulması
-- [ ] ExamResultService sınıfının oluşturulması
-- [ ] FmtExamParser servisinin geliştirilmesi
-- [ ] Unit testlerin yazılması
+### 1.2 Model ve Servisler (4 Gün)
+- [ ] Model sınıfları
+- [ ] Repository pattern implementasyonu
+- [ ] Service sınıfları
+- [ ] Event ve Listener yapısı
 
-## Faz 2: Sınav Şemaları ve Cevap Anahtarları (2 Hafta)
-
-### Hafta 3: Backend Geliştirme
-- [ ] Controller sınıflarının oluşturulması
-  - ExamSchemaController
-  - AnswerKeyController
+### 1.3 API Endpoints (3 Gün)
+- [ ] Controller sınıfları
 - [ ] Route tanımlamaları
-- [ ] Request validation sınıfları
-- [ ] API response formatları
+- [ ] Request validasyonları
+- [ ] Response formatları
 
-### Hafta 4: Frontend Geliştirme
-- [ ] Şema yönetimi sayfaları
-  - Index.jsx
-  - Create.jsx
-  - Edit.jsx
-- [ ] Cevap anahtarı yönetimi sayfaları
-  - Index.jsx
-  - Create.jsx
-  - Edit.jsx
-- [ ] Ortak komponentlerin geliştirilmesi
+### 1.4 Temel Frontend Yapısı (4 Gün)
+- [ ] Sayfa şablonları
+- [ ] Komponent yapısı
+- [ ] State yönetimi
+- [ ] API entegrasyonu
 
-## Faz 3: Sınav Yönetimi (2 Hafta)
+## Faz 2: Sınav Yönetimi (2 Hafta)
 
-### Hafta 5: Backend Geliştirme
-- [ ] ExamController geliştirmeleri
-  - CRUD operasyonları
-  - Tarih kontrolleri
-  - Katılımcı yönetimi
-- [ ] Middleware geliştirmeleri
-  - Sınav erişim kontrolü
-  - Tarih kontrolü
-  - Kurum kontrolü
+### 2.1 Sınav Oluşturma (3 Gün)
+- [ ] Sistem sınavı oluşturma
+- [ ] Kurum sınavı oluşturma
+- [ ] Bireysel sınav oluşturma
+- [ ] Kurum seçimi ve atama
 
-### Hafta 6: Frontend Geliştirme
-- [ ] Sınav yönetimi sayfaları
-  - Index.jsx
-  - Create.jsx
-  - Edit.jsx
-  - Show.jsx
-- [ ] Katılımcı yönetimi komponenti
-- [ ] Tarih seçici komponenti
-- [ ] Filtre ve arama özellikleri
+### 2.2 Sınav Listeleme ve Detay (3 Gün)
+- [ ] Sınav listeleme ekranı
+- [ ] Detay görüntüleme
+- [ ] Filtreleme ve arama
+- [ ] Düzenleme ve silme
 
-## Faz 4: Sonuç Girişi (3 Hafta)
+### 2.3 Katılımcı Yönetimi (4 Gün)
+- [ ] Katılımcı ekleme
+- [ ] Toplu katılımcı import
+- [ ] Katılımcı listeleme
+- [ ] Katılımcı çıkarma
 
-### Hafta 7: FMT/TXT Entegrasyonu
-- [ ] FmtExamParser servisinin entegrasyonu
-- [ ] Sonuç analiz algoritmaları
-- [ ] Toplu sonuç işleme
-- [ ] Hata yakalama ve raporlama
+### 2.4 Önizleme ve İstatistik (4 Gün)
+- [ ] exam_preview yapısı
+- [ ] result_preview yapısı
+- [ ] İstatistik hesaplama
+- [ ] Önbellek yönetimi
 
-### Hafta 8: Manuel Sonuç Girişi
-- [ ] ExamResultController geliştirmeleri
-- [ ] Sonuç girişi sayfaları
-  - BulkEntry.jsx
-  - ManualEntry.jsx
-- [ ] Ders bazlı giriş komponenti
-- [ ] Öğrenci seçici komponenti
+## Faz 3: Sonuç Yükleme (3 Hafta)
 
-### Hafta 9: Doğrulama ve Optimizasyon
-- [ ] Veri doğrulama kontrolleri
-- [ ] Performans optimizasyonları
-- [ ] Hata düzeltmeleri
-- [ ] Kullanıcı geri bildirimleri
+### 3.1 FMT/TXT Yükleme (1 Hafta)
+- [ ] FMT dosya parse
+- [ ] TXT dosya okuma
+- [ ] Veri doğrulama
+- [ ] Toplu işlem
+- [ ] Hata yönetimi
 
-## Faz 5: Raporlama ve Analiz (2 Hafta)
+### 3.2 Excel Yükleme (1 Hafta)
+- [ ] Şablon oluşturma
+- [ ] Excel okuma
+- [ ] Veri doğrulama
+- [ ] Toplu işlem
+- [ ] Hata yönetimi
 
-### Hafta 10: Backend Geliştirme
-- [ ] Raporlama servisleri
-  - Öğrenci bazlı
-  - Sınıf bazlı
-  - Kurum bazlı
-  - Sistem geneli
-- [ ] Analiz algoritmaları
-  - Konu bazlı
-  - Soru bazlı
-  - Başarı analizi
+### 3.3 Manuel Giriş (1 Hafta)
+- [ ] Öğrenci seçimi
+- [ ] Ders bazlı giriş
+- [ ] Soru bazlı giriş
+- [ ] Anlık değerlendirme
+- [ ] Otomatik kaydetme
 
-### Hafta 11: Frontend Geliştirme
-- [ ] Rapor sayfaları
-  - StudentReport.jsx
-  - ClassReport.jsx
-  - InstitutionReport.jsx
-  - SystemReport.jsx
-- [ ] Grafik komponentleri
-- [ ] Filtreleme ve export özellikleri
+## Faz 4: Analiz ve Raporlama (2 Hafta)
 
-## Faz 6: Test ve Dokümantasyon (1 Hafta)
+### 4.1 Genel İstatistikler (3 Gün)
+- [ ] Katılımcı istatistikleri
+- [ ] Başarı oranları
+- [ ] Karşılaştırmalı analizler
+- [ ] Grafiksel gösterim
 
-### Hafta 12: Finalizasyon
-- [ ] Unit testlerin tamamlanması
-- [ ] Integration testlerin yazılması
-- [ ] Kullanıcı dokümantasyonu
+### 4.2 Öğrenci Analizleri (3 Gün)
+- [ ] Ders bazlı analizler
+- [ ] Konu bazlı analizler
+- [ ] Sıralama hesaplamaları
+- [ ] Gelişim takibi
+
+### 4.3 Konu Analizleri (4 Gün)
+- [ ] Konu başarı oranları
+- [ ] Yanlış analizleri
+- [ ] Kazanım değerlendirmeleri
+- [ ] Öneri sistemi
+
+### 4.4 Raporlama (4 Gün)
+- [ ] PDF rapor oluşturma
+- [ ] Excel export
+- [ ] Toplu rapor oluşturma
+- [ ] E-posta gönderimi
+
+## Faz 5: Optimizasyon ve Test (1 Hafta)
+
+### 5.1 Performans Optimizasyonu (2 Gün)
+- [ ] Query optimizasyonu
+- [ ] Önbellek yapılandırması
+- [ ] Asenkron işlemler
+- [ ] Yük testi
+
+### 5.2 Güvenlik (2 Gün)
+- [ ] Rol bazlı yetkilendirme
+- [ ] Veri izolasyonu
+- [ ] Input validasyonu
+- [ ] XSS ve CSRF koruması
+
+### 5.3 Test ve Dokümantasyon (3 Gün)
+- [ ] Unit testler
+- [ ] Integration testler
 - [ ] API dokümantasyonu
-- [ ] Deployment hazırlıkları
+- [ ] Kullanıcı kılavuzu
 
-## Gelecek Özellikler
-- Excel ile sonuç yükleme
-- Optik form şablonu entegrasyonu
-- Mobil uygulama desteği
-- Gerçek zamanlı analiz
-- PDF rapor çıktısı
+## Gelecek Geliştirmeler
 
-## Notlar
-- Her faz sonunda code review yapılacak
-- Her özellik için unit test yazılacak
-- Dark mode desteği tüm sayfalarda olacak
-- Responsive tasarım prensipleri uygulanacak
-- İşlem logları tutulacak 
+### Faz 6: İleri Özellikler
+- [ ] Mobil uygulama desteği
+- [ ] Gerçek zamanlı analiz
+- [ ] Yapay zeka destekli öneriler
+- [ ] Otomatik e-posta bildirimleri
+- [ ] Gelişmiş raporlama özellikleri 
