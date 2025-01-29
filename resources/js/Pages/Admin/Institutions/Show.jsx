@@ -7,12 +7,12 @@ import { Button } from 'primereact/button';
 import { Tag } from 'primereact/tag';
 import { TabView, TabPanel } from 'primereact/tabview';
 import LoadingSpinner  from '@/Components/LoadingSpinner';
-import WorkingHoursTab from './Show/ShowPageTabs/WorkingHoursTab';
-import TeacherTab from './Show/ShowPageTabs/TeacherTab';
-import StudentTab from './Show/ShowPageTabs/StudentTab';
-import AcademicPeriodTab from './Show/ShowPageTabs/AcademicPeriodTab';
+import WorkingHoursTab from './ShowPageTabs/WorkingHoursTab';
+import TeacherTab from './ShowPageTabs/TeacherTab';
+import StudentTab from './ShowPageTabs/StudentTab';
+import AcademicPeriodTab from './ShowPageTabs/AcademicPeriodTab';
 import CalendarTab from './ShowPageTabs/CalendarTab';
-import ClassroomTab from './Show/ShowPageTabs/ClassroomTab';
+import ClassroomTab from './ShowPageTabs/ClassroomTab';
 
 export default function Show({ institution }) {
     return (
@@ -275,6 +275,15 @@ export default function Show({ institution }) {
                                     className="p-button-outlined w-full"
                                     size="small"
                                     severity="warning"
+                                />
+                            </Link>
+                            <Link href={route('admin.institutions.exams.index', institution.id)}>
+                                <Button 
+                                    label="Sınavlar" 
+                                    icon="pi pi-calendar-plus" 
+                                    className="p-button-outlined w-full"
+                                    size="small"
+                                    severity="info"
                                 />
                             </Link>
                         </div>

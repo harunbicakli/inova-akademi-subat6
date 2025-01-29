@@ -5,16 +5,13 @@ Bu RFC, sınav sonuç yönetim sisteminin temel yapısını, veri modellerini ve
 
 ## Veri Modelleri
 
-### Sınavlar (exams)
+### Toplu Sınavlar (batch_exams)
 ```php
-Schema::create('exams', function (Blueprint $table) {
+Schema::create('batch_exams', function (Blueprint $table) {
     $table->id();
     $table->string('name');
     $table->text('description')->nullable();
-    $table->foreignId('exam_schema_id')->constrained()->restrictOnDelete();
-    $table->enum('type', ['system', 'institution', 'individual']);
-    $table->foreignId('institution_id')->nullable()->constrained()->nullOnDelete();
-    $table->foreignId('student_id')->nullable()->constrained()->nullOnDelete();
+    $table->foreignId('answer_key_id')->constrained('answer_keys')->restrictOnDelete();
     $table->dateTime('exam_date')->nullable();
     $table->json('exam_preview')->nullable()->comment('Sınav genel bilgileri (ortalama net, katılımcı sayısı vb.)');
     $table->boolean('is_active')->default(true);
@@ -23,15 +20,35 @@ Schema::create('exams', function (Blueprint $table) {
 });
 ```
 
-### Sistem Sınavı Kurumları (system_exam_institutions)
+### Toplu Sınav Kurumları (batch_exam_institutions)
 ```php
-Schema::create('system_exam_institutions', function (Blueprint $table) {
+Schema::create('batch_exam_institutions', function (Blueprint $table) {
     $table->id();
-    $table->foreignId('exam_id')->constrained()->cascadeOnDelete();
+    $table->foreignId('batch_exam_id')->constrained()->cascadeOnDelete();
     $table->foreignId('institution_id')->constrained()->cascadeOnDelete();
     $table->timestamps();
 
-    $table->unique(['exam_id', 'institution_id']);
+    $table->unique(['batch_exam_id', 'institution_id']);
+});
+```
+
+### Sınavlar (exams)
+```php
+Schema::create('exams', function (Blueprint $table) {
+    $table->id();
+    $table->string('name');
+    $table->text('description')->nullable();
+    $table->foreignId('exam_schema_id')->constrained()->restrictOnDelete();
+    $table->foreignId('answer_key_id')->constrained('answer_keys')->restrictOnDelete();
+    $table->foreignId('batch_exam_id')->nullable()->constrained()->nullOnDelete();
+    $table->enum('type', ['system', 'institution', 'individual']);
+    $table->foreignId('institution_id')->nullable()->constrained()->nullOnDelete();
+    $table->foreignId('student_id')->nullable()->constrained()->nullOnDelete();
+    $table->dateTime('exam_date')->nullable();
+    $table->json('exam_preview')->nullable()->comment('Sınav genel bilgileri (ortalama net, katılımcı sayısı vb.)');
+    $table->boolean('is_active')->default(true);
+    $table->timestamps();
+    $table->softDeletes();
 });
 ```
 
@@ -81,6 +98,66 @@ Schema::create('exam_results', function (Blueprint $table) {
 
 ## Model İlişkileri
 
+### BatchExam Model
+```php
+class BatchExam extends Model
+{
+    use SoftDeletes;
+
+    protected $fillable = [
+        'name',
+        'description',
+        'answer_key_id',
+        'exam_date',
+        'exam_preview',
+        'is_active'
+    ];
+
+    protected $casts = [
+        'exam_preview' => 'json',
+        'exam_date' => 'datetime',
+        'is_active' => 'boolean'
+    ];
+
+    public function answerKey(): BelongsTo
+    {
+        return $this->belongsTo(AnswerKey::class);
+    }
+
+    public function institutions(): BelongsToMany
+    {
+        return $this->belongsToMany(Institution::class, 'batch_exam_institutions')
+            ->withTimestamps();
+    }
+
+    public function exams(): HasMany
+    {
+        return $this->hasMany(Exam::class);
+    }
+}
+```
+
+### BatchExamInstitution Model
+```php
+class BatchExamInstitution extends Model
+{
+    protected $fillable = [
+        'batch_exam_id',
+        'institution_id'
+    ];
+
+    public function batchExam(): BelongsTo
+    {
+        return $this->belongsTo(BatchExam::class);
+    }
+
+    public function institution(): BelongsTo
+    {
+        return $this->belongsTo(Institution::class);
+    }
+}
+```
+
 ### Exam Model
 ```php
 class Exam extends Model
@@ -91,6 +168,8 @@ class Exam extends Model
         'name',
         'description',
         'exam_schema_id',
+        'answer_key_id',
+        'batch_exam_id',
         'type',
         'institution_id',
         'student_id',
@@ -105,33 +184,37 @@ class Exam extends Model
         'is_active' => 'boolean'
     ];
 
-    public function schema()
+    public function schema(): BelongsTo
     {
         return $this->belongsTo(ExamSchema::class, 'exam_schema_id');
     }
 
-    public function institution()
+    public function answerKey(): BelongsTo
+    {
+        return $this->belongsTo(AnswerKey::class);
+    }
+
+    public function batchExam(): BelongsTo
+    {
+        return $this->belongsTo(BatchExam::class);
+    }
+
+    public function institution(): BelongsTo
     {
         return $this->belongsTo(Institution::class);
     }
 
-    public function student()
+    public function student(): BelongsTo
     {
         return $this->belongsTo(Student::class);
     }
 
-    public function institutions()
-    {
-        return $this->belongsToMany(Institution::class, 'system_exam_institutions')
-            ->withTimestamps();
-    }
-
-    public function participants()
+    public function participants(): HasMany
     {
         return $this->hasMany(ExamParticipant::class);
     }
 
-    public function results()
+    public function results(): HasMany
     {
         return $this->hasMany(ExamResult::class);
     }

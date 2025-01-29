@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use App\Models\Exams\ExamParticipant;
 
 class Student extends Model
 {
@@ -59,7 +60,7 @@ class Student extends Model
             ->withTimestamps();
     }
 
-    public function classrooms(): BelongsToMany
+    public function classroom(): BelongsToMany
     {
         return $this->belongsToMany(InstitutionClassroom::class, 'classroom_students', 'student_id', 'classroom_id')
             ->withTimestamps();
@@ -76,5 +77,13 @@ class Student extends Model
             ->where('is_mentor', true)
             ->whereRaw('(SELECT COUNT(*) FROM student_mentor_teachers WHERE teacher_id = teachers.id) < teachers.capacity')
             ->get();
+    }
+
+    /**
+     * Öğrencinin sınav katılımlarını döndürür
+     */
+    public function examParticipants()
+    {
+        return $this->hasMany(ExamParticipant::class);
     }
 } 

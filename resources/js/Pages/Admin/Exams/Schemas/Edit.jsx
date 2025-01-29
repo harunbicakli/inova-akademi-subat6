@@ -55,7 +55,7 @@ export default function Edit({ schema }) {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        put(route('admin.exams.schemas.update', schema.id));
+        put(route('admin.batch-exams.exams.schemas.update', schema.id));
     };
 
     const handleQuestionCountChange = (rowData, value) => {

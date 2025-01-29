@@ -39,7 +39,7 @@ export default function Create() {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        post(route('admin.exams.schemas.store'));
+        post(route('admin.batch-exams.exams.schemas.store'));
     };
 
     const handleQuestionCountChange = (rowData, value) => {

@@ -19,6 +19,8 @@ use Illuminate\Support\Facades\Storage;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\Exams\AnswerKeyController;
 use App\Http\Controllers\Admin\HomeController;
+use App\Http\Controllers\Admin\Exams\BatchExamController;
+use App\Http\Controllers\Admin\Exams\ExamParticipantController;
 
 Route::get('/', function () {
     return Inertia::render('Welcome', [
@@ -185,6 +187,37 @@ Route::middleware(['auth'])->group(function () {
             });
             // Exams
             Route::prefix('{institution}/exams')->name('exams.')->namespace('Exams')->group(function () {
+                // Exams Routes
+                Route::get('/', 'ExamController@index')->name('index');
+                Route::get('/create', 'ExamController@create')->name('create');
+                Route::post('/', 'ExamController@store')->name('store');
+                Route::get('/{exam}/show', 'ExamController@show')->name('show');
+                Route::get('/{exam}/edit', 'ExamController@edit')->name('edit');
+                Route::put('/{exam}', 'ExamController@update')->name('update');
+                Route::delete('/{exam}', 'ExamController@destroy')->name('destroy');
+                Route::prefix('{exam}/import')->name('import.')->group(function () {
+                    Route::get('excel', 'ExamController@importExcel')->name('excel');
+                    Route::get('excel/template', 'ExamController@downloadExcelTemplate')->name('excel.template');
+                    Route::post('excel', 'ExamController@importExcelStore')->name('excel.import.prepare');
+                    Route::get('excel/complete', 'ExamController@completeImportPage')->name('excel.import.preview');
+                    Route::post('excel/complete', 'ExamController@completeImport')->name('excel.import.complete');
+                });
+                Route::prefix('{exam}/export')->name('export.')->group(function () {
+                    Route::get('excel', 'ExamController@exportExcel')->name('excel');
+                    Route::get('pdf', 'ExamController@exportPdf')->name('pdf');
+                });
+                // Exam Participants Routes
+                Route::prefix('{exam}/participants')->name('participants.')->group(function () {
+                    Route::get('/', 'ExamParticipantController@index')->name('index');
+                    Route::post('/', 'ExamParticipantController@store')->name('store');
+                    Route::get('/create', 'ExamParticipantController@create')->name('create');
+                    Route::get('/{participant}/show', 'ExamParticipantController@show')->name('show');
+                    Route::get('/{participant}/edit', 'ExamParticipantController@edit')->name('edit');
+                    Route::put('/{participant}', 'ExamParticipantController@update')->name('update');
+                    Route::delete('/{participant}', 'ExamParticipantController@destroy')->name('destroy');
+                    Route::post('/bulk-destroy', 'ExamParticipantController@bulkDestroy')->name('bulk-destroy');
+                });
+
                 // Answer Keys Routes
                 Route::prefix('answer-keys')->name('answer-keys.')->group(function () {
                     Route::get('/preview-import',  'AnswerKeyController@checkImportSession')->name('check-import');
@@ -253,13 +286,25 @@ Route::middleware(['auth'])->group(function () {
             Route::put('/{opticalPaper}', [App\Http\Controllers\Admin\OpticalPaperController::class, 'update'])->name('update');
             Route::delete('/{opticalPaper}', [App\Http\Controllers\Admin\OpticalPaperController::class, 'destroy'])->name('destroy');
         });
+        // Batch Exams
+        Route::prefix('batch-exams')->name('batch-exams.')->namespace("BatchExams")->group(function () {
+            Route::prefix('exams')->name('exams.')->group(function () {
+                Route::resource('schemas', 'SchemaController')->except(['show']);
+            });
 
-        Route::prefix('exams')->name('exams.')->group(function () {
-            Route::resource('schemas', \App\Http\Controllers\Admin\Exams\SchemaController::class)->except(['show']);
+            Route::get('/', 'BatchExamController@index')->name('index');
+            Route::get('/create', 'BatchExamController@create')->name('create');
+            Route::post('/',  'BatchExamController@store')->name('store');
+            Route::get('/{batchExam}', 'BatchExamController@show')->name('show');
+            Route::get('/{batchExam}/edit', 'BatchExamController@edit')->name('edit');
+            Route::put('/{batchExam}', 'BatchExamController@update')->name('update');
+            Route::delete('/{batchExam}', 'BatchExamController@destroy')->name('destroy');
+            
         });
-
         Route::get('documentation', [HomeController::class, 'index'])->name('documentation.index');
         Route::get('documentation/{path}', [HomeController::class, 'show'])->name('documentation.show')->where('path', '.*');
+
+       
     });
 });
 

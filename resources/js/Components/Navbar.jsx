@@ -164,13 +164,13 @@ export default function Navbar() {
             ]
         },
         {
-            name: 'Sınavlar(Yakında)',
+            name: 'Toplu Sınavlar',
             icon: 'pi-list',
-            href: '/sinavlar',
-            active: route().current('admin.exams.*'),
+            href: route('admin.batch-exams.index'),
+            active: route().current('admin.batch-exams.*'),
             submenu: [
-                { name: 'Sınav Sonuçları', href: '/sinavlar/sonuclar', active: false },
-                { name: 'Sınav Şemaları', href: route('admin.exams.schemas.index'), active: route().current('admin.exams.schemas.*') }
+                { name: 'Sınav Şemaları', href: route('admin.batch-exams.exams.schemas.index'), active: route().current('admin.batch-exams.exams.schemas.*') },
+                { name: 'Toplu Sınavlar', href: route('admin.batch-exams.index'), active: route().current('admin.batch-exams.*') }
             ]
         },
         {

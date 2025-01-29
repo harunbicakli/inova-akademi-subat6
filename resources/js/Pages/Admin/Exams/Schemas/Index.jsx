@@ -69,7 +69,7 @@ export default function Index() {
         );
 
         const rightContents = (
-            <Link href={route('admin.exams.schemas.create')}>
+            <Link href={route('admin.batch-exams.exams.schemas.create')}>
                 <Button
                     label="Yeni Şema"
                     icon="pi pi-plus"
@@ -93,7 +93,7 @@ export default function Index() {
     const header = renderHeader();
 
     const handleEdit = (id) => {
-        router.get(route('admin.exams.schemas.edit', id));
+        router.get(route('admin.batch-exams.exams.schemas.edit', id));
     };
 
     const handleDelete = (id) => {
@@ -106,7 +106,7 @@ export default function Index() {
             acceptIcon: 'pi pi-check',
             rejectIcon: 'pi pi-times',
             accept: () => {
-                router.delete(route('admin.exams.schemas.destroy', id),{
+                router.delete(route('admin.batch-exams.exams.schemas.destroy', id),{
                     onSuccess:({props}) => {
                         if(props.flash.error === null){
                             router.reload({

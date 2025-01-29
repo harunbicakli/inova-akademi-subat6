@@ -9,6 +9,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use App\Models\Exams\AnswerKey;
 use App\Models\Exams\ExamSchema;
+use App\Models\Exams\Exam;
+use App\Models\Exams\BatchExam;
 
 class Institution extends Model
 {
@@ -167,5 +169,16 @@ class Institution extends Model
     public function opticalPapers(): HasMany
     {
         return $this->hasMany(OpticalPaper::class);
+    }
+
+    public function exams(): HasMany
+    {
+        return $this->hasMany(Exam::class);
+    }
+
+    public function batchExams(): BelongsToMany
+    {
+        return $this->belongsToMany(BatchExam::class, 'batch_exam_institutions')
+            ->withTimestamps();
     }
 } 
