@@ -7,6 +7,7 @@ import { classNames } from 'primereact/utils';
 import { useSessionStorage } from 'primereact/hooks';
 import { Button } from 'primereact/button';
 export default function OpticalPaperPreview({ paper_details, areas, hideControls=false, initialScale=17}) {
+    console.log(areas);
     const [scale, setScale] = useState(initialScale);
     const { isDark } = useTheme();
     const [showAllowedChars, setShowAllowedChars] = useState(true);
@@ -47,7 +48,11 @@ export default function OpticalPaperPreview({ paper_details, areas, hideControls
         'gender': 'bg-cyan-200/50 border-cyan-500 dark:bg-cyan-900/50 dark:border-cyan-400',
         'number': 'bg-lime-200/50 border-lime-500 dark:bg-lime-900/50 dark:border-lime-400',
         'school_type': 'bg-amber-200/50 border-amber-500 dark:bg-amber-900/50 dark:border-amber-400',
-        'header': 'bg-rose-200/50 border-rose-500 dark:bg-rose-900/50 dark:border-rose-400'
+        'header': 'bg-rose-200/50 border-rose-500 dark:bg-rose-900/50 dark:border-rose-400',
+        'student_number': 'bg-lime-200/50 border-lime-500 dark:bg-lime-900/50 dark:border-lime-400',
+        'institution_number': 'bg-lime-200/50 border-lime-500 dark:bg-lime-900/50 dark:border-lime-400',
+        'phone': 'bg-lime-200/50 border-lime-500 dark:bg-lime-900/50 dark:border-lime-400',
+        'identity_number': 'bg-lime-200/50 border-lime-500 dark:bg-lime-900/50 dark:border-lime-400'
     };
 
     // Alan tiplerine göre başlıklar
@@ -65,23 +70,18 @@ export default function OpticalPaperPreview({ paper_details, areas, hideControls
         'bracket': 'Ayraç',
         'number': 'Numara',
         'school_type': 'Okul Tipi',
+        'student_number': 'Öğrenci Numarası',
+        'institution_number': 'Kurum Numarası',
+        'phone': 'Telefon Numarası',
+        'identity_number': 'Kimlik Numarası'
     };
 
     return (
-        <div className="flex flex-col gap-4 p-4">
+        <div className="flex flex-col gap-4 p-4 items-center ">
             {!hideControls && (
-                <>
+                <div className='flex gap-4 flex-wrap'>
                     <Tooltip target=".tooltip-target" />
-                    <div className="flex items-center gap-4">
-                        <span className="text-sm font-medium dark:text-gray-300">Ölçek: {scale}x</span>
-                        <Slider
-                            value={scale}
-                            onChange={(e) => setScale(e.value)}
-                            min={5}
-                            max={30}
-                            className="w-64"
-                        />
-                    </div>
+                    
                     <div className="flex items-center gap-4">
                         <Checkbox inputId="showAllowedChars" checked={showAllowedChars} onChange={(e) => setShowAllowedChars(e.checked)} />
                         <label htmlFor="showAllowedChars" className="text-sm font-medium dark:text-gray-300">İzin Verilen Karakterleri {showAllowedChars ? "Gizle" : "Göster"}</label>
@@ -94,6 +94,16 @@ export default function OpticalPaperPreview({ paper_details, areas, hideControls
                         <Checkbox inputId="showGridLines" checked={showGridLines} onChange={(e) => setShowGridLines(e.checked)} />
                         <label htmlFor="showGridLines" className="text-sm font-medium dark:text-gray-300">Koordinat Çizgilerini {showGridLines ? "Gizle" : "Göster"}</label>
                     </div>
+                    <div className="flex items-center gap-4">
+                        <span className="text-sm font-medium dark:text-gray-300">Ölçek: {scale}x</span>
+                        <Slider
+                            value={scale}
+                            onChange={(e) => setScale(e.value)}
+                            min={5}
+                            max={30}
+                            className="w-64"
+                        />
+                    </div>
                     <div className="flex gap-4 flex-wrap">
                         <Button 
                             onClick={() => setSelectedChars({})}
@@ -104,7 +114,8 @@ export default function OpticalPaperPreview({ paper_details, areas, hideControls
                             icon="pi pi-trash"
                         />
                     </div>
-                    <div className="flex gap-4 flex-wrap">
+                    
+                    <div className="flex gap-4 flex-wrap hidden">
                         {Object.entries(areaLabels).map(([key, label]) => (
                             <div key={key} className="flex items-center gap-2">
                                 <div className={`w-4 h-4 border ${areaColors[key]}`} />
@@ -112,7 +123,7 @@ export default function OpticalPaperPreview({ paper_details, areas, hideControls
                             </div>
                         ))}
                     </div>
-                </>
+                </div>
             )}
 
             <div className="relative border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-lg overflow-auto"
@@ -256,9 +267,9 @@ export default function OpticalPaperPreview({ paper_details, areas, hideControls
                                     
                                 }}
                                 data-pr-position="top"
-                                data-pr-tooltip={showNames ? `${area.order}. ${area.name === "number" ? area.original_name : areaLabels[area.name]} ${area.lesson_id ? `(${area.lesson.name})` : ''} (${area.x_start},${area.x_end +1}) - (${area.y_start},${area.y_end})`:null}
+                                data-pr-tooltip={showNames ? `${area.order}. ${area.name === "number" ? area.original_name : areaLabels[area.name]} ${area.lesson_id ? `(${area.lesson?.name})` : ''} (${area.x_start},${area.x_end +1}) - (${area.y_start},${area.y_end})`:null}
                             >
-                                {area.name === "number" ? area.original_name : areaLabels[area.name]} {area.lesson_id ? `(${area.lesson.name})` : ''} 
+                                {area.name === "number" ? area.original_name : areaLabels[area.name]} {area.lesson_id ? `(${area.lesson?.name})` : ''} 
                                 {area.name === "number" && area?.original_name && <span className="text-xs text-red-500">*</span>}
                             </div>
                         ))

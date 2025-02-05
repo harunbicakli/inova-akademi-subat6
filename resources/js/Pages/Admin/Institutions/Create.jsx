@@ -16,6 +16,7 @@ const Create = () => {
         email: '',
         password: '',
         phone: '',
+        institution_code: '',
         address: '',
         tax_number: '',
         tax_office: '',
@@ -98,13 +99,10 @@ const Create = () => {
                             </div>
 
                             <div className="space-y-2">
-                                <label htmlFor="phone" className="block text-sm font-medium text-gray-700 dark:text-gray-200">
-                                    Telefon
-                                </label>
-                                <IconField iconPosition="left" className="w-full">
+                                <label className="font-medium">Telefon</label>
+                                <IconField iconPosition="left">
                                     <InputIcon className="pi pi-phone" />
                                     <InputMask
-                                        id="phone"
                                         value={data.phone}
                                         onChange={(e) => setData('phone', e.target.value)}
                                         mask="0(999) 999 99 99"
@@ -112,7 +110,9 @@ const Create = () => {
                                         className={classNames('w-full', { 'p-invalid': errors.phone })}
                                     />
                                 </IconField>
-                                {errors.phone && <div className="text-red-500 dark:text-red-400 text-sm">{errors.phone}</div>}
+                                {errors.phone && (
+                                    <div className="text-red-500 text-sm">{errors.phone}</div>
+                                )}
                             </div>
 
                             <div className="space-y-2">
@@ -161,6 +161,24 @@ const Create = () => {
                                     />
                                 </IconField>
                                 {errors.tax_office && <div className="text-red-500 dark:text-red-400 text-sm">{errors.tax_office}</div>}
+                            </div>
+
+                            <div className="space-y-2">
+                                <label className="font-medium">Kurum Kodu</label>
+                                <IconField iconPosition="left">
+                                    <InputIcon className="pi pi-id-card" />
+                                    <InputText
+                                        type="tel"
+                                        value={data.institution_code}
+                                        onChange={(e) => setData('institution_code', e.target.value)}
+                                        className={classNames('w-full', { 'p-invalid': errors.institution_code })}
+                                        maxLength={11}
+                                        minLength={11}
+                                    />
+                                </IconField>
+                                {errors.institution_code && (
+                                    <div className="text-red-500 text-sm">{errors.institution_code}</div>
+                                )}
                             </div>
                         </div>
 

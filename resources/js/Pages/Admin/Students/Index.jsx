@@ -28,6 +28,7 @@ export default function Index({ students }) {
         'name',
         'email',
         'phone',
+        'student_number',
         'institution.name',
         'grade',
         'is_active',
@@ -185,6 +186,14 @@ export default function Index({ students }) {
             hidden: !selectedColumns.includes('phone'),
             filter: true,
             filterPlaceholder: 'Telefon Ara',
+            className: 'dark:text-gray-200'
+        },
+        {
+            field: 'student_number',
+            header: 'Öğrenci No',
+            hidden: !selectedColumns.includes('student_number'),
+            filter: true,
+            filterPlaceholder: 'Öğrenci No Ara',
             className: 'dark:text-gray-200'
         },
         {

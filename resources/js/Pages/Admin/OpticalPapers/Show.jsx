@@ -31,7 +31,11 @@ export default function Show({ paper }) {
             'gender': { label: 'Cinsiyet', severity: 'warning' },
             'bracket': { label: 'Ayraç', severity: 'success' },
             'number': { label: 'Numara', severity: 'help' },
-            'school_type': { label: 'Okul Tipi', severity: 'info' }
+            'school_type': { label: 'Okul Tipi', severity: 'info' },
+            'student_number': { label: 'Öğrenci Numarası', severity: 'success' },
+            'institution_number': { label: 'Kurum Numarası', severity: 'warning' },
+            'phone': { label: 'Telefon Numarası', severity: 'info' },
+            'identity_number': { label: 'Kimlik Numarası', severity: 'help' }
         };
 
         return (

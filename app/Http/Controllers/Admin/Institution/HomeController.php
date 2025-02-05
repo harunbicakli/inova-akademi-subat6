@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Admin\Institution;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Admin\InstitutionRequest;
 use App\Models\Institution;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
@@ -11,10 +10,46 @@ use Illuminate\Support\Facades\Hash;
 use Inertia\Inertia;
 use Inertia\Response;
 use App\Services\NotificationService;
+use Illuminate\Validation\Rules\Password;
+use Illuminate\Validation\Rule;
+use Illuminate\Http\Request;
 
 class HomeController extends Controller 
 {
     protected $notificationService;
+
+    protected $validationMessages = [
+        'name.required' => 'Kurum adı zorunludur.',
+        'name.string' => 'Kurum adı metin olmalıdır.',
+        'name.max' => 'Kurum adı en fazla 255 karakter olabilir.',
+        
+        'email.required' => 'E-posta alanı zorunludur.',
+        'email.string' => 'E-posta alanı metin olmalıdır.',
+        'email.email' => 'Geçerli bir e-posta adresi giriniz.',
+        'email.max' => 'E-posta alanı en fazla 255 karakter olabilir.',
+        'email.unique' => 'Bu e-posta adresi zaten kullanılmaktadır.',
+        
+        'password.required' => 'Şifre alanı zorunludur.',
+        'password.string' => 'Şifre alanı metin olmalıdır.',
+        'password.min' => 'Şifre en az 8 karakter olmalıdır.',
+        
+        'phone.required' => 'Telefon alanı zorunludur.',
+        'phone.string' => 'Telefon alanı metin olmalıdır.',
+        
+        'institution_code.size' => 'Kurum kodu 11 karakter olmalıdır.',
+        'institution_code.unique' => 'Bu kurum kodu zaten kullanılmaktadır.',
+        
+        'tax_number.required' => 'Vergi numarası zorunludur.',
+        'tax_number.string' => 'Vergi numarası metin olmalıdır.',
+        
+        'tax_office.required' => 'Vergi dairesi zorunludur.',
+        'tax_office.string' => 'Vergi dairesi metin olmalıdır.',
+        
+        'website.url' => 'Geçerli bir website adresi giriniz.',
+        
+        'is_active.required' => 'Aktiflik durumu zorunludur.',
+        'is_active.boolean' => 'Aktiflik durumu geçerli değil.'
+    ];
 
     public function __construct(NotificationService $notificationService)
     {
@@ -34,8 +69,26 @@ class HomeController extends Controller
         return Inertia::render('Admin/Institutions/Create');
     }
 
-    public function store(InstitutionRequest $request)
+    public function store(Request $request)
     {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => [
+                'required',
+                'email', 
+                'max:255',
+                Rule::unique('users')->ignore(optional($this->institution)->user_id)
+            ],
+            'password' => ['required', Password::defaults()],
+            'phone' => ['required', 'string', 'max:20'],
+            'address' => ['required', 'string', 'max:500'],
+            'tax_number' => ['nullable', 'string', 'max:20'],
+            'tax_office' => ['nullable', 'string', 'max:255'],
+            'website' => ['nullable', 'url', 'max:255'],
+            'institution_code' => ['nullable', 'string', 'size:11', Rule::unique('institutions')],
+            'is_active' => ['boolean']
+        ], $this->validationMessages);
+
         try {
             DB::beginTransaction();
 
@@ -49,28 +102,9 @@ class HomeController extends Controller
 
             // Kurum oluştur
             $institution = Institution::create(array_merge(
-                $request->validated(),
+                $validated,
                 ['user_id' => $user->id]
             ));
-
-            // Sistem yöneticilerine bildirim gönder
-            $this->notificationService->sendToAdmins(
-                'Yeni Kurum Kaydı',
-                "{$institution->name} isimli kurum sisteme eklenmiştir.",
-                NotificationService::TYPE_INFO,
-                ['institution_id' => $institution->id]
-                // TODO: Route eklenecek
-            );
-
-            // Kuruma bildirim gönder
-            $this->notificationService->send(
-                $user->id,
-                'Hoş Geldiniz',
-                "Kurumunuz {$institution->name} başarıyla sisteme eklenmiştir.",
-                NotificationService::TYPE_INFO,
-                ['institution_id' => $institution->id]
-                // TODO: Route eklenecek
-            );
 
             DB::commit();
 
@@ -90,8 +124,26 @@ class HomeController extends Controller
         ]);
     }
 
-    public function update(InstitutionRequest $request, Institution $institution)
+    public function update(Request $request, Institution $institution)
     {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => [
+                'required',
+                'email', 
+                'max:255',
+                Rule::unique('users')->ignore($institution->user_id)
+            ],
+            'password' => ['nullable', Password::defaults()],
+            'phone' => ['required', 'string', 'max:20'],
+            'address' => ['required', 'string', 'max:500'],
+            'tax_number' => ['nullable', 'string', 'max:20'],
+            'tax_office' => ['nullable', 'string', 'max:255'],
+            'website' => ['nullable', 'url', 'max:255'],
+            'institution_code' => ['nullable', 'string', 'size:11', Rule::unique('institutions')->ignore($institution->id)],
+            'is_active' => ['boolean']
+        ], $this->validationMessages);
+
         try {
             DB::beginTransaction();
 
@@ -99,7 +151,7 @@ class HomeController extends Controller
             $statusChanged = $oldStatus != $request->is_active;
 
             // Kurum bilgilerini güncelle
-            $institution->update($request->validated());
+            $institution->update($validated);
 
             // Kullanıcı bilgilerini güncelle
             $institution->user->update([
@@ -114,49 +166,6 @@ class HomeController extends Controller
                 ]);
             }
 
-            // Durum değişikliği bildirimi
-            if ($statusChanged) {
-                $status = $request->is_active ? 'aktif' : 'pasif';
-                
-                // Kuruma bildirim gönder
-                $this->notificationService->send(
-                    $institution->user->id,
-                    'Hesap Durumu Değişti',
-                    "Kurumunuzun hesabı {$status} duruma getirilmiştir.",
-                    NotificationService::TYPE_INFO,
-                    ['institution_id' => $institution->id]
-                    // TODO: Route eklenecek
-                );
-
-                // Sistem yöneticilerine bildirim gönder
-                $this->notificationService->sendToAdmins(
-                    'Kurum Durumu Değişti',
-                    "{$institution->name} isimli kurumun hesabı {$status} duruma getirilmiştir.",
-                    NotificationService::TYPE_INFO,
-                    ['institution_id' => $institution->id]
-                    // TODO: Route eklenecek
-                );
-
-                // Eğer kurum pasif yapıldıysa, bağlı öğretmenlere bildirim gönder
-                if (!$request->is_active) {
-                    $activeTeachers = $institution->institutionTeachers()
-                        ->where('is_active', true)
-                        ->with('teacher.user')
-                        ->get();
-
-                    foreach ($activeTeachers as $institutionTeacher) {
-                        $this->notificationService->send(
-                            $institutionTeacher->teacher->user->id,
-                            'Kurum Durumu Değişti',
-                            "{$institution->name} isimli kurum pasif duruma getirilmiştir.",
-                            NotificationService::TYPE_INFO,
-                            ['institution_id' => $institution->id]
-                            // TODO: Route eklenecek
-                        );
-                    }
-                }
-            }
-
             DB::commit();
 
             return redirect()->route('admin.institutions.index')
@@ -164,7 +173,7 @@ class HomeController extends Controller
 
         } catch (\Exception $e) {
             DB::rollBack();
-            return back()->with('error', 'Kurum güncellenirken bir hata oluştu.');
+            return back()->with('error', 'Kurum güncellenirken bir hata oluştu.'.$e->getMessage());
         }
     }
 
@@ -176,49 +185,6 @@ class HomeController extends Controller
             // Kurumun bilgilerini sakla
             $institutionName = $institution->name;
             
-            // Aktif öğretmenlere bildirim gönder
-            $activeTeachers = $institution->institutionTeachers()
-                ->where('is_active', true)
-                ->with('teacher.user')
-                ->get();
-
-            foreach ($activeTeachers as $institutionTeacher) {
-                $this->notificationService->send(
-                    $institutionTeacher->teacher->user->id,
-                    'Kurum Silindi',
-                    "{$institutionName} isimli kurum sistemden silinmiştir.",
-                    NotificationService::TYPE_INFO,
-                    []
-                    // TODO: Route eklenecek
-                );
-            }
-
-            // Aktif öğrencilere bildirim gönder
-            $activeStudents = $institution->students()
-                ->where('is_active', true)
-                ->with('user')
-                ->get();
-
-            foreach ($activeStudents as $student) {
-                $this->notificationService->send(
-                    $student->user->id,
-                    'Kurum Silindi',
-                    "Bağlı olduğunuz {$institutionName} isimli kurum sistemden silinmiştir.",
-                    NotificationService::TYPE_INFO,
-                    []
-                    // TODO: Route eklenecek
-                );
-            }
-
-            // Sistem yöneticilerine bildirim gönder
-            $this->notificationService->sendToAdmins(
-                'Kurum Silindi',
-                "{$institutionName} isimli kurum sistemden silinmiştir.",
-                NotificationService::TYPE_INFO,
-                []
-                // TODO: Route eklenecek
-            );
-
             // Önce kurumu sil
             $institution->delete();
             

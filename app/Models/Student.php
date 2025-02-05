@@ -15,6 +15,7 @@ class Student extends Model
 
     protected $fillable = [
         'user_id',
+        'student_number',
         'institution_id',
         'phone',
         'address',

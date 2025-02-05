@@ -18,6 +18,7 @@ class Institution extends Model
 
     protected $fillable = [
         'user_id',
+        'institution_code',
         'name',
         'email',
         'phone',

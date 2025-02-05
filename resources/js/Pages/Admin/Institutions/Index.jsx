@@ -12,6 +12,7 @@ import { Dropdown } from 'primereact/dropdown';
 import { Toolbar } from 'primereact/toolbar';
 import { IconField } from 'primereact/iconfield';
 import { InputIcon } from 'primereact/inputicon';
+import { useLocalStorage } from 'primereact/hooks';
 
 const Index = ({ institutions }) => {
     // Filtreleme state'i
@@ -20,10 +21,20 @@ const Index = ({ institutions }) => {
         name: { value: null, matchMode: FilterMatchMode.STARTS_WITH },
         email: { value: null, matchMode: FilterMatchMode.STARTS_WITH },
         phone: { value: null, matchMode: FilterMatchMode.STARTS_WITH },
-        'is_active': { value: null, matchMode: FilterMatchMode.EQUALS }
+        'is_active': { value: null, matchMode: FilterMatchMode.EQUALS },
+        'institution_code': { value: null, matchMode: FilterMatchMode.STARTS_WITH }
     });
 
     const [globalFilterValue, setGlobalFilterValue] = useState('');
+
+    const [selectedColumns, setSelectedColumns] = useLocalStorage([
+        'name',
+        'email',
+        'phone',
+        'institution_code',
+        'is_active',
+        'actions'
+    ], 'institutionTableColumns');
 
     const onGlobalFilterChange = (e) => {
         const value = e.target.value;
@@ -134,6 +145,66 @@ const Index = ({ institutions }) => {
 
     const header = renderHeader();
 
+    const columns = [
+        {
+            field: 'name',
+            header: 'Kurum Adı',
+            hidden: !selectedColumns.includes('name'),
+            filter: true,
+            filterPlaceholder: 'Kurum Adı Ara',
+            className: 'dark:text-gray-200'
+        },
+        {
+            field: 'email',
+            header: 'E-posta',
+            hidden: !selectedColumns.includes('email'),
+            filter: true,
+            filterPlaceholder: 'E-posta Ara',
+            className: 'dark:text-gray-200'
+        },
+        {
+            field: 'phone',
+            header: 'Telefon',
+            hidden: !selectedColumns.includes('phone'),
+            filter: true,
+            filterPlaceholder: 'Telefon Ara',
+            className: 'dark:text-gray-200'
+        },
+        {
+            field: 'institution_code',
+            header: 'Kurum Kodu',
+            hidden: !selectedColumns.includes('institution_code'),
+            filter: true,
+            filterPlaceholder: 'Kurum Kodu Ara',
+            className: 'dark:text-gray-200'
+        },
+        {
+            field: 'is_active',
+            header: 'Durum',
+            body: statusBodyTemplate,
+            filter: true,
+            filterElement: options => (
+                <Dropdown
+                    value={options.value}
+                    options={[
+                        { label: 'Aktif', value: true },
+                        { label: 'Pasif', value: false }
+                    ]}
+                    onChange={(e) => options.filterCallback(e.value)}
+                    placeholder="Seçiniz"
+                    className="p-column-filter"
+                />
+            ),
+            className: 'dark:text-gray-200'
+        },
+        {
+            body: actionBodyTemplate,
+            header: 'İşlemler',
+            style: { width: '120px' },
+            className: 'dark:text-gray-200'
+        }
+    ];
+
     return (
         <MainLayout>
             <Head title="Kurumlar" />
@@ -159,54 +230,9 @@ const Index = ({ institutions }) => {
                         currentPageReportTemplate="{first} - {last} / {totalRecords}"
                         paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink CurrentPageReport RowsPerPageDropdown"
                     >
-                        <Column 
-                            field="name" 
-                            header="Kurum Adı" 
-                            sortable 
-                            filter 
-                            filterPlaceholder="Kurum Ara"
-                            className="dark:text-gray-200" 
-                        />
-                        <Column 
-                            field="email" 
-                            header="E-posta" 
-                            sortable 
-                            filter 
-                            filterPlaceholder="E-posta Ara"
-                            className="dark:text-gray-200" 
-                        />
-                        <Column 
-                            field="phone" 
-                            header="Telefon" 
-                            filter 
-                            filterPlaceholder="Telefon Ara"
-                            className="dark:text-gray-200" 
-                        />
-                        <Column 
-                            field="is_active" 
-                            header="Durum"
-                            body={statusBodyTemplate} 
-                            filter
-                            filterElement={options => (
-                                <Dropdown
-                                    value={options.value}
-                                    options={[
-                                        { label: 'Aktif', value: true },
-                                        { label: 'Pasif', value: false }
-                                    ]}
-                                    onChange={(e) => options.filterCallback(e.value)}
-                                    placeholder="Seçiniz"
-                                    className="p-column-filter"
-                                />
-                            )}
-                            className="dark:text-gray-200" 
-                        />
-                        <Column 
-                            body={actionBodyTemplate} 
-                            header="İşlemler" 
-                            style={{ width: '120px' }} 
-                            className="dark:text-gray-200" 
-                        />
+                        {columns.map((column, index) => (
+                            <Column key={index} {...column} />
+                        ))}
                     </DataTable>
                 </div>
             </div>

@@ -19,6 +19,7 @@ export default function Create({ institutions, availableMentorTeachers }) {
         password: '',
         phone: '',
         institution_id: '',
+        student_number: '',
         identity_number: '',
         grade: '',
         address: '',
@@ -143,6 +144,24 @@ export default function Create({ institutions, availableMentorTeachers }) {
                                 </IconField>
                                 {errors.identity_number && (
                                     <div className="text-red-500 text-sm">{errors.identity_number}</div>
+                                )}
+                            </div>
+
+                            <div className="space-y-2">
+                                <label className="font-medium">Öğrenci Numarası</label>
+                                <IconField iconPosition="left">
+                                    <InputIcon className="pi pi-id-card" />
+                                    <InputText
+                                        type="tel"
+                                        value={data.student_number}
+                                        onChange={(e) => setData('student_number', e.target.value)}
+                                        className={classNames('w-full', { 'p-invalid': errors.student_number })}
+                                        maxLength={11}
+                                        minLength={11}
+                                    />
+                                </IconField>
+                                {errors.student_number && (
+                                    <div className="text-red-500 text-sm">{errors.student_number}</div>
                                 )}
                             </div>
 

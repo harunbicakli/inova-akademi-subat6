@@ -15,24 +15,6 @@ export default function Show({ paper, institution }) {
         }
         return null;
     };
-    /**
-     * 
-     * const areaLabels = {
-        'identity': 'Kimlik Numarası',
-        'book_number': 'Kitapçık',
-        'lesson': 'Ders',
-        'name_surname': 'Ad Soyad',
-        'branch': 'Şube',
-        'classroom': 'Sınıf',
-        'graduate': 'Mezun',
-        'exam_type': 'Sınav Tipi',
-        'area': 'Alan',
-        'gender': 'Cinsiyet',
-        'bracket': 'Ayraç',
-        'number': 'Numara',
-        'school_type': 'Okul Tipi',
-    };
-     */
     const areaTypeBodyTemplate = (rowData) => {
         const types = {
             'identity': { label: 'Kimlik', severity: 'info' },
@@ -47,7 +29,11 @@ export default function Show({ paper, institution }) {
             'gender': { label: 'Cinsiyet', severity: 'warning' },
             'bracket': { label: 'Ayraç', severity: 'success' },
             'number': { label: 'Numara', severity: 'help' },
-            'school_type': { label: 'Okul Tipi', severity: 'info' }
+            'school_type': { label: 'Okul Tipi', severity: 'info' },
+            'student_number': { label: 'Öğrenci Numarası', severity: 'success' },
+            'institution_number': { label: 'Kurum Numarası', severity: 'warning' },
+            'phone': { label: 'Telefon Numarası', severity: 'info' },
+            'identity_number': { label: 'Kimlik Numarası', severity: 'help' }
         };
 
         return (

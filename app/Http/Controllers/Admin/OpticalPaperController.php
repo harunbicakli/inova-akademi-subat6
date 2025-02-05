@@ -22,7 +22,8 @@ class OpticalPaperController extends Controller
         'lesson_matches.required' => 'Ders eşleştirmeleri zorunludur.',
         'lesson_matches.array' => 'Ders eşleştirmeleri dizi formatında olmalıdır.',
         'lesson_matches.*.required' => 'Tüm dersler için eşleştirme yapılmalıdır.',
-        'lesson_matches.*.exists' => 'Seçilen ders bulunamadı.'
+        'lesson_matches.*.exists' => 'Seçilen ders bulunamadı.',
+        'areas.*.selected_type.in' => 'Sayı alanı için geçerli değerler: öğrenci numarası, kurum numarası, telefon numarası, kimlik numarası.'
     ];
 
     /**
@@ -134,7 +135,7 @@ class OpticalPaperController extends Controller
 
             // Sadece ders alanlarını filtrele
             $lessonAreas = collect($temp['areas'])->filter(function ($area) {
-                return $area['name'] === 'lesson';
+                return $area['name'] === 'lesson' || $area['name'] === 'number';
             })->values();
             return Inertia::render('Admin/OpticalPapers/MatchLessons', [
                 'temp' => $temp,
@@ -165,13 +166,14 @@ class OpticalPaperController extends Controller
                 'areas.*.lesson_id' => ['nullable', 'exists:lessons,id'],
                 'areas.*.name' => ['required', 'string'],
                 'areas.*.x_start' => ['required', 'integer'],
-                'areas.*.x_end' => ['required', 'integer'],
+                'areas.*.x_end' => ['required', 'integer'], 
                 'areas.*.y_start' => ['required', 'integer'],
                 'areas.*.y_end' => ['required', 'integer'],
                 'areas.*.x_length' => ['required', 'integer'],
                 'areas.*.y_length' => ['required', 'integer'],
                 'areas.*.total_length' => ['required', 'integer'],
-                'areas.*.order' => ['required', 'integer']
+                'areas.*.order' => ['required', 'integer'],
+                'areas.*.selected_type' => ['nullable', 'in:student_number,institution_number,phone,identity_number']
             ], $this->validationMessages);
 
             // FMT dosyasını kalıcı dizine taşı
@@ -194,6 +196,9 @@ class OpticalPaperController extends Controller
 
             $preparedAreas = [];
             foreach ($request->areas as $area) {
+                if($area['name'] === 'number'){
+                    $area['name'] = $area['selected_type'];
+                }
                 $preparedAreas[] = [
                     'name' => $area['name'],
                     'x_start' => $area['x_start'],
@@ -212,7 +217,7 @@ class OpticalPaperController extends Controller
                 ];
             }
             foreach ($temp['areas'] as $area) {
-               if($area['name'] !== 'lesson'){
+               if($area['name'] !== 'lesson' && $area['name'] !== 'number'){
                     $preparedAreas[] = [
                         'name' => $area['name'],
                         'x_start' => $area['x_start'],

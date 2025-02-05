@@ -27,7 +27,7 @@ class InstitutionRequest extends FormRequest
             'address' => ['required', 'string', 'max:500'],
             'tax_number' => ['nullable', 'string', 'max:20'],
             'tax_office' => ['nullable', 'string', 'max:255'],
-            'website' => ['nullable', 'url', 'max:255'],
+            'website' => ['nullable', 'url', 'max:255'], 
             'is_active' => ['boolean']
         ];
 

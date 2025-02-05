@@ -18,6 +18,46 @@ class StudentController extends Controller
 {
     protected $notificationService;
 
+    protected $validationMessages = [
+        'name.required' => 'Ad soyad alanı zorunludur.',
+        'name.string' => 'Ad soyad alanı metin olmalıdır.',
+        'name.max' => 'Ad soyad alanı en fazla 255 karakter olabilir.',
+        
+        'email.required' => 'E-posta alanı zorunludur.',
+        'email.string' => 'E-posta alanı metin olmalıdır.',
+        'email.email' => 'Geçerli bir e-posta adresi giriniz.',
+        'email.max' => 'E-posta alanı en fazla 255 karakter olabilir.',
+        'email.unique' => 'Bu e-posta adresi zaten kullanılmaktadır.',
+        
+        'password.required' => 'Şifre alanı zorunludur.',
+        'password.string' => 'Şifre alanı metin olmalıdır.',
+        'password.min' => 'Şifre en az 8 karakter olmalıdır.',
+        
+        'phone.required' => 'Telefon alanı zorunludur.',
+        'phone.string' => 'Telefon alanı metin olmalıdır.',
+        
+        'institution_id.required' => 'Kurum seçimi zorunludur.',
+        'institution_id.exists' => 'Seçilen kurum bulunamadı.',
+        
+        'student_number.size' => 'Öğrenci numarası 11 karakter olmalıdır.',
+        'student_number.unique' => 'Bu öğrenci numarası zaten kullanılmaktadır.',
+        
+        'identity_number.required' => 'TC kimlik numarası zorunludur.',
+        'identity_number.string' => 'TC kimlik numarası metin olmalıdır.',
+        'identity_number.size' => 'TC kimlik numarası 11 karakter olmalıdır.',
+        'identity_number.unique' => 'Bu TC kimlik numarası zaten kullanılmaktadır.',
+        
+        'grade.required' => 'Sınıf seçimi zorunludur.',
+        'grade.integer' => 'Sınıf sayısal bir değer olmalıdır.',
+        'grade.min' => 'Sınıf en az 1 olabilir.',
+        'grade.max' => 'Sınıf en fazla 12 olabilir.',
+        
+        'is_active.required' => 'Aktiflik durumu zorunludur.',
+        'is_active.boolean' => 'Aktiflik durumu geçerli değil.',
+        
+        'mentor_teacher_id.exists' => 'Seçilen mentör öğretmen bulunamadı.'
+    ];
+
     public function __construct(NotificationService $notificationService)
     {
         $this->notificationService = $notificationService;
@@ -34,6 +74,7 @@ class StudentController extends Controller
                     'name' => $student->user->name,
                     'email' => $student->user->email,
                     'phone' => $student->phone,
+                    'student_number' => $student->student_number,
                     'institution' => [
                         'id' => $student->institution->id,
                         'name' => $student->institution->name
@@ -68,11 +109,12 @@ class StudentController extends Controller
             'password' => 'required|string|min:8',
             'phone' => 'required|string',
             'institution_id' => 'required|exists:institutions,id',
+            'student_number' => 'nullable|string|size:11|unique:students,student_number',
             'identity_number' => 'required|string|size:11|unique:students',
             'grade' => 'required|integer|min:1|max:12',
             'address' => 'nullable|string',
             'mentor_teacher_id' => 'nullable|exists:teachers,id'
-        ]);
+        ], $this->validationMessages);
 
         try {
             DB::beginTransaction();
@@ -89,6 +131,7 @@ class StudentController extends Controller
             $student = Student::create([
                 'user_id' => $user->id,
                 'institution_id' => $request->institution_id,
+                'student_number' => $request->student_number,
                 'phone' => $request->phone,
                 'identity_number' => $request->identity_number,
                 'grade' => $request->grade,
@@ -142,6 +185,7 @@ class StudentController extends Controller
                 'name' => $student->user->name,
                 'email' => $student->user->email,
                 'phone' => $student->phone,
+                'student_number' => $student->student_number,
                 'institution' => [
                     'id' => $student->institution->id,
                     'name' => $student->institution->name
@@ -170,6 +214,7 @@ class StudentController extends Controller
                 'name' => $student->user->name,
                 'email' => $student->user->email,
                 'phone' => $student->phone,
+                'student_number' => $student->student_number,
                 'institution_id' => $student->institution_id,
                 'identity_number' => $student->identity_number,
                 'grade' => $student->grade,
@@ -190,12 +235,13 @@ class StudentController extends Controller
             'password' => 'nullable|string|min:8',
             'phone' => 'required|string',
             'institution_id' => 'required|exists:institutions,id',
+            'student_number' => ['nullable', 'string', 'size:11', Rule::unique('students')->ignore($student->id)],
             'identity_number' => ['required', 'string', 'size:11', Rule::unique('students')->ignore($student->id)],
             'grade' => 'required|integer|min:1|max:12',
             'address' => 'nullable|string',
             'is_active' => 'required|boolean',
             'mentor_teacher_id' => 'nullable|exists:teachers,id'
-        ]);
+        ], $this->validationMessages);
 
         try {
             DB::beginTransaction();
@@ -274,6 +320,7 @@ class StudentController extends Controller
             // Update student
             $student->update([
                 'institution_id' => $request->institution_id,
+                'student_number' => $request->student_number,
                 'phone' => $request->phone,
                 'identity_number' => $request->identity_number,
                 'grade' => $request->grade,
