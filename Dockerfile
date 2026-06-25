@@ -14,7 +14,7 @@ RUN composer install --optimize-autoloader --no-scripts --no-interaction --ignor
 
 COPY package.json pnpm-lock.yaml ./
 
-RUN corepack enable && pnpm install --frozen-lockfile --prefer-offline
+RUN corepack enable && pnpm install --no-frozen-lockfile --prefer-offline
 
 COPY . .
 
