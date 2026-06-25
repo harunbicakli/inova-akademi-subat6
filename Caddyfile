@@ -1,0 +1,13 @@
+:80 {
+    root * /app/public
+
+    route /index.php/* {
+        uri strip_prefix /index.php
+        redir {path} 308
+    }
+
+    php_server
+    encode gzip
+    header -X-Powered-By
+    file_server
+}
